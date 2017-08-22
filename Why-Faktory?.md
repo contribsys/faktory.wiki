@@ -27,4 +27,4 @@ Other systems aren't designed for background jobs but can but used to implement 
 
 ### Support
 
-Like other open source job systems, Faktory's core is open source.  The price of free is burned out maintainers.  Faktory will have a Pro version for sale which will have additional features and ensure maintenance and support for years to come.
+Like many other job systems, Faktory's core is free and open source.  Unfortunately the price of free is burned out maintainers.  Faktory will have a Pro version for sale which ensures maintenance and support for years to come.
