@@ -1,6 +1,6 @@
 Faktory is a background job system, allowing applications to scale their data processing across many systems.  There are many other systems that do this, how does Faktory compare?
 
-Faktory has two advantages over current systems:
+Faktory has several advantages:
 
 * It's language agnostic - you can run worker processes in any language you want.  If your business goes polyglot, Faktory can too.
 * It's designed for background jobs - you get error handling, the retry process and a very useful Web UI all built in.
