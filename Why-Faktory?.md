@@ -14,7 +14,7 @@ Faktory has several advantages:
 
 ### Language Agnostic
 
-* beanstalkd
+* beanstalkd (not maintained)
 * kestrel (from Twitter, not maintained)
 
 ### Other
@@ -24,3 +24,7 @@ Other systems aren't designed for background jobs but can but used to implement 
 * rabbitmq
 * nsq
 * kafka
+
+### Support
+
+Like other open source job systems, Faktory's core is open source.  The price of free is burned out maintainers.  Faktory will have a Pro version for sale which will have additional features and ensure maintenance and support for years to come.
