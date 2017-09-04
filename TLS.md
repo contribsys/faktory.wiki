@@ -18,19 +18,26 @@ ln -s /my/server/cert.pem /etc/faktory/tls/cert.pem
 ln -s /my/server/key.pem /etc/faktory/tls/key.pem
 ```
 
+If your local OS trusts the cert, Faktory should support the cert.
+
 ## I'm only using Faktory locally for development
 
 As long as Faktory is listening to localhost, TLS is not required.  Make sure Faktory is binding to localhost only.
 
 ## I'm using Faktory in production without a certificate
 
-Ok, you will need to buy a cert or generate a self-signed out like this:
+Ok, you will need to buy a cert (strongly recommended) or generate a self-signed out like this:
 
 ```
 mkdir -p /etc/faktory/tls
 chmod 770 /etc/faktory
 chmod 770 /etc/faktory/tls
+# TODO this still does not verify on the client as Go does not consider it a CA-signed cert
 openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/faktory/tls/key.pem -out /etc/faktory/tls/cert.pem -days 3650 -subj "/CN=www.example.com"
 ```
 
-You will want to edit that last argument as necessary.
+You will want to edit that last argument as necessary.  The CN must match the hostname you are using to connect so if you are connecting to "faktory.acmecorp.com", use that as the CN.
+
+## I'm binding Faktory to an internal-only NIC, so TLS is not necessary
+
+Ok, use `-tls=0` to force disable TLS but remember that all your Faktory traffic, including the AHOY password, will be in the clear.
