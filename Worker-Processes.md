@@ -2,7 +2,7 @@ Faktory is a background job server.  Faktory workers are necessary to execute th
 
 ## Definition
 
-A Faktory worker process can uses one or more threads to connect, reserve and execute Faktory jobs.
+A Faktory worker process uses one or more threads to connect, reserve and execute Faktory jobs.
 
 ## Connection
 
