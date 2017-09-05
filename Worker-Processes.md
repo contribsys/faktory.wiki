@@ -30,7 +30,7 @@ Hostname and PID are informational, for debugging use in the Web UI, but not use
 
 ## Authentication
 
-`salt` is a random string that changes for every time.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.
+`salt` is a random string that should change for every connection opening.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.
 
 `pwdhash` is hex(sha256(password + salt)).
 
@@ -59,3 +59,19 @@ FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument
 ```
 
 FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
+
+## Best Practices
+
+* Allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable:
+
+```
+REDISTOGO_URL=redis://...
+REDIS_PROVIDER=REDISTOGO_URL
+```
+
+Best practice is for the application developer to provide *_PROVIDER, which tells the client which ENV variable contains the server URL.
+
+```
+FAKTORYTOGO_URL=tcp://:password@hostname:7419
+FAKTORY_PROVIDER=FAKTORYTOGO_URL
+```
