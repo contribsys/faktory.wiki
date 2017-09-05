@@ -52,6 +52,10 @@ The result of a job execution is either success, ACK, or failure, FAIL.
 ACK 8712638abd2
 ```
 
+ACK only accepts the JID for a job.
+
 ```
-FAIL 8712638abd2
+FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument", "backtrace":["line1","line2"]}
 ```
+
+FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
