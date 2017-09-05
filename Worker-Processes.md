@@ -33,3 +33,25 @@ Hostname and PID are informational, for debugging use in the Web UI, but not use
 `salt` is a random string that changes for every time.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.
 
 `pwdhash` is hex(sha256(password + salt)).
+
+## Jobs
+
+A worker can request a job with the `reserve` command:
+
+```
+RESERVE critical default low
+```
+
+The return value will be empty or the JSON for the job payload.
+
+## Result
+
+The result of a job execution is either success, ACK, or failure, FAIL.
+
+```
+ACK 8712638abd2
+```
+
+```
+FAIL 8712638abd2
+```
