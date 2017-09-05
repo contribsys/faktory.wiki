@@ -62,7 +62,9 @@ FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
 
 ## Best Practices
 
-* Allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable:
+### Configuration
+
+Allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable:
 
 ```
 REDISTOGO_URL=redis://...
