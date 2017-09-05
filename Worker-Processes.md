@@ -1,0 +1,35 @@
+Faktory is a background job server.  Faktory workers are necessary to execute those jobs.
+
+## Definition
+
+A Faktory worker process can uses one or more threads to connect, reserve and execute Faktory jobs.
+
+## Connection
+
+Every connection opened to Faktory must first provide an AHOY command with JSON data about the process:
+
+```
+AHOY {
+ "hostname":"MikeBookPro.local",
+ "wid":"4qpc2443vpvai",
+ "pid":2676,
+ "labels":["golang"],
+ "salt":"14e14f43bdf6b383",
+ "pwdhash":"1e440e3f3d2db545e9129bb4b63121b6b09d594dae4344d1d2a309af0e2acac1"
+}
+```
+
+Definition:
+
+* wid - worker id, random string for every worker process
+* hostname/pid - specifics about the machine and process for this worker
+* labels - application-specific labels, useful in the Web UI
+* salt/pwdhash - used to authenticate each connection
+
+Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
+
+## Authentication
+
+`salt` is a random string that changes for every time.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.
+
+`pwdhash` is hex(sha256(password + salt)).
