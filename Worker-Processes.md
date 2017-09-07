@@ -21,16 +21,16 @@ AHOY {
 
 Definition:
 
-* wid - worker id, random string for every worker process
+* wid - worker id, a unique random string for every worker process
 * hostname/pid - specifics about the machine and process for this worker
-* labels - application-specific labels, useful in the Web UI
+* labels - application-specific labels, shown in the Web UI
 * salt/pwdhash - used to authenticate each connection
 
 Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
 
 ## Authentication
 
-`salt` is a random string that should change for every connection opening.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.
+`salt` is a nonce string that should change for every connection opening.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.  A UUID or random 64-bit integer are also good candidates.
 
 `pwdhash` is hex(sha256(password + salt)).
 
@@ -64,14 +64,19 @@ FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
 
 ### Configuration
 
-Worker processes should allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable:
+Worker processes should allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable specific to the service:
 
 ```
 REDISTOGO_URL=redis://...
-REDIS_PROVIDER=REDISTOGO_URL
 ```
 
 Best practice is for the application developer to provide *_PROVIDER, which tells the client which ENV variable contains the server URL.
+
+```
+REDIS_PROVIDER=REDISTOGO_URL
+```
+
+We recommend the same pattern for Faktory:
 
 ```
 FAKTORYTOGO_URL=tcp://:password@hostname:7419
