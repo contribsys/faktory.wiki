@@ -9,6 +9,7 @@ Faktory uses a single Rocks database to hold all data but separates the data int
 * Retries - jobs which have failed and are scheduled to retry in the future, the Retries tab
 * Dead - jobs which have failed too often, the Dead tab
 * Scheduled - jobs to be executed in the future, the Scheduled tab
+* Queues - all enqueued jobs
 
 The first two have significant memory caches in Faktory so the data can be referenced/modified quickly.
 
