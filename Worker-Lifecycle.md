@@ -71,16 +71,21 @@ faktory_options reserve_for: 1.hour
 The result of a job execution is either success, ACK, or failure, FAIL.
 
 ```
-ACK 8712638abd2
+ACK {"jid":"8712638abd2"}
 ```
-
-ACK only accepts the JID for a job.
 
 ```
 FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument", "backtrace":["line1","line2"]}
 ```
 
-FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
+FAIL should include error data about the failure if possible for display in the Web UI.  Keep in mind that backtraces can be quite large in many cases; they can be limited to the top 20 lines only with the `backtrace` option in the job payload.  Out of the box, Faktory limits error messages to 1000 bytes and backtraces to the first 30 lines.
+
+```ruby
+# ruby
+faktory_options backtrace: 20
+# raw JSON
+"backtrace":20
+```
 
 # Best Practices
 
