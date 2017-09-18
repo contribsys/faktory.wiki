@@ -1,12 +1,17 @@
 Faktory is a background job server.  Faktory workers are necessary to execute those jobs.
 
-## Definition
+## Lifecycle
 
-A Faktory worker process uses one or more threads to connect, reserve and execute Faktory jobs.
+A Faktory worker process uses one or more threads to execute jobs.  The four steps are:
 
-## Connection
+* Connect
+* Fetch
+* Execute
+* Report
 
-Every connection opened to Faktory must first provide an AHOY command with JSON data about the process:
+## Connect
+
+The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  Every connection opened to Faktory must first provide an AHOY command with JSON data about the process:
 
 ```
 AHOY {
@@ -42,9 +47,13 @@ A worker can request a job from a list of queues with the `fetch` command:
 FETCH critical default low
 ```
 
-The list of queues will be checked in the order given.  If the queues are empty, fetch will **block** for 2 seconds, waiting for a job from the first queue.
-
 The return value will be empty or the JSON for the job payload.
+
+Notes: the list of queues will be checked in the order given.  If all queues are empty, **fetch will block for 2 seconds, waiting for a job from the first queue**.  This short blocking period serves several purposes:
+
+* Clients don't slam Faktory with thousands of queue checks per second.
+* Jobs are dispatched to a waiting worker within microseconds of being enqueued.
+* Since the blocking is relatively short, we don't need to worry about TCP keepalives.
 
 ## Execution
 
