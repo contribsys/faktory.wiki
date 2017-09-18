@@ -7,7 +7,7 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 * Connect
 * Fetch
 * Execute
-* Report
+* Report Result
 
 ## Connect
 
@@ -55,7 +55,7 @@ Notes: the list of queues will be checked in the order given.  If all queues are
 * Jobs are dispatched to a waiting worker within microseconds of being enqueued.
 * Since the blocking is relatively short, we don't need to worry about TCP keepalives.
 
-## Execution
+## Execute
 
 The FETCH reserves the job for the worker for 30 minutes.  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
 
@@ -66,7 +66,7 @@ faktory_options reserve_for: 1.hour
 "reserve_for": 3600,
 ```
 
-## Result
+## Report Result
 
 The result of a job execution is either success, ACK, or failure, FAIL.
 
@@ -82,9 +82,9 @@ FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument
 
 FAIL takes a JSON hash of the Job ID plus optional error data about the failure.
 
-## Best Practices
+# Best Practices
 
-### Configuration
+## URL Configuration
 
 Worker processes should allow configuration of the Faktory server URL via environment variable.  It's normal for modern apps to run on Heroku or other managed environments where memcached, redis, postgresql and other daemons are provided as managed add-ons.  In this case, the URL is provided to the application via URL passed as an ENV variable specific to the service:
 
