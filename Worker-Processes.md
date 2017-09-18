@@ -48,7 +48,7 @@ The return value will be empty or the JSON for the job payload.
 
 ## Execution
 
-The FETCH reserves the job for the worker for 10 minutes.  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
+The FETCH reserves the job for the worker for 30 minutes.  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
 
 ```ruby
 # ruby
