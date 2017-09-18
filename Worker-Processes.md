@@ -34,15 +34,28 @@ Hostname and PID are informational, for debugging use in the Web UI, but not use
 
 `pwdhash` is hex(sha256(password + salt)).
 
-## Jobs
+## Fetching Jobs
 
-A worker can request a job with the `reserve` command:
+A worker can request a job from a list of queues with the `fetch` command:
 
 ```
-RESERVE critical default low
+FETCH critical default low
 ```
+
+The list of queues will be checked in the order given.  If the queues are empty, fetch will **block** for 2 seconds, waiting for a job from the first queue.
 
 The return value will be empty or the JSON for the job payload.
+
+## Execution
+
+The FETCH reserves the job for the worker for 10 minutes.  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
+
+```ruby
+# ruby
+faktory_options reserve_for: 1.hour
+# raw JSON
+"reserve_for": 3600,
+```
 
 ## Result
 
