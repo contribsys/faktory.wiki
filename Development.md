@@ -10,4 +10,10 @@ Faktory's main target is 64-bit Linux.  There is a Vagrant setup in the root dir
 cd /vagrant
 ./setup.sh
 ```
-5. If all went well, the Faktory source will be in ~/src/github.com/mperham/faktory` and you can now run `make test` or `make build`.
+5. If all went well, the Faktory source will be in `~/src/github.com/mperham/faktory` and you can now run `make test` or `make build`.  The result:
+
+```
+ubuntu@ubuntu-xenial:~/src/github.com/mperham/faktory$ make build && ls -l fak*
+go build -o faktory cmd/main.go
+-rwxr-xr-x 1 ubuntu ubuntu 12934000 Sep 23 19:44 faktory
+```
