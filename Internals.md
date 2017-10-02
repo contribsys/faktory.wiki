@@ -1,17 +1,18 @@
 Faktory uses RocksDB, an embedded key/value store written in C++ and maintained by Facebook for its storage engine.
 
+In practice, Faktory's high-level data design is very similar to [Sidekiq](http://sidekiq.org).
+
 ## Data Design
 
 Faktory uses a single Rocks database to hold all data but separates the data into column families (similar to tables in an RDBMS).  Currently the column families are:
 
 * Working - current set of jobs in-progress, the Busy tab
-* Process - current set of worker processes, the Busy tab
 * Retries - jobs which have failed and are scheduled to retry in the future, the Retries tab
 * Dead - jobs which have failed too often, the Dead tab
 * Scheduled - jobs to be executed in the future, the Scheduled tab
 * Queues - all enqueued jobs
 
-The first two have significant memory caches in Faktory so the data can be referenced/modified quickly.
+Worker heartbeat data is ephemeral.
 
 ## Key Design
 
