@@ -13,7 +13,8 @@ cd /vagrant
 ```
 This command will take about 10 minutes.
 
+## Workflow
 
-If all went well, the Faktory source will be in `/vagrant` and you can now run `make test` or `make build`.
+If all went well, your Faktory source will be mirrored in `/vagrant`.  You can make changes in OSX and run `make test` or `make run` inside Vagrant to verify them.
 
-You can run the server with `make run`.  Assuming you are using OSX, Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can point your web browser in OSX to `localhost:17420` to see the Web UI running on the Linux container in Vagrant.  This makes it easy to make and see modifications to the Web UI.  Unfortunately you will need to restart the server for every change you make as everything is compiled into the binary.
+Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can point your web browser to `localhost:17420` to see the Web UI running on the Linux container in Vagrant.  This makes it easy to make and see modifications to the Web UI.  Unfortunately you will need to restart the server for every change you make as everything is compiled into the binary.
