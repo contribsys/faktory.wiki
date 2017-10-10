@@ -13,7 +13,14 @@ Faktory looks for TLS certificates in two locations: `/etc/faktory/tls` and `~/.
 -rw-r--r--  1 mikeperham  staff  1915 Oct  9 20:33 public.crt
 ```
 
-Best practice is to store your certs wherever the OS convention says (in CentOS, /etc/pki/tls; in Ubuntu, /etc/ssl) and soft link them into the faktory/tls directory.
+Best practice is to store your certs according to the operating system convention (in CentOS, /etc/pki/tls; in Ubuntu, /etc/ssl) and soft link them into the faktory/tls directory:
+
+```
+sudo bash
+ln -s /etc/ssl/cert/my.crt /etc/faktory/tls/public.crt
+ln -s /etc/ssl/private/secret.key /etc/faktory/tls/private.key
+exit
+```
 
 ### Authentication
 
