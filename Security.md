@@ -56,4 +56,4 @@ The `pwdhash` attribute is sha256(password+salt). Salt should be a random string
 => "38c10050a3bfc5084f71ed4291f1bcaaf302e014a148530ddb90617136650b6c"
 ```
 
-The password is passed to the Faktory clients in the URL: tcp://:mypassword@some-hostname.example.com:7419
+The password is passed to the Faktory clients in the URL: `tcp://:mypassword@some-hostname.example.com:7419`
