@@ -4,11 +4,10 @@ Faktory provides for two aspects of security.
 
 Faktory has native support for TLS sockets, providing end-to-end encrypted network connections to the API and Web UI ports.  **If Faktory is listening on a non-localhost interface, TLS is required.**  By default, Faktory binds to localhost and TLS is not required, making local development easy.
 
-Faktory looks for TLS certificates in two locations: `/etc/faktory/tls` and `~/.faktory/tls`.  Your certificate should be two files: `public.crt` and `private.key`.  Faktory supports an optional `ca.crt` for the CA intermediate certificate chain.
+Faktory looks for TLS certificates in two locations: `/etc/faktory/tls` and `~/.faktory/tls`.  Your certificate should be two files: `public.crt` and `private.key`.
 
 ```
 ~/.faktory/tls (master=)$ ls -l
--rw-r--r--  1 mikeperham  staff  4103 Oct  9 20:33 ca.crt
 -rw-r--r--  1 mikeperham  staff  1704 Oct  9 20:33 private.key
 -rw-r--r--  1 mikeperham  staff  1915 Oct  9 20:33 public.crt
 ```
@@ -20,6 +19,22 @@ sudo bash
 ln -s /etc/ssl/cert/my.crt /etc/faktory/tls/public.crt
 ln -s /etc/ssl/private/secret.key /etc/faktory/tls/private.key
 exit
+```
+
+## TLS Problems
+
+If your cert requires an intermediate chain, it's suggested you concatenate it with your public cert to get something which clients can verify:
+
+```
+cat my.crt bundle.crt > public.crt
+```
+
+You can test your cert setup with `openssl s_client -connect hostname:7420 -tls1`.  I get this for the last three lines of output when successful:
+
+```
+    Verify return code: 0 (ok)
+---
+closed
 ```
 
 ### Authentication
