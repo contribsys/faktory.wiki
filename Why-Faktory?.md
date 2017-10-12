@@ -20,12 +20,8 @@ Faktory has several advantages:
 
 ### Other
 
-Other systems aren't designed for background jobs but can but used to implement them, at the risk of being more complicated.
+Other systems aren't designed for background jobs but can but used to implement something resembling them, at the risk of being more complicated.
 
 * rabbitmq
 * nsq
 * kafka
-
-### Support
-
-Like many other job systems, Faktory's core is free and open source.  Unfortunately the price of free is burned out maintainers.  Faktory will have a Pro version for sale which ensures maintenance and support for years to come.
