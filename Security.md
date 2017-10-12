@@ -29,13 +29,15 @@ If your cert requires an intermediate chain, it's suggested you concatenate it w
 cat my.crt bundle.crt > public.crt
 ```
 
-You can test your cert setup with `openssl s_client -connect hostname:7420 -tls1`.  I get this for the last three lines of output when successful:
+You can test your cert setup with `openssl s_client -connect hostname:7420`.  I get this for the last three lines of output when successful:
 
 ```
     Verify return code: 0 (ok)
 ---
 closed
 ```
+
+Note: OSX Sierra uses an ancient version of OpenSSL so you must add `-tls1` to that command above.
 
 ## Authentication
 
