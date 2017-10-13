@@ -23,3 +23,12 @@ Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can p
 ## Binaries
 
 The official distributed Faktory binaries are built with the CentOS 6.x image: `make build` inside the Vagrant box and then `make package` in OSX to package up that built binary with the `fpm` gem.
+
+# OSX
+
+Faktory targets Go 1.9.x.  Other versions might work but aren't tested.  To build a local Faktory binary on OSX, these are the basic steps:
+
+0. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
+1. Install RocksDB `brew install rocksdb`
+2. Run `make prepare` to download other Go dependencies
+3. Run `make` to execute the test suite to verify compilation.
