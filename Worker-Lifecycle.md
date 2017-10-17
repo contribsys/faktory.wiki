@@ -88,6 +88,15 @@ FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument
 
 FAIL should include error data about the failure if possible for display in the Web UI.  Keep in mind that error messages and backtraces can be quite large in many cases.  Out of the box, Faktory limits error messages to 1000 bytes and backtraces to the first 30 lines.
 
+## Information
+
+You can fetch a blob of stats about Faktory with the INFO command:
+
+```
+INFO
+{"faktory"=>{"default_size"=>0, "tasks"=>{"Busy"=>{"reaped"=>0, "size"=>0}, "Dead"=>{"cycles"=>2, "enqueued"=>0, "size"=>0, "wall_time_sec"=>2.472e-05}, "Retries"=>{"cycles"=>23, "enqueued"=>1, "size"=>1, "wall_time_sec"=>0.004135707}, "Scheduled"=>{"cycles"=>23, "enqueued"=>0, "size"=>5, "wall_time_sec"=>0.002255319}}, "total_enqueued"=>6, "total_failures"=>0, "total_processed"=>0, "total_queues"=>3}, "server"=>{"command_count"=>2, "connections"=>1, "faktory_version"=>"0.5.0", "uptime_in_days"=>"0", "used_memory_mb"=>"123 MB"}, "server_utc_time"=>"10:25:39 UTC"}
+```
+
 # Best Practices
 
 ## URL Configuration
