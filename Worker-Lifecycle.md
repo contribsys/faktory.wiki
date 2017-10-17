@@ -9,17 +9,25 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 * Execute
 * Report Result
 
-## Connect
+## Network Connection
 
-The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  Every connection opened to Faktory must first provide an AHOY command with JSON data about the process:
+The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  TLS is required by default when Faktory is not listening on localhost.  You can disable TLS with the `-no-tls` flag if you know that Faktory is listening on an internal network interface and don't want to deal with certificates.
+
+On initial connection, Faktory immediately sends a HI message to the client.  If password authentication is required, the challenge will include a salt:
 
 ```
-AHOY {
+HI\r\n # no password
+HI 12345678\r\n # password required
+```
+
+The client must respond with a HELLO response that includes a `pwdhash` parameter.
+
+```
+HELLO {
  "hostname":"MikeBookPro.local",
  "wid":"4qpc2443vpvai",
  "pid":2676,
  "labels":["golang"],
- "salt":"14e14f43bdf6b383",
  "pwdhash":"1e440e3f3d2db545e9129bb4b63121b6b09d594dae4344d1d2a309af0e2acac1"
 }
 ```
@@ -29,7 +37,7 @@ Definition:
 * wid - worker id, a unique random string for every worker process
 * hostname/pid - specifics about the machine and process for this worker
 * labels - application-specific labels, shown in the Web UI
-* salt/pwdhash - used to authenticate each connection
+* pwdhash - used to authenticate each connection
 
 Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
 
