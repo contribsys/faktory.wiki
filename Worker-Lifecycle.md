@@ -13,7 +13,7 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 
 The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  TLS is required by default when Faktory is not listening on localhost.  You can disable TLS with the `-no-tls` flag if you know that Faktory is listening on an internal network interface and don't want to deal with certificates.
 
-The Faktory protocol is line-oriented.  All messages below are suffixed with "\r\n".
+The Faktory protocol is line-oriented.  All messages from Faktory follow the [Redis protocol format](https://redis.io/topics/protocol).  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
 
 On initial connection, Faktory immediately sends a HI message to the client.  If password authentication is required, the challenge will include a salt:
 
