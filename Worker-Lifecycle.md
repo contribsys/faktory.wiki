@@ -13,14 +13,18 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 
 The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  TLS is required by default when Faktory is not listening on localhost.  You can disable TLS with the `-no-tls` flag if you know that Faktory is listening on an internal network interface and don't want to deal with certificates.
 
+The Faktory protocol is line-oriented.  All messages below are suffixed with "\r\n".
+
 On initial connection, Faktory immediately sends a HI message to the client.  If password authentication is required, the challenge will include a salt:
 
 ```
-HI\r\n # no password
-HI 12345678\r\n # password required
+# no password
+HI
+# password required
+HI 123456789abc
 ```
 
-The client must respond with a HELLO response that includes a `pwdhash` parameter.
+The client must respond with a HELLO response.  In the case of the latter HI, it must include a `pwdhash` parameter where `pwdhash` is `hex(sha256(password+salt))`.  In the case above, the salt is "123456789abc".
 
 ```
 HELLO {
@@ -32,6 +36,8 @@ HELLO {
 }
 ```
 
+If successful, the server responds with "OK" and the connection can now use the full Faktory command set.
+
 Definition:
 
 * wid - worker id, a unique random string for every worker process
@@ -40,12 +46,6 @@ Definition:
 * pwdhash - used to authenticate each connection
 
 Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
-
-## Authentication
-
-`salt` is a nonce string that should change for every connection opening.  The Go client uses the hex form of `time.Now().UnixNanos()`.  A Ruby client might use `Time.now.to_f.to_s`.  A UUID or random 64-bit integer are also good candidates.
-
-`pwdhash` is hex(sha256(password + salt)).
 
 ## Fetching Jobs
 
