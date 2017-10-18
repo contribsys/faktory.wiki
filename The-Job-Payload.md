@@ -8,7 +8,9 @@ A Faktory job is a JSON hash with a few mandatory elements.  The bare minimum:
 }
 ```
 
-The worker uses `jobtype` to determine how to execute this job. The `args` provides necessary input for the job to execute.  `jid` is a unique Job ID for each job.
+The worker uses `jobtype` to determine how to execute this job. The `args` is an array of parameters necessary for the job to execute, it may be empty.  `jid` is a unique Job ID for each job.
+
+You may consider a job as a function invocation.  `jobtype` is the name of the function, `args` is the parameters.
 
 ## Options
 
@@ -23,7 +25,7 @@ You can customize Faktory's behavior by setting additional elements in the JSON 
 ## Custom Data
 
 Faktory workers can have plugins and middleware which need to store additional context with the job payload. 
-Faktory supports a `custom` hash to store arbitrary key/values in the JSON.  This can be extremely helpful for cross-cutting concerns which should propagate between systems.
+Faktory supports a `custom` hash to store arbitrary key/values in the JSON.  This can be extremely helpful for cross-cutting concerns which should propagate between systems, e.g. locale for user-specific text translations, request_id for tracing execution across a complex distributed system, etc.
 
 ```json
 {
@@ -38,4 +40,4 @@ Faktory supports a `custom` hash to store arbitrary key/values in the JSON.  Thi
 }
 ```
 
-Note that Faktory **will** discard any custom data elements outside of the `custom` hash.
+Note that Faktory **will discard** any custom data elements outside of the `custom` hash.
