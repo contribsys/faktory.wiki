@@ -27,7 +27,7 @@ You can customize Faktory's behavior by setting additional elements in the JSON 
 Faktory provides a few, possibly useful pieces of job metadata in the payload:
 
 * `"created_at": "2017-12-20T15:30:17.111222333Z"` - the client may set this or Faktory will fill it in when it receives a job.
-* `"enqueued_at": "2017-12-20T15:30:17.111222333Z"` - the client may set this or Faktory will fill it in when it enqueues a job.
+* `"enqueued_at": "2017-12-20T15:30:17.111222333Z"` - Faktory will set this when it enqueues a job.
 * `"failure": { ...data... }` - a hash with data about this job's most recent failure
 
 ## Custom Data
