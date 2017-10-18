@@ -1,6 +1,6 @@
 A Faktory job is a JSON hash with a few mandatory elements.  The bare minimum:
 
-```
+```json
 {
   "jid": "123861239abnadsa",
   "jobtype": "SomeName",
@@ -25,7 +25,7 @@ You can customize Faktory's behavior by setting additional elements in the JSON 
 Faktory workers can have plugins and middleware which need to store additional context with the job payload. 
 Faktory supports a `custom` hash to store arbitrary key/values in the JSON.  This can be extremely helpful for cross-cutting concerns which should propagate between systems.
 
-```
+```json
 {
   "jid": "123861239abnadsa",
   "jobtype": "SomeName",
