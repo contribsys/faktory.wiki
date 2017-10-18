@@ -8,7 +8,7 @@ A Faktory job is a JSON hash with a few mandatory elements.  The bare minimum:
 }
 ```
 
-The worker uses `jobtype` to determine how to execute this job, the args provide necessary state for the job to run.  JID is a unique ID for each job.
+The worker uses `jobtype` to determine how to execute this job. The `args` provides necessary input for the job to execute.  `jid` is a unique Job ID for each job.
 
 ## Options
 
