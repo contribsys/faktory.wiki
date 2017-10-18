@@ -3,7 +3,7 @@ Faktory is a background job system, allowing applications to scale their data pr
 Faktory has several advantages:
 
 * It's language agnostic - you can run worker processes in any language you want.  If your business goes polyglot, Faktory can too.
-* It's designed for background jobs - you get error handling, the retry process and a very useful Web UI.
+* It's designed for real-world business apps - you write the jobs, it gives you error handling, the retry process and a very useful Web UI.
 * It's all built in - one server binary does it all: data storage, web UI, etc.  No other dependencies; just run a worker process to execute jobs.
 
 ### Language Specific
