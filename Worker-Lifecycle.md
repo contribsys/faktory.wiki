@@ -13,18 +13,24 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 
 The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  TLS is required by default when Faktory is not listening on localhost.  You can disable TLS with the `-no-tls` flag if you know that Faktory is listening on an internal network interface and don't want to deal with certificates.
 
-The Faktory protocol is line-oriented.  All messages from Faktory follow the [Redis protocol format](https://redis.io/topics/protocol).  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
+The Faktory protocol is line-oriented.  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
 
-On initial connection, Faktory immediately sends a HI message to the client.  If password authentication is required, the challenge will include a salt:
+All messages from Faktory follow the [Redis protocol format](https://redis.io/topics/protocol).  For example, when sending an OK response, the server actually writes the bytes "+OK\r\n".
+
+## Initial Handshake
+
+On initial connection, Faktory immediately sends a HI message to the client with a JSON hash.  The "v" attribute is the version of the protocol the server expects and is a monotonically increasing number.  If the value is larger than a client expects, the client should print a message recommending a client upgrade.
 
 ```
 # no password
-HI
+HI {"v":"1"}
 # password required
-HI 123456789abc
+HI {"v":"1","s":"123456789abc"}
 ```
 
-The client must respond with a HELLO response.  In the case of the latter HI, it must include a `pwdhash` parameter where `pwdhash` is `hex(sha256(password+salt))`.  In the case above, the salt is "123456789abc".
+If password authentication is required, the hash will include a nonce (the "s" attribute):
+
+The client must send a HELLO response.  In the case of the latter HI, it must include a `pwdhash` parameter where `pwdhash` is `hex(sha256(password+nonce))`.  In the case above, the nonce is "123456789abc".  If our password is "topsecret", the proper hash would be `hex(sha256("topsecret123456789abc"))`.
 
 ```
 HELLO {
@@ -61,11 +67,11 @@ Notes: the list of queues will be checked in the order given.  If all queues are
 
 * Clients don't poll Faktory with thousands of queue checks per second.
 * Jobs are dispatched to a waiting worker almost instantly, within microseconds of being enqueued.
-* Since the blocking is relatively short, we don't need to worry about TCP keepalives.
+* Since the blocking is relatively short, we don't need to worry about TCP keepalives or network stability.
 
-## Execute
+## Executing Jobs
 
-The FETCH reserves the job for the worker for 30 minutes.  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
+FETCH reserves the job for the worker for N seconds (default of 1800).  The worker **must** send an ACK or FAIL for the Job's JID by that time or the job will be released for re-execution.  You can adjust this timeout by setting the job's `reserve_for` element:
 
 ```ruby
 # ruby
@@ -112,7 +118,7 @@ INFO
   {"command_count"=>2,
    "connections"=>1,
    "faktory_version"=>"0.5.0",
-   "uptime_in_days"=>"0",
+   "uptime"=>"12345",
    "used_memory_mb"=>"123 MB"},
  "server_utc_time"=>"10:25:39 UTC"}
 ```
