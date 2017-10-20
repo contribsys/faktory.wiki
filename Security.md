@@ -39,7 +39,7 @@ closed
 
 Note: OSX Sierra uses an ancient version of OpenSSL so you must add `-tls1` to that command above.
 
-You can disable TLS in Faktory with the `-no-tls` command line option.  This is strongly discouraged but can be useful if you already have stunnel/spiped set up or are using a private network.
+You can disable TLS in Faktory with the `-no-tls` command line option.  This is strongly discouraged but can be useful if you already have stunnel/spiped set up or are using a private network.  You cannot use authentication without TLS enabled.
 
 ## Authentication
 
