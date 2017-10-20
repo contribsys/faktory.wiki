@@ -1,6 +1,6 @@
 Faktory provides for two aspects of security.
 
-## Encryption
+## Encryption via TLS
 
 Faktory has native support for TLS sockets, providing end-to-end encrypted network connections to the API and Web UI ports.  **If Faktory is listening on a non-localhost interface, TLS is required.**  By default, Faktory binds to localhost and TLS is not required, making local development easy.
 
@@ -21,7 +21,7 @@ ln -s /etc/ssl/private/secret.key /etc/faktory/tls/private.key
 exit
 ```
 
-### TLS Problems
+### Problems
 
 If your cert requires an intermediate chain, it's suggested you concatenate it with your public cert to get something which clients can verify:
 
