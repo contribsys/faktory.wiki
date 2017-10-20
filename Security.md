@@ -39,23 +39,31 @@ closed
 
 Note: OSX Sierra uses an ancient version of OpenSSL so you must add `-tls1` to that command above.
 
+You can disable TLS in Faktory with the `-no-tls` command line option.  This is strongly discouraged but can be useful if you already have stunnel/spiped set up or are using a private network.
+
 ## Authentication
 
-Faktory uses a global password to verify client connections.  When connecting, all clients must send an AHOY command to Faktory with two attributes: pwdhash and salt.
+Faktory uses a global password to verify client connections.  When connecting, the server immediately sends a HI challenge with a nonce.  All clients must send a HELLO command to Faktory with a `pwdhash` attribute based on that nonce.
 
 ```
-AHOY {"pwdhash":"d40b8917d7aff72a40a677c55992d2edc1b41331ec3b24641f2affa67b8dba09","salt":"aos,dfis33dkvn"}
+HELLO {"pwdhash":"d40b8917d7aff72a40a677c55992d2edc1b41331ec3b24641f2affa67b8dba09"}
 ```
 
-The `pwdhash` attribute is sha256(password+salt). Salt should be a random string generated unique for each AHOY.  In Ruby, something like `rand.to_s` will work fine:
+The `pwdhash` attribute is hex(sha256(password+nonce)).
 
 ```
-> salt = rand.to_s
-=> "0.2868329546581372"
+> nonce = "2868329546581372"
 > require 'digest/sha1'
-=> true
-> Digest::SHA256.hexdigest("password"+salt)
+> Digest::SHA256.hexdigest("myPassw0rd"+nonce)
 => "38c10050a3bfc5084f71ed4291f1bcaaf302e014a148530ddb90617136650b6c"
 ```
 
 The password is passed to the Faktory clients in the URL: `tcp://:mypassword@some-hostname.example.com:7419`
+
+### Password Configuration
+
+Faktory looks for a password in the FAKTORY_PASSWORD environment variable or in `/etc/faktory/password`.
+
+### Web UI
+
+If Faktory is configured to use a password, the Web UI also enables HTTP Basic Auth with that same password.  The user can be any value.
