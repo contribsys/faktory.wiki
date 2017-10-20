@@ -46,7 +46,9 @@ You can disable TLS in Faktory with the `-no-tls` command line option.  This is 
 Faktory uses a global password to verify client connections.  When connecting, the server immediately sends a HI challenge with a nonce.  All clients must send a HELLO command to Faktory with a `pwdhash` attribute based on that nonce.
 
 ```
-HELLO {"pwdhash":"d40b8917d7aff72a40a677c55992d2edc1b41331ec3b24641f2affa67b8dba09"}
+< HI {"v":"1","s":"2868329546581372"}
+> HELLO {"pwdhash":"d40b8917d7aff72a40a677c55992d2edc1b41331ec3b24641f2affa67b8dba09"}
+< OK
 ```
 
 The `pwdhash` attribute is hex(sha256(password+nonce)).
