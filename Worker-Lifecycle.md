@@ -40,6 +40,7 @@ HELLO {
  "labels":["golang"],
  "pwdhash":"1e440e3f3d2db545e9129bb4b63121b6b09d594dae4344d1d2a309af0e2acac1"
 }
+> OK
 ```
 
 If successful, the server responds with "OK" and the connection can now use the full Faktory command set.
@@ -86,10 +87,12 @@ The result of a job execution is either success, ACK, or failure, FAIL.
 
 ```
 ACK {"jid":"8712638abd2"}
+> OK
 ```
 
 ```
 FAIL {"jid":"8712638abd2", "errtype":"RuntimeError", "message":"Invalid argument", "backtrace":["line1","line2"]}
+> OK
 ```
 
 FAIL should include error data about the failure if possible for display in the Web UI.  Keep in mind that error messages and backtraces can be quite large in many cases.  Out of the box, Faktory limits error messages to 1000 bytes and backtraces to the first 30 lines.
@@ -100,7 +103,7 @@ You can fetch a blob of stats about Faktory with the INFO command:
 
 ```
 INFO
-{"faktory"=>
+> {"faktory"=>
   {"default_size"=>0,
    "tasks"=>
     {"Busy"=>{"reaped"=>0, "size"=>0},
