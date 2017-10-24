@@ -2,7 +2,7 @@ If you want to install binaries, see below.  If you want to check out the source
 
 # Linux
 
-Faktory RPM/DEB binary packages will eventually be available via PackageCloud.io.
+Faktory RPM/DEB binary packages will eventually be available via PackageCloud.io.  You can run Faktory today via the Vagrant boxes in `build/{centos,ubuntu}`.
 
 Want another method?  [Open an issue](../issues/) and let us know.
 
