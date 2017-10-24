@@ -22,7 +22,7 @@ Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can p
 
 ## Binaries
 
-The official distributed Faktory binaries are built with the CentOS 6.x image: `make build` inside the Vagrant box and then `make package` in OSX to package up that built binary with the `fpm` gem.
+Official distributed Faktory binaries are built with the CentOS 6.x image: `make build` inside the Vagrant box and then `make package` in OSX to package up that built binary with the `fpm` gem.
 
 # OSX
 
