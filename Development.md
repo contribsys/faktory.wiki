@@ -4,7 +4,7 @@ Faktory's main target is 64-bit Linux.  There are two Vagrant setups in build/{c
 
 0. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
 1. Install [VirtualBox](https://www.virtualbox.org/) or another platform supported by Vagrant.
-2. Run `cd faktory/build/{ubuntu,centos} && vagrant up` to install and start the box.
+2. Run `cd faktory/build/{ubuntu,centos} && vagrant plugin install vagrant-vbguest && vagrant up` to install and start the box.
 3. Run `vagrant ssh` to connect to the box.
 4. Run the following commands to perform one-time setup:
 ```
