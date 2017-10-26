@@ -4,3 +4,7 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 * [faktory_worker_go](https://github.com/contribsys/faktory_worker_go) - Go
 * [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python3
 * [faktory_worker_php](https://github.com/basekit/faktory_worker_php) - PHP
+
+Other Faktory-related projects?  Add them with a brief description below:
+
+* [project name](link) - description
