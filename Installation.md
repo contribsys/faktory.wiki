@@ -19,6 +19,7 @@ For now we have a [custom tap](https://github.com/contribsys/homebrew-faktory) s
 ```
 > brew tap contribsys/faktory
 > brew install faktory
+[2 minutes pass]
 > faktory
 Faktory 0.5.0
 Copyright © 2017 Contributed Systems LLC
