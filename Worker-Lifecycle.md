@@ -172,5 +172,7 @@ Shut down is surprising hard with all the different deployment tools, environmen
 * Workers should send a BEAT every 15 seconds.
 * The BEAT response may contain a "quiet" or "terminate" signal.
 * Upon seeing "quiet", the worker process should immediately stop further FETCH'ing.
-* Upon seeing "terminate", the worker process should wait up to N seconds for any remaining jobs to finish.  After N seconds, the worker should send FAIL to Faktory for those lingering jobs (so they'll restart) and exit.
+* Upon seeing "terminate", the worker process should wait up to N seconds for any remaining jobs to finish.  After 25 seconds, the worker should send FAIL to Faktory for those lingering jobs (so they'll restart) and exit.
 * Once a worker has been quieted, it must be terminated.  You can't "unquiet" a worker.  Any deploy error/rollback should account for this.
+
+Note that Heroku allows processes up to 30 seconds to exit before a hard `kill`, that's why I recommend 25 above.
