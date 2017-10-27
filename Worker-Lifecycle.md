@@ -54,6 +54,22 @@ Definition:
 
 Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
 
+## Heartbeat
+
+Workers must send a BEAT every N seconds, as proof of liveness.  After 60 seconds without a beat, Faktory will remove them from the Busy page.
+
+```
+BEAT {"wid":"12836123"}
+```
+
+The response can be `OK` or a JSON hash with further data for the worker:
+
+```
+{"signal":"quiet"}
+```
+
+The signal can be either `quiet` or `terminate`.  See Deployment below.
+
 ## Fetching Jobs
 
 A worker can request a job from a list of queues with the `fetch` command:
