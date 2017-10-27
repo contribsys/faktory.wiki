@@ -7,3 +7,4 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Development]] - it's open source, interested in working on the Faktory codebase itself?
 * [[The Job Payload]]
 * [[Security]]
+* [[Related Projects]] - worker libraries and other Faktory-related projects
