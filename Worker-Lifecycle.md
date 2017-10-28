@@ -169,7 +169,7 @@ FAKTORY_PROVIDER=FAKTORYTOGO_URL
 
 Shut down is surprising hard with all the different deployment tools, environments and processes people use.  Some jobs are long-running, some jobs are not idempotent.  My years of experience with Sidekiq has resulted in the following best practices for worker restarts:
 
-* Workers should send a BEAT every 15 seconds.
+* Workers should send a BEAT every 15 seconds, only stopping upon process exit.
 * The BEAT response may contain a "quiet" or "terminate" signal.
 * Upon seeing "quiet", the worker process should immediately stop further FETCH'ing.
 * Upon seeing "terminate", the worker process should wait up to N seconds for any remaining jobs to finish.  After 25 seconds, the worker should send FAIL to Faktory for those lingering jobs (so they'll restart) and exit.
