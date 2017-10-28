@@ -15,7 +15,7 @@ The worker process opens a TCP connection to Faktory.  This connection is design
 
 The Faktory protocol is line-oriented.  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
 
-All messages from Faktory follow the [Redis protocol format](https://redis.io/topics/protocol).  For example, when sending an OK response, the server actually writes the bytes "+OK\r\n".
+All messages from Faktory follow the [Redis protocol format](https://redis.io/topics/protocol).  For example, when sending an OK response, the server actually writes the bytes `+OK\r\n`.
 
 ## Initial Handshake
 
