@@ -2,9 +2,13 @@ If you want to install binaries, see below.  If you want to check out the source
 
 # Docker
 
-You can download and run an image here:
+A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/]]
 
-[[https://hub.docker.com/r/contribsys/faktory/]]
+If you have docker installed, you can download and run it using the following command:
+
+    docker run --rm -it -p 7419:7419 -p 7420:7420 contribsys/faktory:0.5.0 -b 0.0.0.0:7419 -no-tls
+
+Then visit http://localhost:7420/ in your browser to view the web dashboard.
 
 # Linux
 
