@@ -11,7 +11,7 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 
 ## Network Connection
 
-The worker process opens a TCP connection to Faktory.  This connection is designed to be long-lasting.  TLS is required by default when Faktory is not listening on localhost.  You can disable TLS with the `-no-tls` flag if you know that Faktory is listening on an internal network interface and don't want to deal with certificates.
+Each producer and consumer process opens one or more TCP connections to Faktory.  These connections is designed to be long-lasting.
 
 The Faktory protocol is line-oriented.  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
 
@@ -23,14 +23,24 @@ On initial connection, Faktory immediately sends a HI message to the client with
 
 ```
 # no password
-HI {"v":"1"}
+HI {"v":2}
 # password required
-HI {"v":"1","s":"123456789abc"}
+HI {"v":2,"s":"123456789abc","i":1735}
 ```
 
-If password authentication is required, the hash will include a nonce (the "s" attribute):
+If password authentication is required, the hash will include nonce and iterations attributes (the "s" and "i" attributes):
 
-The client must send a HELLO response.  In the case of the latter HI, it must include a `pwdhash` parameter where `pwdhash` is `hex(sha256(password+nonce))`.  In the case above, the nonce is "123456789abc".  If our password is "topsecret", the proper hash would be `hex(sha256("topsecret123456789abc"))`.
+The client must send a HELLO response.  In the case of the latter HI, it must include a `pwdhash` parameter where `pwdhash` is calculated like so:
+
+```
+data = password+nonce
+for i=0; i<iterations; i++ {
+  data = sha256(data)
+}
+hex(data)
+```
+
+A resulting HELLO for a worker process might look like this:
 
 ```
 HELLO {
@@ -42,6 +52,8 @@ HELLO {
 }
 > OK
 ```
+
+If the process is a producer (only pushing jobs, not executing them), then the HELLO can be as simple as `HELLO {}` when no password is required.
 
 If successful, the server responds with "OK" and the connection can now use the full Faktory command set.
 
@@ -65,10 +77,10 @@ BEAT {"wid":"12836123"}
 The response can be `OK` or a JSON hash with further data for the worker:
 
 ```
-{"signal":"quiet"}
+{"state":"quiet"}
 ```
 
-The signal can be either `quiet` or `terminate`.  See Deployment below.
+The state can be either `quiet` or `terminate`.  See Deployment below.
 
 ## Fetching Jobs
 
@@ -78,13 +90,14 @@ A worker can request a job from a list of queues with the `fetch` command:
 FETCH critical default low
 ```
 
-The return value will be empty or the JSON for the job payload.
+The return value will be nil or the JSON for the job payload.
 
 Notes: the list of queues will be checked in the order given.  If all queues are empty, **fetch will block for 2 seconds, waiting for a job from the first queue**.  This short blocking period serves several purposes:
 
-* Clients don't poll Faktory with thousands of queue checks per second.
+* Workers don't poll Faktory with thousands of queue checks per second.
 * Jobs are dispatched to a waiting worker almost instantly, within microseconds of being enqueued.
 * Since the blocking is relatively short, we don't need to worry about TCP keepalives or network stability.
+* Workers can randomize their queue ordering on each FETCH to counteract queue starvation.
 
 ## Executing Jobs
 
@@ -170,9 +183,9 @@ FAKTORY_PROVIDER=FAKTORYTOGO_URL
 Shut down is surprising hard with all the different deployment tools, environments and processes people use.  Some jobs are long-running, some jobs are not idempotent.  My years of experience with Sidekiq has resulted in the following best practices for worker restarts:
 
 * Workers should send a BEAT every 15 seconds, only stopping upon process exit.
-* The BEAT response may contain a "quiet" or "terminate" signal.
+* The BEAT response may contain a "quiet" or "terminate" state change.
 * Upon seeing "quiet", the worker process should immediately stop further FETCH'ing.
-* Upon seeing "terminate", the worker process should wait up to N seconds for any remaining jobs to finish.  After 25 seconds, the worker should send FAIL to Faktory for those lingering jobs (so they'll restart) and exit.
+* Upon seeing "terminate", the worker process should wait up to N seconds for any remaining jobs to finish.  After 25 seconds (see below), the worker should send FAIL to Faktory for those lingering jobs (so they'll restart) and exit.
 * Once a worker has been quieted, it must be terminated.  You can't "unquiet" a worker.  Any deploy error/rollback should account for this.
 
-Note that Heroku allows processes up to 30 seconds to exit before a hard `kill`, that's why I recommend 25 above.
+Note: that Heroku allows processes up to 30 seconds to exit before a hard `kill`, that's why I recommend 25 above.
