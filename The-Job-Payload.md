@@ -10,13 +10,14 @@ A Faktory job is a JSON hash with a few mandatory elements.  The bare minimum:
 
 The worker uses `jobtype` to determine how to execute this job. The `args` is an array of parameters necessary for the job to execute, it may be empty.  `jid` is a unique Job ID for each job.
 
-You may consider a job as a function invocation.  `jobtype` is the name of the function, `args` is the parameters.
+You can think of a job as a function invocation.  `jobtype` is the name of the function, `args` is the parameters.
 
 ## Options
 
 You can customize Faktory's behavior by setting additional elements in the JSON hash:
 
 * `"queue": "default"` - push this job to a particular queue.  The default queue is, unsurprisingly, "default".
+* `"priority": 5` - priority may be 1-9, default is 5.  9 is high priority, 1 is low priority.
 * `"reserve_for": 600` - set the reservation timeout for a job, in seconds.  When a worker fetches a job, it has up to N seconds to ACK or FAIL the job.  After N seconds, the job will be requeued for execution by another worker.  Default is 1800 seconds or 30 minutes, minimum is 60 seconds.
 * `"at": "2017-12-20T15:30:17.111222333Z"` - schedule a job to run at a point in time.  The job will be enqueued within a few seconds of that point in time.  Note the string must be in Go's RFC3339Nano time format.
 * `"retry": 3` - set the number of retries to perform if this job fails.  Default is 25 (which, with exponential backoff, means Faktory will retry the job over a 21 day period).  A value of 0 means the job will not be retried and will be discarded if it fails.  A value of -1 means don't retry but move the job immediately to the Dead set if it fails.
