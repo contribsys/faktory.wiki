@@ -54,7 +54,7 @@ HELLO {
 > OK
 ```
 
-If the process is a producer (only pushing jobs, not executing them), then the HELLO can be as simple as `HELLO {}` when no password is required.
+If the process is a producer (only pushing jobs, not executing them), then the HELLO can be as simple as `HELLO {"v":2}` when no password is required.
 
 If successful, the server responds with "OK" and the connection can now use the full Faktory command set.
 
