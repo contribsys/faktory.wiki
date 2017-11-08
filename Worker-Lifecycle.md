@@ -48,7 +48,8 @@ HELLO {
  "wid":"4qpc2443vpvai",
  "pid":2676,
  "labels":["golang"],
- "pwdhash":"1e440e3f3d2db545e9129bb4b63121b6b09d594dae4344d1d2a309af0e2acac1"
+ "pwdhash":"1e440e3f3d2db545e9129bb4b63121b6b09d594dae4344d1d2a309af0e2acac1",
+ "v":2
 }
 > OK
 ```
@@ -63,6 +64,7 @@ Definition:
 * hostname/pid - specifics about the machine and process for this worker
 * labels - application-specific labels, shown in the Web UI
 * pwdhash - used to authenticate each connection
+* v - the protocol version the client expects
 
 Hostname and PID are informational, for debugging use in the Web UI, but not useful in all environments (e.g. Heroku, containers).
 
