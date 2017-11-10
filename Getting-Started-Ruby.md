@@ -65,8 +65,25 @@ You should see output like this, showing 10 jobs running over the next 10 second
 2017-11-10T23:49:31.562Z 49747 TID-oum1nssb8 SomeWorker JID-c233c86097a8e699 INFO: done: 1.002 sec
 ```
 
-Beyond that, the faktory-worker process will sit quietly waiting for jobs.  Now your apps can use `Faktory::Client` to push jobs to Faktory so that your faktory-worker process will process them. In fact, Faktory's Ruby API is very similar to Sidekiq -- if you know Sidekiq, much of this should look familiar.
+Beyond that, the faktory-worker process will sit quietly waiting for jobs which will never come.  Sad!
+
 
 ## Next Steps
 
-Faktory doesn't currently have an ActiveJob adapter but I expect that to be fixed quickly; that's a natural next step if you want to quickly migrate an existing Rails application.
+faktory_worker_ruby doesn't currently have an ActiveJob adapter but I expect that to be fixed quickly; that's a natural next step if you want to quickly migrate an existing Rails application.
+
+Your apps can use `Faktory::Client` to push jobs to Faktory so that your faktory-worker process will process them. In fact, faktory_worker_ruby's API is very similar to Sidekiq -- if you know Sidekiq, much of this should look very familiar:
+
+```ruby
+class SomeWorker
+  include Faktory::Job
+  faktory_options retry: 5, priority: 3
+
+  def perform(*args)
+    puts "Hello, I am #{jid} with args #{args}"
+    sleep 1
+  end
+end
+
+SomeWorker.perform_async(1, 2, 3)
+```
