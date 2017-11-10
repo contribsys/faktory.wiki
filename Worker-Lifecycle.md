@@ -19,7 +19,7 @@ All messages from Faktory follow the [Redis protocol format](https://redis.io/to
 
 ## Initial Handshake
 
-On initial connection, Faktory immediately sends a HI message to the client with a JSON hash.  The "v" attribute is the version of the protocol the server expects and is a monotonically increasing number.  If the value is larger than a client expects, the client should print a message recommending a client upgrade.
+On initial connection, Faktory immediately sends a HI message to the client with a JSON hash.  The "v" attribute is the version of the protocol the server expects and is a monotonically increasing number.  The version will be bumped any time there is a change in protocol, even minor.  **After Faktory 1.0 is released, any breaking protocol change will be denoted with a major version bump in Faktory itself.**  If the server protocol version is larger than a client expects, the client should print a message recommending a client upgrade.
 
 ```
 # no password
