@@ -17,7 +17,7 @@ Open <http://localhost:7420> to see the Web UI.  It's empty, let's fix that!  Le
 
 ## Create a Ruby app
 
-In your terminal, create app.rb:
+In your terminal, create `app.rb`:
 
 ```ruby
 require 'connection_pool'
@@ -34,7 +34,7 @@ class SomeWorker
 end
 
 # push a dummy job to Faktory for us to immediately process
-$pool = ConnectionPool.new { Faktory::Client.new(debug: true) }
+$pool = ConnectionPool.new { Faktory::Client.new }
 $pool.with do |faktory|
   faktory.push({ queue: :critical, jobtype: 'SomeWorker', jid: SecureRandom.hex(8), args:[8,2,3,"\r\n"] })
   10.times {|idx| faktory.push({ jobtype: 'SomeWorker', jid: SecureRandom.hex(8), args:[1,2,3,"\r\n"], at: (Time.now.utc + idx).iso8601 })}
@@ -86,4 +86,14 @@ class SomeWorker
 end
 
 SomeWorker.perform_async(1, 2, 3)
+```
+
+You can point faktory_worker_ruby to a custom Faktory location with the `FAKTORY_URL` environment variable (note the optional password used here to secure access):
+
+```
+# start faktory with a password
+FAKTORY_PASSWORD=mypassword faktory
+
+# tell the ruby worker to use the same password
+FAKTORY_URL=tcp://:mypassword@localhost:7419 bundle exec faktory-worker
 ```
