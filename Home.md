@@ -2,9 +2,15 @@ Welcome to the Faktory wiki!
 
 Faktory is a language-agnostic, persistent background job system.
 
-* [[Worker Lifecycle]]
-* [[Installation]] - still a work in progress, binaries installers soon
+### Getting Started?
+
+* [[Installation]] - how to install Faktory
+* [[Getting Started Ruby]] - start here if you want to process Faktory jobs using Ruby
+
+### More Detail
+
 * [[Development]] - it's open source, interested in working on the Faktory codebase itself?
-* [[The Job Payload]]
-* [[Security]]
+* [[Worker Lifecycle]] - how to implement a worker package
+* [[The Job Payload]] - the job payload is the core data structure for Faktory
+* [[Security]] - how to secure Faktory
 * [[Related Projects]] - worker libraries and other Faktory-related projects
