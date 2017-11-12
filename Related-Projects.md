@@ -2,7 +2,7 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 
 * [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby) - Ruby
 * [faktory_worker_go](https://github.com/contribsys/faktory_worker_go) - Go
-* [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python3
+* [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python
 * [faktory_worker_php](https://github.com/basekit/faktory_worker_php) - PHP
 * [faktory-rs](https://github.com/jonhoo/faktory-rs) - Rust
 * [faktory_worker_ex](https://github.com/cjbottaro/faktory_worker_ex) - Elixir
