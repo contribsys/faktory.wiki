@@ -88,12 +88,10 @@ end
 SomeWorker.perform_async(1, 2, 3)
 ```
 
-You can point faktory_worker_ruby to a custom Faktory location with the `FAKTORY_URL` environment variable (note the optional password used here to secure access):
+You can point faktory_worker_ruby to a custom Faktory location with the `FAKTORY_URL` environment variable:
 
 ```
-# start faktory with a password
-FAKTORY_PASSWORD=mypassword faktory
-
-# tell the ruby worker to use the same password
-FAKTORY_URL=tcp://:mypassword@localhost:7419 bundle exec faktory-worker
+FAKTORY_URL=tcp://internal-host.private-network.example.com:7419 bundle exec faktory-worker
 ```
+
+See the [[Security]] page for tips on using Faktory over a network.
