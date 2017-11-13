@@ -33,12 +33,10 @@ class SomeWorker
   end
 end
 
-# push a dummy job to Faktory for us to immediately process
-$pool = ConnectionPool.new { Faktory::Client.new }
-$pool.with do |faktory|
-  faktory.push({ queue: :critical, jobtype: 'SomeWorker', jid: SecureRandom.hex(8), args:[8,2,3,"\r\n"] })
-  10.times {|idx| faktory.push({ jobtype: 'SomeWorker', jid: SecureRandom.hex(8), args:[1,2,3,"\r\n"], at: (Time.now.utc + idx).iso8601 })}
-end
+# schedule a job to execute ASAP
+SomeWorker.perform_async(1,2,3)
+# schedule a bunch of jobs to execute a few seconds in the future
+10.times {|idx| SomeWorker.perform_in(idx, 1, 2, 3) }
 ```
 
 and `Gemfile`:
