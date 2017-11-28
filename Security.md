@@ -20,6 +20,27 @@ The password is passed to the Faktory clients in the URL: `tcp://:mypassword@som
 
 Faktory looks for a password in the FAKTORY_PASSWORD environment variable or in `/etc/faktory/password`.
 
+#### Random Password
+
+Here's a one-liner to create a random hex password:
+
+```
+$ dd count=1 if=/dev/urandom 2>&1| shasum | tail -1 | cut -c1-32
+0bf64d9491ca65b48f9fe07636680b1d
+```
+
+If you're using Docker, you can add the password as a managed secret.
+
+```
+$ echo "0bf64d9491ca65b48f9fe07636680b1d" | docker secret create faktory_password -
+```
+
+and then mount it into your Faktory container:
+
+```
+$ docker service create --name faktory --secret src=faktory_password,target=/etc/faktory/password contribsys/faktory:latest
+```
+
 ### Web UI
 
 If Faktory is configured to use a password, the Web UI also enables HTTP Basic Auth with that same password.  The username can be any value.
