@@ -2,9 +2,14 @@ If you want to install binaries, see below.  If you want to check out the source
 
 # Docker
 
-A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/]].  Install it per the directions there.
+A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/]].
 
-Visit http://localhost:7420/ in your browser to view the web dashboard.
+```
+docker pull contribsys/faktory
+docker run --rm -it -v faktory-data:/var/lib/faktory -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/faktory:latest -b 0.0.0.0:7419 -e production
+```
+
+Now visit [[http://localhost:7420/]] in your browser to view the web dashboard.  Note that Docker for Mac has a 2-3x performance penalty over running Faktory directly but it'll still handle 1000+ jobs/sec.  Linux performance should be normal.
 
 # Linux
 
