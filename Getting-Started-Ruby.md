@@ -86,10 +86,10 @@ end
 SomeWorker.perform_async(1, 2, 3)
 ```
 
-You can point faktory_worker_ruby to a custom Faktory location with the `FAKTORY_URL` environment variable:
+You can point faktory_worker_ruby to a custom Faktory location with the `FAKTORY_PROVIDER` and `FAKTORY_URL` environment variables:
 
 ```
-FAKTORY_URL=tcp://internal-host.private-network.example.com:7419 bundle exec faktory-worker
+FAKTORY_PROVIDER=FAKTORY_URL FAKTORY_URL=tcp://internal-host.private-network.example.com:7419 bundle exec faktory-worker
 ```
 
 See the [[Security]] page for tips on using Faktory over a network.
