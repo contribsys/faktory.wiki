@@ -1,3 +1,5 @@
+## Workers
+
 Worker processes fetch and execute the jobs from Faktory.  If you have a worker project, add it to the list here:
 
 * [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby) - Ruby
@@ -9,6 +11,15 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 * [faktory_worker_node](https://github.com/jbielick/faktory_worker_node) - Node
 * [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
+
+## Managed Services
+
+These companies provide Faktory-as-a-service to anyone who does not want to operate Faktory themselves.
+
+* [Ackfoundry](https://ackfoundry.com)
+* [Konglomerate](http://konglomerate.io/)
+
+## Others?
 
 Other Faktory-related projects?  Add them with a brief description below:
 
