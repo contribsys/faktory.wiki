@@ -5,7 +5,7 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 * [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python
 * [faktory_worker_php](https://github.com/basekit/faktory_worker_php) - PHP
 * [faktory-rs](https://github.com/jonhoo/faktory-rs) - Rust
-* [faktory_worker_ex](https://github.com/cjbottaro/faktory_worker_ex) - Elixir
+* [faktory_worker_ex](https://github.com/santiment/faktory_worker_ex) - Elixir
 * [faktory_worker_node](https://github.com/jbielick/faktory_worker_node) - Node
 * [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
