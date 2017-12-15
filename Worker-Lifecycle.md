@@ -11,7 +11,7 @@ A Faktory worker process uses one or more threads to execute jobs.  The four ste
 
 ## Network Connection
 
-Each producer and consumer process opens one or more TCP connections to Faktory.  These connections is designed to be long-lasting.
+Each producer and consumer process opens one or more TCP connections to Faktory.  These connections are designed to be long-lasting.
 
 The Faktory protocol is line-oriented.  Most messages from the client worker to Faktory follow the general format: `VERB {JSON}`.
 
