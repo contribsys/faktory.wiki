@@ -35,4 +35,4 @@ Set `"retry": 0` in the job payload.  The job will be discarded, even if Faktory
 
 ### Do worker crashes trigger retries?
 
-No, a worker that crashes will cause Faktory to re-enqueue the job after the job reservation times out.  This is not considered a retry since it did not result from an explicit FAIL.
+Yes, any jobs left over by a worker crash will cause Faktory to re-enqueue the job after the job reservation times out.  This is treated identical to a FAIL.
