@@ -22,6 +22,6 @@ Drawbacks:
 * faktory_redis_sock - location of named socket, defaults to `/var/run/faktory/default.sock`
 * faktory_redis_bin - location of Redis binary, defaults to searching PATH
 
-Faktory will start the Redis binary itself with a custom redis.conf.  Faktory will not use an existing, running Redis instance; this is so Faktory controls its own Redis and access to the data.  I want to avoid shared tenancy, misconfigurations and any associated support issues.
+Faktory will start the Redis binary itself with a custom redis.conf.  **Faktory will not use an existing, running Redis instance**; this is so Faktory controls its own Redis and access to the data.  I want to avoid shared tenancy, misconfigurations and any associated support issues.
 
 You will still be able to connect redis-cli to the named socket to muck about but beware that Faktory is running too so data can change in real-time.
