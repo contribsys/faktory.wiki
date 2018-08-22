@@ -8,5 +8,20 @@ Faktory 1.0 will switch from RocksDB storage to an "embedded" version of Redis. 
 
 Drawbacks:
 
-* The Redis command set is not specifically tuned for Faktory so some current Faktory features are harder than necessary or will need to be removed.  A reliable pop operation from multiple queues is overly difficult, job prioritization is slow, etc.
-* Performance is harder to ensure.  Faktory will require a named socket connection to Redis, ensuring that Redis is running on localhost and therefore guaranteed to be fast.
+* The Redis command set is not specifically tuned for Faktory so some current Faktory features are harder than necessary or will need to be removed.  A reliable pop operation from multiple queues is overly difficult, job prioritization is a O(log N) operation not O(1), etc.
+* Performance is harder to ensure if using a non-localhost Redis.
+
+## Implementation
+
+* Faktory will require a named socket connection to Redis, ensuring that Redis is running on localhost and therefore guaranteed to be fast.
+* Redis 3.2+ is required.
+
+## Configuration
+
+* faktory_redis_dir - directory which holds the RDB, defaults to `/var/lib/faktory/default/`
+* faktory_redis_sock - location of named socket, defaults to `/var/run/faktory/default.sock`
+* faktory_redis_bin - location of Redis binary, defaults to searching PATH
+
+Faktory will start the Redis binary itself with a custom redis.conf.  Faktory will not use an existing, running Redis instance; this is so Faktory controls its own Redis and access to the data.  I want to avoid shared tenancy, misconfigurations and any associated support issues.
+
+You will still be able to connect redis-cli to the named socket to muck about but beware that Faktory is running too so data can change in real-time.
