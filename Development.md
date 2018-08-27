@@ -22,10 +22,11 @@ Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can p
 
 # OSX
 
-Faktory targets Go 1.9.x.  Other versions might work but aren't tested.  To build a local Faktory binary on OSX, these are the basic steps:
+To build a local Faktory binary on OSX, these are the basic steps:
 
-0. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
-1. Install RocksDB `brew install rocksdb`
-2. Run `make prepare` to download other Go dependencies
-3. Run `make test` to execute the test suite to verify compilation.
-4. Run `make build` to compile binaries.
+1. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
+1. Install Redis `brew install redis`
+1. Install Go `brew install go`
+1. Run `make prepare` to download other Go dependencies
+1. Run `make test` to execute the test suite to verify compilation.
+1. Run `make build` to compile binaries.
