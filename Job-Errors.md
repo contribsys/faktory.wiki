@@ -31,7 +31,7 @@ Set `"retry": 6` in the job payload, where 6 is the chosen retry count.  After t
 
 ### How do I disable retry completely?
 
-Set `"retry": 0` in the job payload.  The job will be discarded, even if Faktory sees a FAIL.  It will not go to the Dead Set.  Jobs must be retried at least once to go to the Dead Set.
+Set `"retry": 0` in the job payload.  The job will go to the Dead set if it fails.  Set `"retry": -1` if you want jobs to be completely ephemeral and not saved to the Dead set.
 
 ### Do worker crashes trigger retries?
 
