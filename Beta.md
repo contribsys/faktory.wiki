@@ -23,4 +23,4 @@ You need to provide a Docker volume named faktory-data, which will hold Faktory'
 
 ### DEB/RPM:
 
-Binaries are not available yet but you can make your own DEB/RPM via `make prepare; make test; make build; make package`.  You will need to ensure your system has Redis installed locally and in Faktory's PATH (it does not need to be running).
+Binaries are not available yet but you can make your own DEB/RPM if you have a local Go development toolchain with `make prepare; make test; make clean build package`.  You will need to ensure your server system has Redis installed locally and in Faktory's PATH (it does not need to be running).
