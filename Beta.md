@@ -12,8 +12,14 @@ Faktory starts a private copy of Redis as a child process.  This Redis does not 
 ### Docker:
 
 ```
-docker run --restart always --rm -it -v faktory-data:/var/lib/faktory -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/faktory:0.9.0-beta2 /faktory -b 0.0.0.0:7419 -w 0.0.0.0.:7420 -e production
+docker run --restart always --rm -it 
+  -v faktory-data:/var/lib/faktory 
+  -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 
+  contribsys/faktory:0.9.0-beta2
+  /faktory -b 0.0.0.0:7419 -w 0.0.0.0.:7420 -e production
 ```
+
+You need to provide a Docker volume named faktory-data, which will hold Faktory's persistent data across container restarts.
 
 ### DEB/RPM:
 
