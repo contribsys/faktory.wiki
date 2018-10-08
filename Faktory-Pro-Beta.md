@@ -26,3 +26,38 @@ You need to provide a Docker volume named faktory-data, which will hold Faktory'
 Binaries are not available yet but you can make your own systemd-native DEB/RPM if you have a local Go development toolchain with `make prepare; make test; make clean build package`.  You will need to ensure your server system has Redis installed locally and in Faktory's PATH (it does not need to be running).
 
 Binary package distribution is still a hard problem for OSS projects, suggestions welcome.
+
+## Features
+
+### Cron
+
+Faktory Pro can enqueue jobs periodically by adding a TOML file to /etc/faktory/conf.d with your set of cron jobs:
+
+```toml
+[[cron]]
+  schedule = "*/5 * * * *"
+  [cron.job]
+    type = "FiveJob"
+    queue = "critical"
+    [cron.job.custom]
+      foo = "bar"
+
+[[cron]]
+  schedule = "12 * * * *"
+  [cron.job]
+    type = "HourlyReport"
+    retry = 3
+
+[[cron]]
+  schedule = "* * * * *"
+  [cron.job]
+    type = "EveryMinute"
+```
+
+Note the ability to configure the queue, retries and custom job elements.  You may have as many TOML files in /etc/faktory/conf.d as you wish, all `[[cron]]` elements will be merged together.
+
+## Redis Gateway
+
+Faktory uses a local copy of Redis to maintain and persist job data but does not expose it via TCP for security and support reasons.  Faktory Pro can configure Redis to listen on a port, allowing replicas, remote access and other operational activities.  To do this, you set `FAKTORY_REDIS_PORT=16379`.
+
+> **WARNING**: Faktory's Redis must not be shared with any other application or infrastructure. It should be treated as read only if Faktory is running.
