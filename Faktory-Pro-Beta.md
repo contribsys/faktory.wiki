@@ -77,7 +77,9 @@ The gateway port is not reconfigurable at runtime.  If you want to enable or dis
 
 ## Expiring Jobs
 
-Faktory can automatically expire jobs which have passed a preset time.  You provide an expiration time in the job's custom data:
+Faktory can automatically expire jobs which have passed a preset time.  Expiring jobs are very useful for actions which aren't useful after some time: things like cache invalidation, creating time-sensitive reports, etc.
+
+You provide an expiration time in the job's custom data:
 
 ```ruby
 require 'time'
@@ -95,3 +97,4 @@ client.push(job)
 Faktory will log a message when it expires a job; this is so jobs don't just "disappear" and there is a record of their expiration.
 
 > D 2018-10-08T21:24:05.846Z JID 3374020d83e39c34: Halt: job expired
+
