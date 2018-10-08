@@ -81,10 +81,12 @@ Faktory can automatically expire jobs which have passed a preset time.  You prov
 
 ```ruby
 require 'time'
+one_hour_from_now = (Time.now + 3600).utc
+
 job = {
   'jobtype' => 'SomeJob', 
   'args' => [1,2,3],
-  'custom' => { 'expires_at' => 2.days.from_now.iso8601 } # "2018-10-10T21:19:35Z"
+  'custom' => { 'expires_at' => one_hour_from_now.iso8601 } # "2018-10-10T21:19:35Z"
 }
 client = Faktory::Client.new
 client.push(job)
