@@ -31,7 +31,7 @@ Binary package distribution is still a hard problem for OSS projects, suggestion
 
 ### Cron
 
-Faktory Pro can enqueue jobs periodically by adding a TOML file to /etc/faktory/conf.d with your set of cron jobs:
+Faktory Pro can enqueue jobs periodically by adding a TOML file to `/etc/faktory/conf.d` with your set of cron jobs:
 
 ```toml
 [[cron]]
@@ -56,8 +56,21 @@ Faktory Pro can enqueue jobs periodically by adding a TOML file to /etc/faktory/
 
 Note the ability to configure the queue, retries and custom job elements.  You may have as many TOML files in /etc/faktory/conf.d as you wish, all `[[cron]]` elements will be merged together.
 
+Faktory Pro will reload cron jobs (really all configuration) without shutting down if you send the HUP signal:
+
+```
+# systemd service
+ExecReload=/bin/kill -HUP $MAINPID
+> systemctl reload faktory
+
+# docker container
+> docker kill --signal=HUP <container>
+```
+
 ## Redis Gateway
 
-Faktory uses a local copy of Redis to maintain and persist job data but does not expose it via TCP for security and support reasons.  Faktory Pro can configure Redis to listen on a port, allowing replicas, remote access and other operational activities.  To do this, you set `FAKTORY_REDIS_PORT=16379`.
+Faktory uses a local copy of Redis to maintain and persist job data but does not expose it via TCP for security and support reasons.  Faktory Pro can configure Redis to listen on a port, allowing replicas, remote access and other operational activities.  To do this, you set `FAKTORY_REDIS_PORT=16379` (or whichever port you want).
 
 > **WARNING**: Faktory's Redis must not be shared with any other application or infrastructure. It should be treated as read only if Faktory is running.
+
+The gateway port is not reconfigurable at runtime.  If you want to enable or disable it, you must restart Faktory.
