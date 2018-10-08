@@ -74,3 +74,20 @@ Faktory uses a local copy of Redis to maintain and persist job data but does not
 > **WARNING**: Faktory's Redis must not be shared with any other application or infrastructure. It should be treated as read only if Faktory is running.
 
 The gateway port is not reconfigurable at runtime.  If you want to enable or disable it, you must restart Faktory.
+
+## Expiring Jobs
+
+Faktory can automatically expire jobs which have passed a preset time.  You provide an expiration time in the job's custom data:
+
+```ruby
+require 'time'
+job = {
+  'jobtype' => 'SomeJob', 
+  'args' => [1,2,3],
+  'custom' => { 'expires_at' => 2.days.from_now.iso8601 } # "2018-10-10T21:19:35Z"
+}
+client = Faktory::Client.new
+client.push(job)
+```
+
+Faktory will log a message when it expires a job; this is so jobs don't just "disappear" and there is a record of their expiration.
