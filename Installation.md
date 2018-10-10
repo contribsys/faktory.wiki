@@ -11,7 +11,9 @@ Faktory RPM/DEB binary packages are available at [the releases page](https://git
 > brew install faktory
 [2 minutes pass]
 > faktory
-```# Docker
+```
+
+# Docker
 
 A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/]].
 
