@@ -23,9 +23,7 @@ You need to provide a Docker volume named faktory-data, which will hold Faktory'
 
 ### DEB/RPM:
 
-Binaries are not available yet but you can make your own systemd-native DEB/RPM if you have a local Go development toolchain with `make prepare; make test; make clean build package`.  You will need to ensure your server system has Redis installed locally and in Faktory's PATH (it does not need to be running).
-
-Binary package distribution is still a hard problem for OSS projects, suggestions welcome.
+Binaries are not available yet but you can make your own systemd-native DEB/RPM if you have a local Go development toolchain with `make (deb|rpm)`.
 
 ## Features
 
