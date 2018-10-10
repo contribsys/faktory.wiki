@@ -1,6 +1,17 @@
 If you want to install binaries, see below.  If you want to check out the source and build it yourself, please see the [[Development]] wiki page.
 
-# Docker
+# Linux
+
+Faktory RPM/DEB binary packages are available at [the releases page](https://github.com/contribsys/faktory/releases).  They work with any 64-bit Linux using systemd.
+
+# OSX
+
+```
+> brew tap contribsys/faktory
+> brew install faktory
+[2 minutes pass]
+> faktory
+```# Docker
 
 A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/]].
 
@@ -23,15 +34,3 @@ docker run --rm -it -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/fak
 
 Now visit [[http://localhost:7420/]] in your browser to view the web dashboard.  Note that Docker for Mac has a 2-3x performance penalty over running Faktory directly but it'll still handle 1000+ jobs/sec.  Linux performance should be normal.
 
-# Linux
-
-Faktory RPM/DEB binary packages can be built via the Vagrant boxes in `build/{centos,ubuntu}`.  We will provide pre-built packages starting with the 1.0 release.
-
-# OSX
-
-```
-> brew tap contribsys/faktory
-> brew install faktory
-[2 minutes pass]
-> faktory
-```
