@@ -23,5 +23,5 @@ You need to provide a Docker volume named faktory-data, which will hold Faktory'
 
 ### DEB/RPM:
 
-Binaries are not available yet but you can make your own systemd-native DEB/RPM if you have a local Go development toolchain with `make (deb|rpm)`.
+Binaries are available at the [Faktory releases page](https://github.com/contribsys/faktory/releases).
 
