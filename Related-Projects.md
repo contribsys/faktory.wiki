@@ -17,7 +17,6 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 
 These companies provide Faktory-as-a-service to anyone who does not want to operate Faktory themselves.
 
-* [Ackfoundry](https://www.ackfoundry.com)
 * [Konglomerate](http://konglomerate.io/)
 
 ## Others?
