@@ -9,9 +9,10 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 * [faktory-rs](https://github.com/jonhoo/faktory-rs) - Rust
 * [faktory_worker_ex](https://github.com/cjbottaro/faktory_worker_ex) - Elixir
 * [faktory_worker_node](https://github.com/jbielick/faktory_worker_node) - Node
-* [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
 * [faktory.cr](https://github.com/calebuharrison/faktory.cr) - Crystal
+
+* [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET (discontinued)
 
 ## Managed Services
 
