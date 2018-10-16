@@ -2,7 +2,14 @@ If you want to install binaries, see below.  If you want to check out the source
 
 # Linux
 
-Faktory RPM/DEB binary packages are available at [the releases page](https://github.com/contribsys/faktory/releases).  They work with any 64-bit Linux using systemd.
+Faktory RPM/DEB binary packages are available at [the releases page](https://github.com/contribsys/faktory/releases).  They work with any 64-bit Linux using systemd.  Install them like so:
+
+```
+# DEB distros like Ubuntu
+dpkg -i <filename.deb>
+# RPM distros like CentOS
+yum install <filename.rpm>
+```
 
 # OSX
 
@@ -33,6 +40,5 @@ You can choose not to use a persistent volume in development so your job databas
 docker run --rm -it -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/faktory:latest
 ```
 
-
-Now visit [[http://localhost:7420/]] in your browser to view the web dashboard.  Note that Docker for Mac has a 2-3x performance penalty over running Faktory directly but it'll still handle 1000+ jobs/sec.  Linux performance should be normal.
+Now visit [[http://localhost:7420/]] in your browser to view the web dashboard. Note that Docker for Mac has a 2-3x performance penalty over running Faktory directly but it'll still handle 1000+ jobs/sec. Linux performance should be normal.
 
