@@ -14,7 +14,7 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 
 ## Discontinued / Unsupported
 
-* [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET (discontinued)
+* [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET
 
 ## Managed Services
 
