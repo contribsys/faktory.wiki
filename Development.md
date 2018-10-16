@@ -1,24 +1,13 @@
-Faktory's main target is 64-bit Linux.  There are two Vagrant setups in build/{centos,ubuntu} for building your own Faktory binary.  The Ubuntu image is modern 16.04, the CentOS image is old 6.9.
+Faktory's main target is 64-bit Linux.  If you have a Go development environment set up, it will be quick and easy to get started.
 
-## Setup
+# Linux
 
-0. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
-1. Install [VirtualBox](https://www.virtualbox.org/) or another platform supported by Vagrant.
-2. Run `cd faktory/build/{ubuntu,centos} && vagrant plugin install vagrant-vbguest && vagrant up` to install and start the box.
-3. Run `vagrant ssh` to connect to the box.
-4. Run the following commands to perform one-time setup:
-```
-cd /faktory/build
-cd ubuntu # or centos
-./setup.sh
-```
-This command will take about 10 minutes.
-
-## Workflow
-
-If all went well, your Faktory source will be mirrored in `/faktory`.  You can make changes in OSX and run `make test` or `make run` inside Vagrant to verify them.
-
-Vagrant will forward the API and web ports to 17419 and 17420 on OSX.  You can point your web browser to `localhost:17420` to see the Web UI running on the Linux container in Vagrant.  This makes it easy to make and see modifications to the Web UI.  Unfortunately you will need to restart the server for every change you make as everything is compiled into the binary.
+1. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
+1. Install Go 1.10.3 and Redis 3.0 or greater.  Redis must be in your PATH.
+1. Run `make prepare` to download other Go dependencies
+1. Run `make test` to execute the test suite to verify compilation.
+1. Run `make build` to compile a binary.
+1. Run `make package` to build RPM/DEB files.
 
 # OSX
 
