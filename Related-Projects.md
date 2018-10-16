@@ -12,6 +12,8 @@ Worker processes fetch and execute the jobs from Faktory.  If you have a worker 
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
 * [faktory.cr](https://github.com/calebuharrison/faktory.cr) - Crystal
 
+## Discontinued / Unsupported
+
 * [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET (discontinued)
 
 ## Managed Services
