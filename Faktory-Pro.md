@@ -22,9 +22,10 @@ Then, add your credentials to `/etc/apt/auth.conf`:
 machine dl.contribsys.com login $USERNAME password $PASSWORD
 ```
 
-Now update and install `faktory-pro`:
+Now add our public key, update and install `faktory-pro`:
 
 ```
+curl https://dl.contribsys.com/public.gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y faktory-pro
 ```
