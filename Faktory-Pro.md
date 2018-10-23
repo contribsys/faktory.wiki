@@ -1,5 +1,41 @@
+## Purchase
+
+TBA
+
+## Installation
+
+Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
+
+```
+sudo apt-get install -y apt-transport-https
+```
+
+Next, add `/etc/apt/sources.list.d/contribsys.list`:
+
+```
+deb https://dl.contribsys.com/fpro/debian all main
+```
+
+Then, add your credentials to `/etc/apt/auth.conf`:
+
+```
+machine dl.contribsys.com login $USERNAME password $PASSWORD
+```
+
+Now update and install `faktory-pro`:
+
+```
+sudo apt-get update
+sudo apt-get install -y faktory-pro
+```
+
+It will replace any `faktory` package you already have installed.
 
 ## Features
+
+### Package Repository
+
+Faktory OSS releases are distributed as package files which must be downloaded and installed manually.  Faktory Pro is distributed via a standard DEB/RPM repository for easy upgrades.
 
 ### Cron
 
