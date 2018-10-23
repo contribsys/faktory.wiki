@@ -10,7 +10,7 @@ Upon purchase, you will be emailed a username/password combination.  You will us
 sudo apt-get install -y apt-transport-https
 ```
 
-Next, add `/etc/apt/sources.list.d/contribsys.list`:
+Next, add `/etc/apt/sources.list.d/faktory.list`:
 
 ```
 deb https://dl.contribsys.com/fpro/debian all main
