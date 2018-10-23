@@ -13,7 +13,7 @@ sudo apt-get install -y apt-transport-https
 Next, add `/etc/apt/sources.list.d/faktory.list`:
 
 ```
-deb https://dl.contribsys.com/fpro/debian all main
+deb https://dl.contribsys.com/fpro/apt all main
 ```
 
 Then, add your credentials to `/etc/apt/auth.conf`:
