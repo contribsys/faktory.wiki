@@ -32,6 +32,35 @@ sudo apt-get install -y faktory-pro
 
 It will replace any `faktory` package you already have installed.
 
+## Docker
+
+Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so we'll build our own Faktory Pro Docker image by replacing the binary:
+
+### Step 1
+
+Extract the Faktory Pro binary from the .deb:
+
+```sh
+apt download faktory-pro
+ar -x faktory-pro*.deb
+tar -xjf data.tar.bz2 ./usr/bin/faktory
+```
+
+### Step 2
+
+Build the modified Docker image by creating this Dockerfile and running `docker build .`:
+
+```docker
+# Dockerfile
+FROM contribsys/faktory:latest
+COPY ./usr/bin/faktory /
+
+EXPOSE 7419 7420
+CMD ["/faktory", "-w", ":7420", "-b", ":7419", "-e", "development"]
+```
+
+You may tag that image and push it to a private repo for your own internal use.
+
 ## Features
 
 ### Package Repository
