@@ -61,6 +61,24 @@ CMD ["/faktory", "-w", ":7420", "-b", ":7419", "-e", "development"]
 
 You may tag that image and push it to a private repo for your own internal use.
 
+## Licensing
+
+Faktory Pro is commercial -- you purchase it to get extra features and that money ensures Faktory remains supported for the foreseeable future.  The pricing is per-production server.  Faktory has the notion of environment -- you start Faktory in development or production and only pay for production servers.  The default environment is development, you must enable production.
+
+With Faktory Pro development servers, I envision a team of developers, all starting a Faktory Pro server on their own laptops to develop their applications.  When Faktory Pro is started with `-e development` (the default):
+
+* The Redis Gateway feature is not active -- it doesn't make sense to enable real-time replication for a local development server
+* The Cron feature stops after one hour
+
+With a Faktory Pro production server, you start Faktory Pro with `-e production`.
+
+* The server will exit unless FAKTORY_LICENSE is set or /etc/faktory/license is valid.
+* If the server cannot contact the license server or the license is expired, the server will revert to development behavior.
+* The Redis Gateway is started if enabled with the environment variable.
+* Cron will run 24/7.
+
+All of these points are logged on startup.  Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
+
 ## Features
 
 ### Package Repository
