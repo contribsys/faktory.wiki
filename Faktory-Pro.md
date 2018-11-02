@@ -4,7 +4,7 @@ TBA
 
 ## Installation
 
-Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
+Faktory Pro is distributed as a Debian package, appropriate for use in any modern Debian flavor, with Ubuntu 16.04 and 18.04 officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
 
 ```
 sudo apt-get install -y apt-transport-https
@@ -28,13 +28,14 @@ Now add our public key, update and install `faktory-pro`:
 curl https://dl.contribsys.com/public.gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y faktory-pro
+cat ... > /etc/faktory/license
 ```
 
 It will replace any `faktory` package you already have installed.
 
 ## Docker
 
-Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so we'll build our own Faktory Pro Docker image by replacing the binary:
+Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so you can build our own Faktory Pro Docker image by replacing the binary:
 
 ### Step 1
 
@@ -54,12 +55,13 @@ Build the modified Docker image by creating this Dockerfile and running `docker 
 # Dockerfile
 FROM contribsys/faktory:latest
 COPY ./usr/bin/faktory /
+COPY ./license /etc/faktory/license
 
 EXPOSE 7419 7420
 CMD ["/faktory", "-w", ":7420", "-b", ":7419", "-e", "development"]
 ```
 
-You may tag that image and push it to a private repo for your own internal use.
+(Adjust those CMD arguments as you wish.)  Tag the new image and push it to a private repo for your own internal use.
 
 ## Licensing
 
@@ -67,15 +69,12 @@ Faktory Pro is commercial -- you purchase it to get extra features and that mone
 
 With Faktory Pro development servers, I envision a team of developers, all starting a Faktory Pro server on their own laptops to develop their applications.  When Faktory Pro is started with `-e development` (the default):
 
-* The Redis Gateway feature is not active -- it doesn't make sense to enable real-time replication for a local development server
-* The Cron feature stops after one hour
+* The Redis Gateway feature is disabled -- it doesn't make sense to enable real-time replication for a local development server
 
 With a Faktory Pro production server, you start Faktory Pro with `-e production`.
 
 * The server will exit unless FAKTORY_LICENSE is set or /etc/faktory/license is valid.
-* If the server cannot contact the license server or the license is expired, the server will revert to development behavior.
-* The Redis Gateway is started if enabled with the environment variable.
-* Cron will run 24/7.
+* If the server cannot contact the license server after one hour or the license is expired, the Pro features may stop working.
 
 All of these points are logged on startup.  Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
 
