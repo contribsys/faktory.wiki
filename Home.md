@@ -16,3 +16,4 @@ Faktory is a language-agnostic, persistent background job system.
 * [[The Job Payload]] - the job payload is the core data structure for Faktory
 * [[Security]] - how to secure Faktory
 * [[Related Projects]] - worker libraries and other Faktory-related projects
+* [[Faktory Pro]] - Faktory's commercial sibling which adds more features and support
