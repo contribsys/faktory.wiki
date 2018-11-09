@@ -4,6 +4,14 @@ TBA
 
 ## Installation
 
+Please note that Faktory and Faktory Pro are still very young.  If you have any problems, please [open an issue](https://github.com/contribsys/faktory/issues/new) so I can help and improve things!
+
+### OSX
+
+Each [Faktory release](https://github.com/contribsys/faktory/releases) has a corresponding Faktory Pro OSX binary available.  You can replace the OSS `faktory` binary with Faktory Pro's `faktory` in order to test drive the commercial functionality.  Note that the production environment (`-e production`) requires a valid license so you can only use it in development mode.
+
+### Linux
+
 Faktory Pro is distributed as a Debian package, appropriate for use in any modern Debian flavor, with Ubuntu 16.04 and 18.04 officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
 
 ```
@@ -35,7 +43,7 @@ It will replace any `faktory` package you already have installed.
 
 ## Docker
 
-Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so you can build our own Faktory Pro Docker image by replacing the binary:
+Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so you can build your own Faktory Pro Docker image by replacing the binary:
 
 ### Step 1
 
