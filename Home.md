@@ -9,6 +9,12 @@ Faktory is a language-agnostic, persistent background job system.
 * Getting Started Golang - see Usage in [faktory_worker_go](https://github.com/contribsys/faktory_worker_go#usage)
 * For workers in other languages, see the [[Related Projects]] page
 
+### Faktory Pro
+
+Upgrade to get more features and official support.
+
+* [[Faktory Pro]]
+
 ### More Detail
 
 * [[Development]] - it's open source, interested in working on the Faktory codebase itself?
