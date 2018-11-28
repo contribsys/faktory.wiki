@@ -16,7 +16,7 @@ Faktory is a language-agnostic, persistent background job system.
 
 ### Faktory Pro
 
-Upgrade Faktory to Faktory Pro for more features and official support.
+Upgrade to Faktory Pro for more features and official support.
 
 * [Purchase Faktory Pro](https://billing.contribsys.com/fpro/new.cgi)
 * [[Pro Installation]] - how to install Faktory Pro
