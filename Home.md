@@ -1,5 +1,3 @@
-Welcome to the Faktory wiki!
-
 Faktory is a language-agnostic, persistent background job system.
 
 ### Getting Started?
