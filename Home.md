@@ -2,10 +2,13 @@ Faktory is a language-agnostic, persistent background job system.
 
 ### Getting Started?
 
-* [[Installation]] - how to install Faktory
 * [[Getting Started Ruby]] - start here if you want to process Faktory jobs using Ruby
 * Getting Started Golang - see Usage in [faktory_worker_go](https://github.com/contribsys/faktory_worker_go#usage)
-* Want Python, JavaScript, PHP, Elixir, etc? [Go here](https://github.com/contribsys/faktory/wiki/Related-Projects#workers)
+* Want to use Python, JavaScript, PHP, Elixir, etc? [Go here](https://github.com/contribsys/faktory/wiki/Related-Projects#workers)
+
+### Documentation
+
+* [[Installation]] - how to install Faktory
 * [[The Job Payload]] - the job payload is the core data structure for Faktory
 * [[Job Errors]] - how Faktory helps you handle job errors 
 * [[Security]] - how to secure Faktory
