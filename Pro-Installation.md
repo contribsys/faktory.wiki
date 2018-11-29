@@ -38,7 +38,7 @@ Now add our public key, update and install `faktory-pro`:
 curl https://dl.contribsys.com/public.gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y faktory-pro
-cat ... > /etc/faktory/license
+echo ... > /etc/faktory/license
 ```
 
 It will replace any `faktory` package you already have installed.
