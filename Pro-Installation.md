@@ -38,10 +38,15 @@ Now add our public key, update and install `faktory-pro`:
 curl https://dl.contribsys.com/public.gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y faktory-pro
-echo ... > /etc/faktory/license
 ```
 
 It will replace any `faktory` package you already have installed.
+
+Don't forget to put your license on the filesystem or in faktory's environment somehow.
+
+```
+echo "[your license data]" > /etc/faktory/license
+```
 
 ## Docker
 
