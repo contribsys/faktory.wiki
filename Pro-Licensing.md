@@ -8,7 +8,7 @@ With Faktory Pro development servers, I envision a team of developers, all start
 With a Faktory Pro production server, you start Faktory Pro with `-e production`.
 
 * The server will exit unless FAKTORY_LICENSE is set or /etc/faktory/license is valid.
-* If the server cannot contact the license server after one hour or the license is expired, the Pro features may stop working. **Please whitelist https traffic to *.contribsys.com if you have a draconian firewall.**
+* If the server cannot contact the license server after one hour or the license is expired, the Pro features may stop working. **Please whitelist https traffic to \*.contribsys.com if you have a draconian firewall.**
 
 All of these points are logged on startup.  Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
 
