@@ -17,7 +17,7 @@ Jobs are considered unique based on `(class, args, queue)`, meaning a job with t
 
 ## Scheduled Jobs
 
-The uniqueness period for a scheduled job includes the delay time.  If you use `MyWorker.perform_in(1.hour, ...)`, the uniqueness for this job will last 70 minutes (1 hour + the 10 minute unique_for TTL).  You won't be able to push the same job until it runs successfully or 70 minutes have passed.
+The uniqueness period for a scheduled job includes the delay time.  If you use `MyJob.perform_in(1.hour, ...)`, the uniqueness for this job will last 70 minutes (1 hour + the 10 minute unique_for TTL).  You won't be able to push the same job until it runs successfully or 70 minutes have passed.
 
 ## Retries
 
