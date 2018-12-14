@@ -2,11 +2,11 @@ If your application code creates duplicate jobs, the unique jobs feature in Fakt
 
 ## Use
 
-Include an interval in your job's custom attributes during which your job should be considered unique:
+Include a Float of seconds in your job's custom attributes during which your job should be considered unique:
 
 ```go
 job := faktory.NewJob("sometype", 1, 2)
-job.SetCustom("unique_for", 600) # seconds
+job.SetCustom("unique_for", 600.0) # seconds
 jid, err := faktory.Push(job)
 ```
 
