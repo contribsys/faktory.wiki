@@ -5,6 +5,7 @@ If your application code creates duplicate jobs, the unique jobs feature in Fakt
 Include a Float of seconds in your job's custom attributes during which your job should be considered unique:
 
 ```go
+// golang
 job := faktory.NewJob("sometype", 1, 2)
 job.SetCustom("unique_for", 600.0) # seconds
 jid, err := faktory.Push(job)
@@ -30,6 +31,7 @@ The `unique_until` option allows you to control when the unique lock is removed.
 The alternative value is `start`: the job will unlock right before it starts executing.  This fixes the possibility of a race condition for some unique jobs between the finish of the job and unlocking.
 
 ```go
+// golang
 job := faktory.NewJob("sometype", 1, 2)
 job.SetCustom("unique_for", 600) # seconds
 job.SetCustom("unique_until", "start")
@@ -43,5 +45,6 @@ With the `start` policy, if the job raises an error, it will **not** try to reta
 If you really want to push a job and bypass the uniqueness check, don't pass a `unique_for` value or pass nil.
 
 ```ruby
-MyJob.set(unique_for: nil).perform_async(1,2,3)
+# ruby
+MyJob.set(custom: { unique_for: nil }).perform_async(1,2,3)
 ```
