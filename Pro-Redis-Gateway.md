@@ -46,7 +46,7 @@ save 10 1
 stop-writes-on-bgsave-error yes
 rdbcompression yes
 rdbchecksum yes
-dbfilename replika.rdb
+dbfilename /var/lib/faktory-replika.rdb
 slaveof 127.0.0.1 16379
 ```
 
@@ -62,4 +62,4 @@ Then start the replica Redis instance like so:
 /usr/local/bin/redis-server replika.conf
 ```
 
-Adjust as necessary to run as a systemd service.
+Adjust as necessary to run as a systemd service.  Your replika instance will become a real-time replica and persist those replicated changes to disk every 10 seconds to /var/lib/faktory-replika.rdb.
