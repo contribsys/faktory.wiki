@@ -8,7 +8,7 @@ The simple way to open the gateway is to specify a port via `FAKTORY_REDIS_PORT`
 FAKTORY_REDIS_PORT=16379 /usr/local/bin/faktory -l debug
 ```
 
-Faktory will bind Redis to `localhost:16379`.  For the ultimate control over the TCP socket, you may specify the exact `socat` listener configuration:
+Faktory will bind Redis to `localhost:16379`.  For the ultimate control over the TCP socket, you may specify the exact `socat` [listener configuration](http://www.dest-unreach.org/socat/doc/socat.html) which gives you a huge amount of flexibility, e.g.:
 
 ```
 FAKTORY_REDIS_LISTENER=TCP-LISTEN:16379,fork,bind=someiface,pf=ipv4,reuseaddr /usr/local/bin/faktory -l debug
