@@ -39,8 +39,9 @@ maxmemory-policy noeviction
 # notice (moderately verbose, what you want in production probably)
 # warning (only very important / critical messages are logged)
 loglevel notice
-logfile /var/log/faktory-replika.log
+logfile ""
 
+# write every 10 seconds if any keys have changed
 save 10 1
 stop-writes-on-bgsave-error yes
 rdbcompression yes
