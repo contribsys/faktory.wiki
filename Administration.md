@@ -32,6 +32,15 @@ You can backup your Faktory data with a simple `cp`.  This command in crontab wi
 * * * * * root cp /var/lib/faktory/db/faktory.rdb /backups/faktory.`date +%M`.rdb
 ```
 
+Need to restore?
+
+0. Stop faktory.
+1. Backup faktory.rdb somewhere.
+2. Copy one of those backups over faktory.rdb.
+3. Start faktory.
+
+**Note**: if you run plenty of workers, your queues will be empty 90% of the time. The only thing you'll be backing up are scheduled jobs and retrying jobs.
+
 ## Replication
 
 If you want real-time replication rather than minutely backups, you can use Faktory Pro's [Redis Gateway](https://github.com/contribsys/faktory/wiki/Pro-Redis-Gateway).
