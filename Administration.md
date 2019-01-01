@@ -19,7 +19,7 @@ Faktory starts its own private copy of Redis to minimize ops hassle.
 You can backup your Faktory data with a simple `cp`.  This command in crontab will keep 60 backups, rotating one per minute:
 
 ```
-* * * * * root cp /var/lib/faktory/db/faktory.rdb /backups/faktory.\`date +%M\`.rdb
+* * * * * root cp /var/lib/faktory/db/faktory.rdb /backups/faktory.`date +%M`.rdb
 ```
 
 ## Replication
