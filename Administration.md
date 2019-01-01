@@ -14,6 +14,16 @@ Faktory stores its data in `~/.faktory/db`.  On macOS, `brew install faktory` wi
 
 Faktory starts its own private copy of Redis to minimize ops hassle.
 
+## Instance Size
+
+Redis is not a RDBMS designed to store terabytes on disk.  It stores data in RAM but most of Faktory's data is short-lived so it's common to see the RDB only 5-10MB in size.  If you plan to have queues with 100,000s of jobs enqueued at once OR foresee significant backups with millions of jobs, you will want to run Faktory on an instance with gigabytes of RAM.  Otherwise any "modern" instance with a gig of RAM or more should be sufficient.
+
+**The main thing that takes memory is the size of your job arguments.**  If you pass large documents or serialized objects, RAM usage can quickly grow when queues back up.  Keep your job arguments limited to immutable references and IDs.
+
+Faktory itself takes about 10MB of RAM, as does Redis.  You can run Faktory on a 256MB VPS without a problem.
+
+Faktory requires a 64-bit Linux image.  It does not offer a smaller, 32-bit option.
+
 ## Backups
 
 You can backup your Faktory data with a simple `cp`.  This command in crontab will keep 60 backups, rotating one per minute:
