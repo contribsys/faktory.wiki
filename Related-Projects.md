@@ -1,6 +1,6 @@
-## Workers
+## Language Bindings
 
-Worker processes fetch and execute the jobs from Faktory.  If you have a worker project, add it to the list here:
+These language-specific bindings typically provide a Client API to push jobs to Faktory and a Worker API to fetch and execute the jobs from Faktory.  If you have a project, add it to the list here:
 
 * [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby) - Ruby
 * [faktory_worker_go](https://github.com/contribsys/faktory_worker_go) - Go
