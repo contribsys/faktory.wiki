@@ -19,3 +19,14 @@ To build a local Faktory binary on OSX, these are the basic steps:
 1. Run `make prepare` to download other Go dependencies
 1. Run `make test` to execute the test suite to verify compilation.
 1. Run `make build` to compile binaries.
+
+## Cutting a new Release
+
+(this is documented so @mperham follows the exact release process everytime)
+
+* Ensure versions (Makefiles and client/faktory.go) and changelogs {Pro-,}Changes.md are up-to-date.
+* Ensure test suites pass.
+* Ensure OSS and commercial repos are committed and pushed.
+* within comm: `make prerel`
+* within comm: `make release`
+* bump versions, commit
