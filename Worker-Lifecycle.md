@@ -73,7 +73,7 @@ Hostname and PID are informational, for debugging use in the Web UI, but not use
 Workers must send a BEAT every N seconds, as proof of liveness.  After 60 seconds without a beat, Faktory will remove them from the Busy page.
 
 ```
-BEAT {"wid":"12836123"}
+BEAT {"wid":"4qpc2443vpvai"}
 ```
 
 The response can be `OK` or a JSON hash with further data for the worker:
