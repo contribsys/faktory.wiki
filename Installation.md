@@ -14,8 +14,7 @@ yum install <filename.rpm>
 # OSX
 
 ```
-> brew tap contribsys/faktory
-> brew install faktory
+> brew install contribsys/faktory/faktory
 [2 minutes pass]
 > faktory
 ```
