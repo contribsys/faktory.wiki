@@ -10,6 +10,26 @@ The MUTATE command takes a single JSON hash with three parts:
 2. A filter to match jobs within that structure by JIDs, regexp or exact jobtype, e.g., `*uid:12345*`
 3. An command to perform on matching jobs: "kill", "discard" or "requeue"
 
+### Structures
+
+Only the Retries, Dead and Scheduled sets may be targeted.  Queues cannot be mutated, you can use the Web UI to clear them or remove entries manually; this functionality is not exposed to MUTATE today.
+
+### Commands
+
+* `kill` - moves the job from the target structure to the Dead set.  Faktory will not touch it further, you can manually process it via the Web UI some point in the future.
+* `discard` - throw the job away, **POOF** it's gone.
+* `requeue` - immediately move the job back into its queue for processing by a worker
+
+### Filter
+
+You can filter jobs based on three criteria:
+
+1. Jobtype - must be an exact jobtype, not a pattern. Very fast matching.
+2. An array of JIDs - passing one JID is fast, passing more than one becomes much slower.
+3. Regexp - this is a low-level match against the entire job payload, tricky but pretty fast.
+
+If you want to use an array of JIDs, I'd recommend also supplying a Jobtype to prune possible matches first.
+
 ### Examples
 
 Find all scheduled jobs with type `QuickbooksSyncJob` and discard them:
@@ -22,12 +42,13 @@ Clear the Retry queue completely:
 
 ```
 MUTATE {"cmd":"discard","target":"retry","filter":{"regexp":"*"}}
+MUTATE {"cmd":"discard","target":"retry"}
 ```
 
-Send a specific JID in the Retry queue to the Dead queue:
+Send a two specific JIDs in the Retry queue to the Dead queue, note the use of `jobtype` to narrow the match candidates:
 
 ```
-MUTATE {"cmd":"kill","target":"retry","filter":{"jids":["123456789"]}}
+MUTATE {"cmd":"kill","target":"retry","filter":{"jobtype":"QuickbooksSyncJob", "jids":["123456789", "abcdefgh"]}}
 ```
 
 Enqueue all retries with a first argument matching "bob":
@@ -36,7 +57,7 @@ Enqueue all retries with a first argument matching "bob":
 MUTATE {"cmd":"requeue","target":"retry","filter":{"regexp":"*\"args\":[\"bob\"*"}}
 ```
 
-Note the regexp filter scans the entire job payload and can be tricky to get right, for instance you'll probably need * on both sides.  Proceed with caution: MUTATE can be a sharp knife. The `regexp` filter option is passed to Redis's `SCAN` command directly, read the [SCAN documentation](https://redis.io/commands/scan) for further details.
+Note the regexp filter scans the entire job payload and can be tricky to get right, for instance you'll probably need * on both sides. The `regexp` filter option is passed to Redis's `SCAN` command directly, read the [SCAN documentation](https://redis.io/commands/scan) for further details.
 
 ## Client Implementation
 
