@@ -6,9 +6,9 @@ It's inevitable: you will have cases where you enqueue bad data or have jobs whi
 
 The MUTATE command takes a single JSON hash with three parts:
 
-1. A target structure, legal values are "retry", "scheduled", "dead".
-2. A filter to match jobs within that structure by JIDs, regexp or exact jobtype, e.g., `*uid:12345*`
-3. An command to perform on matching jobs: "kill", "discard" or "requeue"
+1. A target structure, legal values are "retry", "scheduled", "dead"
+2. An command to perform on matching jobs: "kill", "discard" or "requeue"
+3. A filter to match jobs within that structure by JIDs, regexp or exact jobtype
 
 ### Structures
 
@@ -24,9 +24,9 @@ Only the Retries, Dead and Scheduled sets may be targeted.  Queues cannot be mut
 
 You can filter jobs based on three criteria:
 
-1. Jobtype - must be an exact jobtype, not a pattern. Very fast matching.
+1. Jobtype - must be an exact jobtype, not a pattern or substring. Fast.
 2. An array of JIDs - passing one JID is fast, passing more than one becomes much slower.
-3. Regexp - this is a low-level match against the entire job payload, tricky but pretty fast.
+3. Regexp - this is a low-level match against the entire job payload, tricky but fast.
 
 If you want to use an array of JIDs, I'd recommend also supplying a Jobtype to prune possible matches first.
 
