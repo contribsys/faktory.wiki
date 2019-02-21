@@ -61,7 +61,7 @@ Note the regexp filter scans the entire job payload and can be tricky to get rig
 
 ## Client Implementation
 
-Please see Faktory's [Go client package](https://github.com/contribsys/faktory/blob/master/client/admin.go) for one example of how worker libraries can implement MUTATE.
+Please see Faktory's [Go client package](https://github.com/contribsys/faktory/blob/master/client/mutate.go) for one example of how worker libraries can implement MUTATE.
 
 ## Notes
 
