@@ -23,7 +23,7 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 |Name | Type | Description | Tags |
 | - | - | - | - |
 | processed | Counter | Total number of jobs processed (success = processed - failed) | |
-| failed | Counter | Number of job executions which failed | |
+| failed | Counter | Count of failed job executions | |
 | scheduled | Gauge | Current number of scheduled jobs | |
 | retries | Gauge | Current number of jobs to be retried | |
 | dead | Gauge | Current number of Dead jobs | |
