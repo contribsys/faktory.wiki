@@ -20,14 +20,16 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 
 ### Global
 
-|Name|Type|Description|
-|-|-|-|
-| processed | Counter | Total number of jobs processed (success = processed - failed) |
-| failed | Counter | Number of job executions which failed |
-| scheduled | Gauge | Current number of scheduled jobs |
-| retries | Gauge | Current number of jobs to be retried |
-| dead | Gauge | Current number of Dead jobs |
-| ops.connections | Gauge | Client network connections |
-| ops.memory | Gauge | RAM usage, in bytes |
-| ops.redis_connections | Gauge | Redis network connections |
-| ops.redis_memory | Gauge | Redis RAM usage, in bytes |
+|Name | Type | Description | Tags |
+| - | - | - | - |
+| processed | Counter | Total number of jobs processed (success = processed - failed) | |
+| failed | Counter | Number of job executions which failed | |
+| scheduled | Gauge | Current number of scheduled jobs | |
+| retries | Gauge | Current number of jobs to be retried | |
+| dead | Gauge | Current number of Dead jobs | |
+| ops.connections | Gauge | Client network connections | |
+| ops.memory | Gauge | RAM usage, in bytes | |
+| ops.redis_connections | Gauge | Redis network connections | | 
+| ops.redis_memory | Gauge | Redis RAM usage, in bytes | |
+| jobs.{jobtype}.count | Counter | Execution count for {jobtype} | "queue:{queue}" |
+| jobs.{jobtype}.failed | Counter | Failed count for {jobtype} | "queue:{queue}" |
