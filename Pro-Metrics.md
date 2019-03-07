@@ -18,7 +18,7 @@ In your /etc/faktory/faktory.toml, add the following section to enable statsd me
 
 Faktory sends global metrics, similar to those seen in the Web UI, and per-job metrics as jobs are processed.
 
-### Global
+### Global Metrics
 
 |Name | Type | Description | Tags |
 | - | - | - | - |
@@ -31,5 +31,13 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | ops.memory | Gauge | Faktory RAM usage, in bytes | |
 | ops.redis_connections | Gauge | Redis network connections | | 
 | ops.redis_memory | Gauge | Redis RAM usage, in bytes | |
+
+Global metrics are tagged only with the set of tags configured in TOML above.
+
+### Job Metrics
+
+|Name | Type | Description | Tags |
+| - | - | - | - |
 | jobs.{jobtype}.count | Counter | Execution count for {jobtype} | "queue:{queue}" |
 | jobs.{jobtype}.failed | Counter | Failed count for {jobtype} | "queue:{queue}" |
+| jobs.{jobtype}.perform | Gauge (time) | Time between FETCH and ACK/FAIL | "queue:{queue}" |
