@@ -18,8 +18,8 @@ In `/etc/faktory/statsd.toml`, add the following section to enable statsd metric
   #tags = ["environment:production", "region:us-east-1a"]
 
   # Statsd client will buffer metrics for 100ms or until this size is reached.
-  # Recommended that your network support UDP packets of this size, if you see
-  # network issues, try reducing this to 1400 or 500.
+  # Networks supporting "jumbo" 9000 byte packets will have no problem with this.
+  # If your network has trouble with large UDP packets, try reducing this to 1400 or 500.
   #bufferSize = 8192
 ```
 
