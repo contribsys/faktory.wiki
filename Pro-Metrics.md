@@ -40,6 +40,7 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | ops.memory | Gauge | Faktory RAM usage, in bytes |
 | ops.redis.connections | Gauge | Redis network connections |
 | ops.redis.memory | Gauge | Redis RAM usage, in bytes |
+| queue.{name} | Gauge | Queue size |
 
 Global metrics are tagged only with the set of tags configured in TOML above.
 
