@@ -38,8 +38,8 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | dead | Gauge | Current number of Dead jobs | |
 | ops.connections | Gauge | Faktory client network connections | |
 | ops.memory | Gauge | Faktory RAM usage, in bytes | |
-| ops.redis_connections | Gauge | Redis network connections | | 
-| ops.redis_memory | Gauge | Redis RAM usage, in bytes | |
+| ops.redis.connections | Gauge | Redis network connections | | 
+| ops.redis.memory | Gauge | Redis RAM usage, in bytes | |
 
 Global metrics are tagged only with the set of tags configured in TOML above.
 
