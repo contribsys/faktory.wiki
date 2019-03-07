@@ -29,17 +29,17 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 
 ### Global Metrics
 
-|Name | Type | Description | Tags |
-| - | - | - | - |
-| processed | Counter | Total number of jobs processed (success = processed - failed) | |
-| failed | Counter | Count of failed job executions | |
-| scheduled | Gauge | Current number of scheduled jobs | |
-| retries | Gauge | Current number of jobs to be retried | |
-| dead | Gauge | Current number of Dead jobs | |
-| ops.connections | Gauge | Faktory client network connections | |
-| ops.memory | Gauge | Faktory RAM usage, in bytes | |
-| ops.redis.connections | Gauge | Redis network connections | | 
-| ops.redis.memory | Gauge | Redis RAM usage, in bytes | |
+|Name | Type | Description |
+| - | - | - |
+| processed | Counter | Total number of jobs processed (success = processed - failed) |
+| failed | Counter | Count of failed job executions |
+| scheduled | Gauge | Current number of scheduled jobs |
+| retries | Gauge | Current number of jobs to be retried |
+| dead | Gauge | Current number of Dead jobs |
+| ops.connections | Gauge | Faktory client network connections |
+| ops.memory | Gauge | Faktory RAM usage, in bytes |
+| ops.redis.connections | Gauge | Redis network connections |
+| ops.redis.memory | Gauge | Redis RAM usage, in bytes |
 
 Global metrics are tagged only with the set of tags configured in TOML above.
 
