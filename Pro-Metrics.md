@@ -8,15 +8,19 @@ In your /etc/faktory/faktory.toml, add the following section to enable statsd me
 
 ```toml
 [statsd]
+  # required, location of the statsd server
   location = "hostname:port"
-  namespace = "faktory"
+
+  # prepend all metrics with this value, defaults to 'faktory'
+  #namespace = "faktory"
+
   # optional, DataDog-style tags to send with each metric
   #tags = ["environment:production", "region:us-east-1a"]
 
   # Statsd client will buffer metrics for 100ms or until this size is reached.
   # Recommended that your network support UDP packets of this size, if you see
   # network issues, try reducing this to 1400 or 500.
-  bufferSize = 8192
+  #bufferSize = 8192
 ```
 
 ## Metrics
