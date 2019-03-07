@@ -1,0 +1,33 @@
+Faktory Pro can emit metrics to Statsd for monitoring and alerting.
+
+**This feature is under development, [feedback is welcome](/contribsys/faktory/issues/new).**
+
+## Statsd
+
+In your /etc/faktory/faktory.toml, add the following section to enable statsd metrics:
+
+```toml
+[statsd]
+  location = "hostname:port"
+  namespace = "faktory"
+  # optional, DataDog-style tags to send with each metric
+  #tags = ["environment:production", "region:us-east-1a"]
+```
+
+## Metrics
+
+Faktory sends global metrics, similar to those seen in the Web UI, and per-job metrics as jobs are processed.
+
+### Global
+
+|Name|Type|Description|
+|-|-|-|
+| processed | Counter | Total number of jobs processed (success = processed - failed) |
+| failed | Counter | Number of job executions which failed |
+| scheduled | Gauge | Current number of scheduled jobs |
+| retries | Gauge | Current number of jobs to be retried |
+| dead | Gauge | Current number of Dead jobs |
+| ops.connections | Gauge | Client network connections |
+| ops.memory | Gauge | RAM usage, in bytes |
+| ops.redis_connections | Gauge | Redis network connections |
+| ops.redis_memory | Gauge | Redis RAM usage, in bytes |
