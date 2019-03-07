@@ -27,8 +27,8 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | scheduled | Gauge | Current number of scheduled jobs | |
 | retries | Gauge | Current number of jobs to be retried | |
 | dead | Gauge | Current number of Dead jobs | |
-| ops.connections | Gauge | Client network connections | |
-| ops.memory | Gauge | RAM usage, in bytes | |
+| ops.connections | Gauge | Faktory client network connections | |
+| ops.memory | Gauge | Faktory RAM usage, in bytes | |
 | ops.redis_connections | Gauge | Redis network connections | | 
 | ops.redis_memory | Gauge | Redis RAM usage, in bytes | |
 | jobs.{jobtype}.count | Counter | Execution count for {jobtype} | "queue:{queue}" |
