@@ -19,7 +19,7 @@ In `/etc/faktory/statsd.toml`, add the following section to enable statsd metric
 
   # optional, DataDog-style tags to send with each metric.
   # keep in mind that every tag is sent with every metric so keep tags short.
-  #tags = ["environment:production", "region:us-east-1a"]
+  #tags = ["env:production", "region:us-east-1a"]
 
   # Statsd client will buffer metrics for 100ms or until this size is reached.
   # The default value of 15 tries to avoid UDP packet sizes larger than 1500 bytes.
