@@ -20,7 +20,7 @@ In `/etc/faktory/statsd.toml`, add the following section to enable statsd metric
   # Statsd client will buffer metrics for 100ms or until this size is reached.
   # The default value of 10 tries to avoid UDP packet sizes larger than 1500 bytes.
   # If your network supports jumbo UDP packets, you can increase this to ~50.
-  #buffer = 10
+  #bufferSize = 20
 ```
 
 ## Metrics
@@ -31,18 +31,21 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 
 |Name | Type | Description |
 | - | - | - |
-| processed | Counter | Total number of jobs processed (success = processed - failed) |
-| failed | Counter | Count of failed job executions |
+| processed | Gauge | Total number of jobs processed (success = processed - failures) |
+| failures | Gauge | Total count of failed job executions |
 | scheduled | Gauge | Current number of scheduled jobs |
 | retries | Gauge | Current number of jobs to be retried |
 | dead | Gauge | Current number of Dead jobs |
+| busy | Gauge | Current number of jobs being processed |
 | ops.connections | Gauge | Faktory client network connections |
+| ops.commands | Gauge | Client commands processed by Faktory |
 | ops.memory | Gauge | Faktory RAM usage, in bytes |
 | ops.redis.connections | Gauge | Redis network connections |
 | ops.redis.memory | Gauge | Redis RAM usage, in bytes |
-| queue.{name} | Gauge | Queue size |
+| enqueued | Gauge | Total count of all jobs within queues |
+| enqueued.{name} | Gauge | Queue size |
 
-Global metrics are tagged only with the set of tags configured in TOML above.
+Global metrics are tagged only with the set of tags configured in TOML above.  Note that queues hold jobs that are ready to execute **now**.  Scheduled, Retries, and Dead jobs are not enqueued.
 
 ### Job Metrics
 
