@@ -11,8 +11,11 @@ In `/etc/faktory/statsd.toml`, add the following section to enable statsd metric
   # required, location of the statsd server
   location = "hostname:port"
 
-  # prepend all metrics with this value, defaults to 'faktory'
-  #namespace = "faktory"
+  # Prepend all metric names with this value, defaults to 'faktory.'
+  # If you have multiple Faktory servers for multiple apps reporting to
+  # the same statsd server, you can use a multi-level namespace, 
+  # e.g. "app1.faktory.", "app2.faktory."
+  #namespace = "faktory."
 
   # optional, DataDog-style tags to send with each metric
   #tags = ["environment:production", "region:us-east-1a"]
