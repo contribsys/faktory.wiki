@@ -43,7 +43,7 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | ops.redis.connections | Gauge | Redis network connections |
 | ops.redis.memory | Gauge | Redis RAM usage, in bytes |
 | enqueued | Gauge | Total count of all jobs within queues |
-| enqueued.{name} | Gauge | Queue size |
+| enqueued.{name} | Gauge | Size of {name} queue |
 
 Global metrics are tagged only with the set of tags configured in TOML above.  Note that queues hold jobs that are ready to execute **now**.  Scheduled, Retries, and Dead jobs are not enqueued.
 
