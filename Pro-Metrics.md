@@ -13,17 +13,18 @@ In `/etc/faktory/statsd.toml`, add the following section to enable statsd metric
 
   # Prepend all metric names with this value, defaults to 'faktory.'
   # If you have multiple Faktory servers for multiple apps reporting to
-  # the same statsd server, you can use a multi-level namespace, 
-  # e.g. "app1.faktory.", "app2.faktory."
+  # the same statsd server you can use a multi-level namespace, 
+  # e.g. "app1.faktory.", "app2.faktory." or use a tag below.
   #namespace = "faktory."
 
-  # optional, DataDog-style tags to send with each metric
+  # optional, DataDog-style tags to send with each metric.
+  # keep in mind that every tag is sent with every metric so keep tags short.
   #tags = ["environment:production", "region:us-east-1a"]
 
   # Statsd client will buffer metrics for 100ms or until this size is reached.
-  # The default value of 10 tries to avoid UDP packet sizes larger than 1500 bytes.
+  # The default value of 15 tries to avoid UDP packet sizes larger than 1500 bytes.
   # If your network supports jumbo UDP packets, you can increase this to ~50.
-  #bufferSize = 20
+  #bufferSize = 15
 ```
 
 ## Metrics
