@@ -14,7 +14,9 @@ The MUTATE command takes a single JSON hash with three parts:
 
 ### Structures
 
-Only the Retries, Dead and Scheduled sets may be targeted.  Queues cannot be mutated, you can use the Web UI to clear them or remove entries manually; this functionality is not exposed to MUTATE today.
+Only the Retries, Dead and Scheduled Sets may be targeted.  Queues cannot be mutated, you can use the Web UI to clear them or remove entries manually; this functionality is not exposed to MUTATE today.
+
+Why?  Queues are meant to be cleared **quickly**.  Only the three Sets should be holding jobs for any length of time so there's no reason to target queues for migration or repair.
 
 ### Commands
 
@@ -68,4 +70,4 @@ Please see Faktory's [Go client package](https://github.com/contribsys/faktory/b
 ## Notes
 
 * MUTATE is best effort; it makes no attempt to lock or make its actions atomic. Since job data is constantly changing, race conditions will be possible and even common.
-* At the moment Queues cannot be mutated, only sets like Scheduled, Retries, and Dead.
+* Queues cannot be mutated, only persistent Sets like Scheduled, Retries, and Dead.
