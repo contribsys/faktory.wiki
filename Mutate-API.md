@@ -8,7 +8,7 @@ It's inevitable: you will have cases where you enqueue bad data or have jobs whi
 
 The MUTATE command takes a single JSON hash with three parts:
 
-1. A target structure, legal values are "retry", "scheduled", "dead"
+1. A target structure, legal values are "retries", "scheduled", "dead"
 2. An command to perform on matching jobs: "kill", "discard" or "requeue"
 3. A filter to match jobs within that structure by JIDs, regexp or exact jobtype
 
@@ -45,20 +45,20 @@ MUTATE {"cmd":"discard","target":"scheduled","filter":{"jobtype":"QuickbooksSync
 Clear the Retry queue completely:
 
 ```
-MUTATE {"cmd":"discard","target":"retry","filter":{"regexp":"*"}}
-MUTATE {"cmd":"discard","target":"retry"}
+MUTATE {"cmd":"discard","target":"retries","filter":{"regexp":"*"}}
+MUTATE {"cmd":"discard","target":"retries"}
 ```
 
 Send a two specific JIDs in the Retry queue to the Dead queue, note the use of `jobtype` to narrow the match candidates:
 
 ```
-MUTATE {"cmd":"kill","target":"retry","filter":{"jobtype":"QuickbooksSyncJob", "jids":["123456789", "abcdefgh"]}}
+MUTATE {"cmd":"kill","target":"retries","filter":{"jobtype":"QuickbooksSyncJob", "jids":["123456789", "abcdefgh"]}}
 ```
 
 Enqueue all retries with a first argument matching "bob":
 
 ```
-MUTATE {"cmd":"requeue","target":"retry","filter":{"regexp":"*\"args\":[\"bob\"*"}}
+MUTATE {"cmd":"requeue","target":"retries","filter":{"regexp":"*\"args\":[\"bob\"*"}}
 ```
 
 Note the regexp filter scans the entire job payload and can be tricky to get right, for instance you'll probably need * on both sides. The `regexp` filter option is passed to Redis's `SCAN` command directly, read the [SCAN documentation](https://redis.io/commands/scan) for further details.
