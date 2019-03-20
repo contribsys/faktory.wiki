@@ -55,6 +55,8 @@ Global metrics are tagged only with the set of tags configured in TOML above.  N
 
 |Name | Type | Description | Tags |
 | - | - | - | - |
-| jobs.{jobtype}.count | Counter | Execution count for {jobtype} | "queue:{queue}" |
-| jobs.{jobtype}.failed | Counter | Failed count for {jobtype} | "queue:{queue}" |
-| jobs.{jobtype}.perform | Gauge (time) | Time between FETCH and ACK/FAIL | "queue:{queue}" |
+| jobs.count | Counter | Total job execution count, increments upon ACK/FAIL | "queue:{queue}" |
+| jobs.failed | Counter | Total job failure count, increments upon FAIL | "queue:{queue}" |
+| jobs.{jobtype}.count | Counter | Execution count for {jobtype}, increments upon ACK/FAIL | "queue:{queue}" |
+| jobs.{jobtype}.failed | Counter | Failed count for {jobtype}, increments on FAIL | "queue:{queue}" |
+| jobs.{jobtype}.perform | Gauge (time) | Time between FETCH and ACK | "queue:{queue}" |
