@@ -1,6 +1,4 @@
-Faktory Pro can emit metrics to Statsd for monitoring and alerting.
-
-**This feature is under development, [feedback is welcome](/contribsys/faktory/issues/new).**
+Faktory Pro can emit real-time metrics to Statsd for monitoring and alerting.
 
 ## Statsd
 
