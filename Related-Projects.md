@@ -11,6 +11,7 @@ These language-specific bindings typically provide a Client API to push jobs to 
 * [faktory-rs](https://github.com/jonhoo/faktory-rs) - Rust
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
 * [faktory.cr](https://github.com/calebuharrison/faktory.cr) - Crystal
+* [faktory](https://github.com/freckle/faktory_worker_haskell) - Haskell
 
 ## Discontinued / Unsupported
 
