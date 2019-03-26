@@ -2,7 +2,7 @@ Faktory Pro can emit real-time metrics to Statsd for monitoring and alerting.
 
 ## Statsd
 
-In `/etc/faktory/statsd.toml`, add the following section to enable statsd metrics:
+In `/etc/faktory/conf.d/statsd.toml`, add the following section to enable statsd metrics:
 
 ```toml
 [statsd]
