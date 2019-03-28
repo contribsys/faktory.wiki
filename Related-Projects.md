@@ -1,6 +1,6 @@
 ## Language Bindings
 
-These language-specific bindings typically provide a Client API to push jobs to Faktory and a Worker API to fetch and execute the jobs from Faktory.  If you have a project, add it to the list here:
+These language-specific bindings typically provide a Client API to push jobs to Faktory and a Worker API to fetch and execute the jobs from Faktory. Some projects may be more mature than others, caveat runner! If you have a project, add it to the list here:
 
 * [faktory_worker_node](https://github.com/jbielick/faktory_worker_node) - Node/JS
 * [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby) - Ruby
@@ -12,6 +12,7 @@ These language-specific bindings typically provide a Client API to push jobs to 
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
 * [faktory.cr](https://github.com/calebuharrison/faktory.cr) - Crystal
 * [faktory_worker_haskell](https://github.com/freckle/faktory_worker_haskell) - Haskell
+* [faktory_worker_jvm](https://github.com/duduribeiro/faktory_worker_jvm) - Java, JVM
 
 ## Discontinued / Unsupported
 
