@@ -24,6 +24,7 @@ Upgrade to Faktory Pro for more features and official support.
 * [Purchase Faktory Pro](https://billing.contribsys.com/fpro/new.cgi)
 * [[Pro Installation]] - how to install Faktory Pro
 * [[Pro Cron]] - enqueue jobs periodically
+* [[Pro Metrics]] - send real-time usage metrics to Statsd for monitoring
 * [[Pro Redis Gateway]] - expose Faktory Pro's Redis instance to the network
 * [[Pro Expiring Jobs]] - expire jobs after a time period
 * [[Pro Licensing]] - learn how Faktory Pro's licensing works
