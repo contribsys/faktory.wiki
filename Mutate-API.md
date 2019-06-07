@@ -2,8 +2,6 @@ It's inevitable: you will have cases where you enqueue bad data or have jobs whi
 
 > Please be warned: MUTATE commands can be slow and/or resource intensive. **They should not be used as part of your application logic.**
 
-> This feature is under active development and not complete. It will be part of the Faktory 1.0 release. See issues #204 and #205 for details and feedback.
-
 ## MUTATE
 
 The MUTATE command takes a single JSON hash with three parts:
