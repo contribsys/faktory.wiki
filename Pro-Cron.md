@@ -33,3 +33,9 @@ ExecReload=/bin/kill -HUP $MAINPID
 # docker container
 > docker kill --signal=HUP <container>
 ```
+
+## Web UI
+
+The Cron feature adds a tab to the Web UI so you can view the current Cron configuration.
+
+![cronui](https://raw.githubusercontent.com/contribsys/faktory/master/example/cronui.png)
