@@ -145,8 +145,8 @@ Using the above Dockerfile, you can build you own faktory-pro Docker image.  Jus
 ```shell
 docker build \
   -t faktory-pro \
-  --build-arg=FAKTORY_PRO_USERNAME=username_provided_by_contribsys \
-  --build-arg=FAKTORY_PRO_PASSWORD=password_provided_by_contribsys \
-  --build-arg=FAKTORY_PRO_LICENSE=license_provided_by_contribsys \
+  --build-arg FAKTORY_PRO_USERNAME=username_provided_by_contribsys \
+  --build-arg FAKTORY_PRO_PASSWORD=password_provided_by_contribsys \
+  --build-arg FAKTORY_PRO_LICENSE=license_provided_by_contribsys \
   .
 ```
