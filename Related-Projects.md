@@ -8,6 +8,7 @@ These language-specific bindings typically provide a Client API to push jobs to 
 * [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python ([blog post](https://www.mikeperham.com/2019/01/08/using-faktory-with-python/))
 * [faktory_worker_php](https://github.com/basekit/faktory_worker_php) - PHP 7
 * [faktory_worker_php5](https://github.com/jcs224/faktory_worker_php5) - PHP 5
+* [faktory_worker](https://github.com/SeatedInc/faktory_worker) - Elixir ([docs](https://hexdocs.pm/faktory_worker))
 * [faktory_worker_ex](https://github.com/cjbottaro/faktory_worker_ex) - Elixir
 * [faktory-rs](https://github.com/jonhoo/faktory-rs) - Rust
 * [FaktoryWorkerSwift](https://github.com/loremattei/FaktoryWorkerSwift) - Swift
