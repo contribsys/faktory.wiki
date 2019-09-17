@@ -148,5 +148,8 @@ docker build \
   --build-arg FAKTORY_PRO_USERNAME=username_provided_by_contribsys \
   --build-arg FAKTORY_PRO_PASSWORD=password_provided_by_contribsys \
   --build-arg FAKTORY_PRO_LICENSE=license_provided_by_contribsys \
+  --build-arg FAKTORY_PRO_VERSION=1.0.1-2 \
+  --build-arg DEBIAN_VERSION=sid-20190204-slim \
+  --build-arg FAKTORY_VERSION=1.0.1
   .
 ```
