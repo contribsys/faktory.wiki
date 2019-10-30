@@ -1,8 +1,8 @@
-Faktory Enterprise allows you to throttle the rate jobs are fetched from a given queue.
+With Faktory, there is no way to limit job dispatch.  You could implement distributed locks within your application code but that's a daunting task for many. Faktory Enterprise allows you to throttle the rate jobs are fetched from a given queue.
 
 ## Use Cases
 
-1. You have a "heavy" image processing job which can overwhelm a server if you process more than 4 at a time.  With Faktory, there is no way to limit job dispatch.  You could implement distributed locks within your application code but that's a daunting task for many.
+1. You have a "instagram" scraping job whose SLA requires you process no more than 4 concurrently.  
 2. You have a `bulk` queue for low priority work but don't want a huge mass of bulk jobs taking every processing thread available, delaying the fetch of `critical` jobs.  You can limit each worker to only process 5 bulk jobs at a time.
 
 ## Throttles
