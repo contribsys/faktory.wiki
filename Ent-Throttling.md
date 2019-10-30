@@ -2,7 +2,7 @@ With Faktory, there is no way to limit job dispatch.  You could implement distri
 
 ## Use Cases
 
-1. You have a "instagram" scraping job whose SLA requires you process no more than 4 concurrently.  
+1. You have a `instagram` scraping queue whose SLA requires you process no more than 4 concurrently.  
 2. You have a `bulk` queue for low priority work but don't want a huge mass of bulk jobs taking every processing thread available, delaying the fetch of `critical` jobs.  You can limit each worker to only process 5 bulk jobs at a time.
 
 ## Throttles
