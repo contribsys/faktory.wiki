@@ -11,8 +11,8 @@ Queue throttling is declared within `conf.d/throttles.toml`:
 
 ```toml
 [throttles]
-"image-processing" = { concurrency = 4, timeout = 30 }
-another_queue = { worker = 1, timeout = 5 }
+instagram = { concurrency = 4, timeout = 60 }
+bulk = { worker = 5, timeout = 60 }
 ```
 
 You declare the queue name and the set of properties for its associated throttle.
@@ -24,11 +24,18 @@ There are two throttling algorithms today:
 1. Concurrency - process up to N jobs concurrently across your entire Faktory worker cluster
 1. Worker - process up to N jobs *per worker* across your entire Faktory worker cluster
 
-> Reminder: a worker is a **process** which fetches jobs from Faktory. You might have M worker processes per machine.
+> Reminder: a worker is a **process** which fetches jobs from Faktory. You might have M worker processes per machine, each with X threads.
+
+## Deployment Example
+
+Your worker cluster has 10 machines. Each machine has 4 worker processes, each with 5 threads. You have a grand total of 200 worker threads, so your cluster can execute 200 jobs concurrently.
+
+* With `instagram = { concurrency = 4 }`, your cluster can only execute 4 jobs concurrently from the queue across all 200 threads.
+* With `bulk = { worker = 2 }`, your cluster can only execute 80 jobs concurrently from the `bulk` queue: 10 * 4 * 2.
 
 ## Timeout
 
-Throttles require locks to be taken during FETCH and released upon ACK or FAIL. If a worker process crashes, any locks held on its behalf are effectively orphaned. To handle this case, all throttles must have a timeout, after which a lock expires.
+Throttles require locks to be taken during FETCH and released upon ACK or FAIL. If a worker process crashes, any locks held on its behalf are effectively orphaned. To handle this case, all throttles must have a timeout, after which a lock expires. The default timeout is 60 seconds if not configured.
 
 ## Web UI
 
