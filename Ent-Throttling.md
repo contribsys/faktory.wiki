@@ -40,3 +40,8 @@ Throttles require locks to be taken during FETCH and released upon ACK or FAIL. 
 ## Web UI
 
 The Faktory Web UI contains a Throttles tab which shows each currently declared throttle and associated runtime usage metrics.
+
+## Notes
+
+* Throttled queues are checked *before* normal queues. Each throttled queue requires a round trip to Redis, whereas the normal queue check is done with one blocking call.  If your worker calls `FETCH critical default bulk`, it will check `bulk` then `critical` and `default` at once.
+* If you make changes to the throttle setup in throttles.toml, send Faktory the HUP signal to reload the configuration. The changes will take affect immediately.
