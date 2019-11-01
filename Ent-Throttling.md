@@ -30,12 +30,12 @@ There are two throttling algorithms today:
 
 Your worker cluster has 10 machines. Each machine has 4 worker processes, each with 5 threads. You have a grand total of 200 worker threads, so your cluster can execute 200 jobs concurrently.
 
-* With `instagram = { concurrency = 4 }`, your cluster can only execute 4 jobs concurrently from the queue across all 200 threads.
-* With `bulk = { worker = 2 }`, your cluster can only execute 80 jobs concurrently from the `bulk` queue: 10 * 4 * 2.
+* With `instagram = { concurrency = 4 }`, your cluster can only execute 4 jobs concurrently from the queue across all 200 threads. You will have at least 196 threads available for processing other queues.
+* With `bulk = { worker = 2 }`, your cluster can only execute 80 jobs concurrently from the `bulk` queue: 10 * 4 * 2. You will have at least 120 threads for processing other queues.
 
 ## Timeout
 
-Throttles require locks to be taken during FETCH and released upon ACK or FAIL. If a worker process crashes, any locks held on its behalf are effectively orphaned. To handle this case, all throttles must have a timeout, after which a lock expires. The default timeout is 60 seconds if not configured.
+Throttles require locks to be taken during FETCH and released upon ACK or FAIL. If a worker process crashes, any locks held on its behalf are effectively orphaned. To handle this case, all throttles must have a timeout, after which a lock expires. Make sure the timeout is set longer than you expect any job within that queue to take! The default timeout is 60 seconds if not configured.
 
 ## Web UI
 
