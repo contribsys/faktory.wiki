@@ -37,6 +37,15 @@ Your worker cluster has 10 machines. Each machine has 4 worker processes, each w
 
 Throttles require locks to be taken during FETCH and released upon ACK or FAIL. If a worker process crashes, any locks held on its behalf are effectively orphaned. To handle this case, all throttles must have a timeout, after which a lock expires. Make sure the timeout is set longer than you expect any job within that queue to take! The default timeout is 60 seconds if not configured.
 
+## Metrics
+
+Throttles will send real-time metrics to [[Pro-Statsd]] for you to monitor:
+
+* `throttle.lock` is a counter, incremented for each successful queue lock.
+* `throttle.unlock` is a timer, incremented for each unlock, with the time held.
+
+Each metric is tagged with the associated queue name.
+
 ## Web UI
 
 The Faktory Web UI contains a Throttles tab which shows each currently declared throttle and associated runtime usage metrics.
