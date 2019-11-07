@@ -22,7 +22,7 @@ You declare the queue name and the set of properties for its associated throttle
 There are two throttling algorithms today:
 
 1. Concurrency - process up to N jobs concurrently across your entire Faktory worker cluster
-1. Worker - process up to N jobs *per worker* across your entire Faktory worker cluster
+1. Per Worker - process up to N jobs *per worker* across your entire Faktory worker cluster
 
 > Reminder: a worker is a **process** which fetches jobs from Faktory. You might have M worker processes per machine, each with X threads.
 
@@ -49,6 +49,8 @@ Each metric is tagged with the associated queue name.
 ## Web UI
 
 The Faktory Web UI contains a Throttles tab which shows each currently declared throttle and associated runtime usage metrics.
+
+![throttling UI](https://github.com/contribsys/faktory/blob/master/example/webui-throttle.png?raw=true)
 
 ## Notes
 
