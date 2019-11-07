@@ -54,6 +54,8 @@ The Faktory Web UI contains a Throttles tab which shows each currently declared 
 
 The table shows basic usage metrics for each throttle.
 
+Taken and Free are not calculated for Per Worker throttles because they are more dynamic: this would require a more heavyweight O(n) Redis scan.
+
 Overage and Reclaimed are important metrics to watch: if they aren't zero, the throttle SLA can be violated. Overage means a job ran over the throttle timeout; Reclaimed is the number of times an expired lock was reused before being unlocked, which can mean the throttle was violated.
 
 ## Notes
