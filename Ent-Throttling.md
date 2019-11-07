@@ -52,6 +52,10 @@ The Faktory Web UI contains a Throttles tab which shows each currently declared 
 
 ![throttling UI](https://github.com/contribsys/faktory/blob/master/example/webui-throttle.png?raw=true)
 
+The table shows basic usage metrics for each throttle.
+
+Overage and Reclaimed are important metrics to watch: if they aren't zero, the throttle SLA can be violated. Overage means a job ran over the throttle timeout; Reclaimed is the number of times an expired lock was reused before being unlocked, which can mean the throttle was violated.
+
 ## Notes
 
 * When calling `FETCH critical default bulk`, throttled queues (in this example, `bulk`) are checked *before* normal queues.
