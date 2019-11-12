@@ -19,7 +19,7 @@ Faktory is a language-agnostic, persistent background job system.
 
 ### Faktory Pro
 
-Upgrade to Faktory Pro for more features and official support.
+Upgrade to Faktory Pro or Enterprise for more features and official support.
 
 * [Purchase Faktory Pro](https://billing.contribsys.com/fpro/new.cgi)
 * [[Pro Installation]] - how to install Faktory Pro
@@ -29,3 +29,8 @@ Upgrade to Faktory Pro for more features and official support.
 * [[Pro Expiring Jobs]] - expire jobs after a time period
 * [[Pro Licensing]] - learn how Faktory Pro's licensing works
 
+### Faktory Enterprise
+
+* Purchase Faktory Enterprise - coming soon!
+* [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
+* [[Ent Workflows]] - create complex asynchronous job workflows
