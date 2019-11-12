@@ -28,6 +28,8 @@ BATCH bid
 COMMIT
 ```
 
+Note that, once committed, only a job within the batch may reopen it.  Faktory will return an error if you dynamically add jobs from "outside" the batch; this is to prevent a race condition between existing batch jobs finishing and the outsider adding more jobs.
+
 ## Callbacks
 
 The initial batch creation must include a success and/or a complete job callback.  A callback is job that Faktory will enqueue once the batch of jobs has completed or succeeded.
@@ -40,3 +42,7 @@ You can retrieve the status of a batch using the BSTATUS command. This returns a
 BSTATUS bid
 {"bid":<bid>,"total":17,"pending":14,"failed":3","created_at":"2019-11-18T13:48:25Z","description":"..."}
 ```
+
+## Web UI
+
+The Faktory Enterprise Web UI includes a Batches tab where you can get a list of currently defined batches and their status.
