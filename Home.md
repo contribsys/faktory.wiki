@@ -33,4 +33,4 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 
 * Purchase Faktory Enterprise - coming soon!
 * [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
-* [[Ent Workflows]] - create complex asynchronous job workflows
+* [[Ent Batches]] - create complex asynchronous job workflows
