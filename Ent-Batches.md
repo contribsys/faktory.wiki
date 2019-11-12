@@ -5,7 +5,9 @@ Faktory Enterprise allows the developer to declare a set of jobs to perform as a
 Use the BATCH command to start a batch with a JSON blob that represents either/both a success or complete callback job. Each batch has a unique BID to identify it.
 
 ```
-bid = BATCH {"success":{"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"},"complete":...}
+bid = BATCH {"description":"An optional description for the Web UI",
+             "success":{"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"},
+             "complete":...}
   jid = PUSH ...
   jid = PUSH ...
 COMMIT
@@ -36,5 +38,5 @@ You can retrieve the status of a batch using the BSTATUS command. This returns a
 
 ```
 BSTATUS bid
-{"bid":<bid>,"pending":14,"failed":3"}
+{"bid":<bid>,"total":17,"pending":14,"failed":3","created_at":"2019-11-18T13:48:25Z","description":"..."}
 ```
