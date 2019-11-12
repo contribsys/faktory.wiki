@@ -1,4 +1,4 @@
-Faktory Enterprise allows the developer to declare a set of jobs to perform as a group and fire a callback when all of those jobs are complete or successful. This is known as a batch of jobs.
+Faktory Enterprise allows the developer to declare a set of jobs to perform as a group and fire a callback when all of those jobs are complete or successful. This is known as a batch of jobs. Batches can be nested into robust complex workflows that implement your complex business processes.
 
 ## Declaring a Batch and Callback
 
