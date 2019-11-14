@@ -36,7 +36,11 @@ Note that, once committed, only a job within the batch may reopen it.  Faktory w
 
 ## Callbacks
 
-The initial batch creation must include a success and/or a complete job callback.  A callback is job that Faktory will enqueue once the batch of jobs has completed or succeeded.
+The initial batch creation must include a success and/or a complete job callback.  A callback is job that Faktory will enqueue once the batch of jobs has completed or succeeded. You can specify `args`, `queue`, etc and a callback can fail and retry like any other job.
+
+```
+{"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"}
+```
 
 ## Status
 
