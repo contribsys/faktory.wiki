@@ -4,7 +4,7 @@ Faktory Enterprise allows the developer to declare a set of jobs to perform as a
 
 All batch commands have the form `BATCH [subcommand]`.
 
-## Declaring a Batch and Callback
+## Creating a Batch
 
 Use the BATCH NEW command to create a batch with a JSON blob that represents either/both a success or complete callback job. Each batch has a unique BID to identify it.
 
