@@ -59,7 +59,8 @@ Extract the Faktory Pro binary from the .deb:
 ```shell
 apt download faktory-pro
 ar -x faktory-pro*.deb
-tar -xjf data.tar.bz2 ./usr/bin/faktory
+gunzip data.tar.gz
+tar xvf data.tar ./usr/bin/faktory
 ```
 
 ### Step 2
@@ -123,7 +124,8 @@ RUN echo "debconf debconf/frontend select Noninteractive" | debconf-set-selectio
  && apt-get install -y faktory-pro=${FAKTORY_PRO_VERSION:-*} \
  && apt download faktory-pro \
  && ar -x faktory-pro*.deb \
- && tar -xjf data.tar.bz2 ./usr/bin/faktory
+ && gunzip data.tar.gz \
+ && tar xvf data.tar ./usr/bin/faktory
 
 ########################
 ### STAGE 2: Bundler ###
@@ -148,8 +150,8 @@ docker build \
   --build-arg FAKTORY_PRO_USERNAME=username_provided_by_contribsys \
   --build-arg FAKTORY_PRO_PASSWORD=password_provided_by_contribsys \
   --build-arg FAKTORY_PRO_LICENSE=license_provided_by_contribsys \
-  --build-arg FAKTORY_PRO_VERSION=1.0.1-2 \
-  --build-arg DEBIAN_VERSION=sid-20190204-slim \
-  --build-arg FAKTORY_VERSION=1.0.1
+  --build-arg=FAKTORY_VERSION=1.1.0 \
+  --build-arg=FAKTORY_PRO_VERSION=1.1.0-2 \
+  --build-arg=DEBIAN_VERSION=sid-20191014-slim \
   .
 ```
