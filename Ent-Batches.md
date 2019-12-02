@@ -54,3 +54,24 @@ BATCH STATUS bid
 ## Web UI
 
 The Faktory Enterprise Web UI includes a Batches tab where you can get a list of currently defined batches and their status.
+
+## Side Note/Rant
+
+There are many "enterprise" tools which provide visual "workflow" builder tools which market themselves as an easy way to build and manage business processes with the drag of a box. This is a fool's errand. These tools are inevitably sold to a CIO/CTO for millions of dollars. The affected teams try them, realize they don't handle the complexities/realities of business well and discard them to a shelf somewhere. I know this because I helped build one of these "magical" $$$$$ tools at IBM long ago. Today the OSS world is building those same types of tools and making the same mistakes.
+
+Faktory Enterprise's Batches are a pragmatic response to those tools:
+
+1. They are code
+  * They deploy like any other code changes.
+  * They can be reviewed as code.
+  * Changes are visible in VCS.
+  * They can be deployed and tested in QA/staging environments like any other code change.
+2. Dynamic
+  * Dynamically include jobs based on app logic
+  * Dynamically add nested workflows based on app logic
+3. Language-independent
+  * Batches are just a set of jobs, and Faktory jobs can be implemented in any language
+4. Scale
+  * Add 100,000s of jobs to a batch, it will work<sup>*</sup>.
+
+\* Just make sure Redis has enough memory!
