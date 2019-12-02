@@ -1,5 +1,9 @@
 Faktory Enterprise allows the developer to declare a set of jobs to perform as a group and fire a callback when all of those jobs are complete or successful. This is known as a batch of jobs. Batches can be nested into robust complex workflows that implement your complex business processes.
 
+## Basics
+
+If you have a complex workflow to automate, Batches make it possible. Consider a workflow with steps A -> B -> C. Each serial step in your workflow is a Batch. The callback in Batch A will create Batch B. All the jobs within a Batch run concurrently but Faktory guarantees that your callback will only run **after** all jobs are complete/successful.
+
 ## Batch Commands
 
 All batch commands have the form `BATCH [subcommand]`.
