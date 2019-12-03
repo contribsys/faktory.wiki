@@ -21,7 +21,7 @@ bid = BATCH NEW {"description":"An optional description for the Web UI",
 BATCH COMMIT
 ```
 
-Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT. Each job you push will have the Batch BID placed into its "custom" data hash.
+Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT. Each job you push must have the Batch BID placed into its "custom" data hash: `"custom":{"bid":"b-xxxxxxxxx"}`
 
 ## Reopening a Batch
 
