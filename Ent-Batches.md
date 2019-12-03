@@ -2,7 +2,7 @@ Faktory Enterprise allows the developer to declare a set of jobs to perform as a
 
 ## Basics
 
-If you have a complex workflow to automate, Batches make it possible. Consider a workflow with steps A -> B -> C. Each serial step in your workflow is a Batch. The callback in Batch A will create Batch B. All the jobs within a Batch run concurrently but Faktory guarantees that your callback will only run **after** all jobs are complete/successful.
+Faktory jobs execute concurrently, without any ordering guarantees or coordination. If you have a complex workflow to automate, Batches make it possible to enforce ordering. Consider a workflow with steps A -> B -> C. Each serial step in your workflow is a Batch of jobs. Once all the jobs in Batch A execute, a callback fires. The callback for Batch A will create Batch B and its jobs. All the jobs within a Batch run concurrently but Faktory guarantees that your callback will only run **after** all jobs are complete or successful.
 
 ## Batch Commands
 
@@ -53,6 +53,25 @@ You can retrieve the status of a batch using the BATCH STATUS command. This retu
 ```
 BATCH STATUS bid
 {"bid":<bid>,"total":17,"pending":14,"failed":3","created_at":"2019-11-18T13:48:25Z","description":"..."}
+```
+
+## Client API support
+
+The Golang and Ruby APIs both support creating and executing batches. Here's an example of the Ruby API creating a simple parent/child batch. The parent's `success` callback will not fire until the child's `success` callback has run successfully (i.e. Faktory guarantees that BarJob will always run before FooJob):
+
+```ruby
+b = Faktory::Batch.new
+b.success = FooJob.to_s
+b.jobs do |parent|
+  BatchJob.perform_async
+
+  child = Faktory::Batch.new
+  child.parent_bid = parent.bid
+  child.success = BarJob.to_s
+  child.jobs do
+    BatchJob.perform_async
+  end
+end
 ```
 
 ## Web UI
