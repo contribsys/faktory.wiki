@@ -57,7 +57,7 @@ BATCH STATUS bid
 
 ## Client API support
 
-The Golang and Ruby APIs both support creating and executing batches. Here's an example of the Ruby API creating a simple parent/child batch. The parent's `success` callback will not fire until the child's `success` callback has run successfully (i.e. Faktory guarantees that BarJob will always run before FooJob):
+The Golang and Ruby APIs both support creating and executing batches. Here's an example of the Ruby API creating a simple parent/child batch. The parent's `success` callback will not fire until the child's `success` callback has run successfully (i.e. the two BatchJobs will run concurrently but Faktory guarantees that BarJob will always run before FooJob):
 
 ```ruby
 b = Faktory::Batch.new
