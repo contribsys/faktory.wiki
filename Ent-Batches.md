@@ -29,6 +29,8 @@ Although this simple example doesn't show it, you may nest batches arbitrarily d
 
 Use `BATCH COMMIT <bid>` to commit the Batch, meaning that its definition is complete and all initial jobs within it have been pushed. Those jobs can reopen the batch and push more jobs into it if necessary.
 
+If you don't push any jobs into the batch, any callbacks will fire immediately upon `BATCH COMMIT`.
+
 ## BATCH OPEN bid
 
 You can dynamically add more jobs or nested, child batches to a batch by reopening it:
@@ -42,7 +44,7 @@ BATCH OPEN bid
 BATCH COMMIT bid
 ```
 
-Note that, once committed, only a job within the batch may reopen it.  Faktory will return an error if you dynamically add jobs from "outside" the batch; this is to prevent a race condition between existing batch jobs finishing and the outsider adding more jobs.
+Note that, once committed, only a job within the batch may reopen it.  Faktory will return an error if you dynamically add jobs from "outside" the batch; this is to prevent a race condition between callbacks firing and an outsider adding more jobs.
 
 ## Callbacks
 
@@ -51,6 +53,8 @@ The initial batch creation must include a success and/or a complete job callback
 ```
 {"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"}
 ```
+
+Batch jobs can succeed any time after the batch is created and they are pushed but callbacks are guaranteed not to fire until the batch has been committed.
 
 ## Status
 
@@ -63,7 +67,7 @@ BATCH STATUS bid
 
 ## Client API support
 
-The Golang and Ruby APIs both support creating and executing batches. Here's an example of the Ruby API creating a simple parent/child batch. The parent's `success` callback will not fire until the child's `success` callback has run successfully (i.e. the two BatchJobs will run concurrently but Faktory guarantees that BarJob will always run before FooJob):
+The Golang and Ruby packages both provide idiomatic APIs for creating and executing batches. Here's an example of the Ruby API creating a simple parent/child batch. The parent's `success` callback will not fire until the child's `success` callback has run successfully (i.e. the two BatchJobs will run concurrently but Faktory guarantees that BarJob will always run before FooJob):
 
 ```ruby
 b = Faktory::Batch.new
