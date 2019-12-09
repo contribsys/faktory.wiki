@@ -27,6 +27,7 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 * [[Pro Metrics]] - send real-time usage metrics to Statsd for monitoring
 * [[Pro Redis Gateway]] - expose Faktory Pro's Redis instance to the network
 * [[Pro Expiring Jobs]] - expire jobs after a time period
+* [[Pro Unique Jobs]] - ensure jobs aren't duplicated for a time
 * [[Pro Licensing]] - learn how Faktory Pro's licensing works
 
 ### Faktory Enterprise
