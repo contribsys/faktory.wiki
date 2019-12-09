@@ -10,22 +10,24 @@ All batch commands have the form `BATCH [subcommand]`.
 
 ## BATCH NEW {json}
 
-Use the BATCH NEW command to create a batch with a JSON blob that represents either/both a success or complete callback job. Each batch has a unique BID to identify it.
+Use the BATCH NEW command to create a batch with a JSON blob that represents either/both a success or complete callback job. The command will return the BID for the new batch.
 
 ```
 bid = BATCH NEW {"description":"An optional description for the Web UI",
              "success":{"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"},
              "complete":...}
-  jid = PUSH ...
-  jid = PUSH ...
-BATCH COMMIT
+  jid = PUSH {...,"custom":{"bid":"b-xxxxxxxxx"}}
+  jid = PUSH {...,"custom":{"bid":"b-xxxxxxxxx"}}
+BATCH COMMIT <bid>
 ```
 
-Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT. Each job you push must have the Batch BID placed into its "custom" data hash: `"custom":{"bid":"b-xxxxxxxxx"}`
+You then push as many jobs as necessary for the batch. Each job you push **MUST** have the BID placed into its "custom" data hash: `"custom":{"bid":"b-xxxxxxxxx"}`. Pushed jobs will start executing immediately but Faktory guarantees that the callbacks for a batch will not fire until the batch has been committed.
+
+Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT.
 
 ## BATCH COMMIT bid
 
-Use `BATCH COMMIT <bid>` to commit the Batch, meaning that its definition is complete and all initial jobs within it have been pushed.  Pushed jobs will start executing immediately but Faktory guarantees that the callbacks for a batch will not fire until the batch has been committed.
+Use `BATCH COMMIT <bid>` to commit the Batch, meaning that its definition is complete and all initial jobs within it have been pushed. Those jobs can reopen the batch and push more jobs into it if necessary.
 
 ## BATCH OPEN bid
 
@@ -33,9 +35,9 @@ You can dynamically add more jobs or nested, child batches to a batch by reopeni
 
 ```
 BATCH OPEN bid
-  jid = PUSH ...
-  childbid = BATCH NEW ...
-    childjid = PUSH ...
+  jid = PUSH {...,"custom":{"bid":bid}}
+  childbid = BATCH NEW {"parent_bid":bid,...}
+    childjid = PUSH {...,"custom":{"bid":childbid}}
   BATCH COMMIT childbid
 BATCH COMMIT bid
 ```
