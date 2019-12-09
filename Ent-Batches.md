@@ -23,7 +23,7 @@ BATCH COMMIT <bid>
 
 You then push as many jobs as necessary for the batch. Each job you push **MUST** have the BID placed into its "custom" data hash: `"custom":{"bid":"b-xxxxxxxxx"}`. Pushed jobs will start executing immediately but Faktory guarantees that the callbacks for a batch will not fire until the batch has been committed.
 
-Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT.
+Although this simple example doesn't show it, you may nest batches arbitrarily deep allowing for complex nested workflows. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT.
 
 ## BATCH COMMIT bid
 
