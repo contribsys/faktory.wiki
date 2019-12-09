@@ -1,4 +1,4 @@
-Faktory Enterprise allows the developer to declare a set of jobs to perform as a group and fire a callback when all of those jobs are complete or successful. This is known as a batch of jobs. Batches can be nested into robust complex workflows that implement your complex business processes.
+Faktory Enterprise allows the developer to declare a set of jobs to perform as a group and fire a callback when all of those jobs are complete or successful. This is known as a batch of jobs. Batches can be nested into complex, dynamic workflows that implement your business processes.
 
 ## Basics
 
@@ -8,7 +8,7 @@ Faktory jobs execute concurrently, without any ordering guarantees or coordinati
 
 All batch commands have the form `BATCH [subcommand]`.
 
-## Creating a Batch
+## BATCH NEW {json}
 
 Use the BATCH NEW command to create a batch with a JSON blob that represents either/both a success or complete callback job. Each batch has a unique BID to identify it.
 
@@ -23,7 +23,11 @@ BATCH COMMIT
 
 Although this simple example doesn't show it, you may nest batches arbitrarily deep. The initial batch data has a TTL of 30 minutes and will expire if your code does not call BATCH COMMIT. Each job you push must have the Batch BID placed into its "custom" data hash: `"custom":{"bid":"b-xxxxxxxxx"}`
 
-## Reopening a Batch
+## BATCH COMMIT bid
+
+Use `BATCH COMMIT <bid>` to commit the Batch, meaning that its definition is complete and all initial jobs within it have been pushed.  Pushed jobs will start executing immediately but Faktory guarantees that the callbacks for a batch will not fire until the batch has been committed.
+
+## BATCH OPEN bid
 
 You can dynamically add more jobs or nested, child batches to a batch by reopening it:
 
@@ -97,4 +101,4 @@ Faktory Enterprise's Batches are a pragmatic response to those tools:
 4. Scale
   * Add 100,000s of jobs to a batch, it will work<sup>*</sup>.
 
-\* Just make sure Redis has enough memory!
+\* Just make sure Faktory has enough memory!
