@@ -88,6 +88,15 @@ end
 
 The Faktory Enterprise Web UI includes a Batches tab where you can get a list of currently defined batches and their status.
 
+## Guarantees
+
+* Callbacks for a batch will not enqueue until you call `BATCH COMMIT`.
+* You may safely reopen and push more jobs for a batch **from jobs within that batch**.
+* You may safely reopen and add child batches for a batch **from jobs within that batch**.
+* Once a callback has enqueued for a batch, you may not add anything to the batch.
+* The callback for a parent batch will not enqueue until the callback for the child batch has finished.
+* The success callback for a batch will always enqueue after the complete callback.
+
 ## Side Note/Rant
 
 There are many "enterprise" tools which provide visual "workflow" builder tools which market themselves as an easy way to build and manage business processes with the drag of a box. This is a fool's errand. These tools are inevitably sold to a CIO/CTO for millions of dollars. The affected teams try them, realize they don't handle the complexities/realities of business well and discard them to a shelf somewhere. I know this because I helped build one of these "magical" $$$$$ tools at IBM long ago. Today the OSS world is building those same types of tools and making the same mistakes.
