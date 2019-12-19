@@ -24,14 +24,15 @@ In `/etc/faktory/conf.d/statsd.toml`, add the following section to enable statsd
   # If your network supports jumbo UDP packets, you can increase this to ~50.
   #bufferSize = 15
   
-  queueLatency = ["default"]
+  # Calculate the queue latency for this set of queues also
+  queueLatency = ["critical", "default"]
 ```
 
 ## Metrics
 
-Faktory sends global metrics, similar to those seen in the Web UI, and per-job metrics as jobs are processed.
+### Global
 
-### Global Metrics
+Faktory sends global metrics, similar to those seen in the Web UI, every 30 seconds.
 
 |Name | Type | Description |
 | - | - | - |
@@ -61,7 +62,13 @@ Queue latency is a more expensive operation: Faktory Pro has to peek at the firs
   queueLatency = ["default", "bulk"]
 ```
 
-### Job Metrics
+|Name | Type | Description | Tags |
+| - | - | - | - |
+| latency.{queue} | Gauge | The time between now and when the first job in queue was enqueued | n/a |
+
+### Job Execution
+
+Basic job execution metrics are sent in real-time as jobs are processed.
 
 |Name | Type | Description | Tags |
 | - | - | - | - |
