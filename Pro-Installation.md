@@ -1,6 +1,6 @@
 ## Installation
 
-Please note that Faktory and Faktory Pro are still very young.  If you have any problems, please [open an issue](https://github.com/contribsys/faktory/issues/new) so I can help and improve things!
+If you have any problems, please [open an issue](https://github.com/contribsys/faktory/issues/new) so I can help and improve things!
 
 ### OSX
 
