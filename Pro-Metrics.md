@@ -23,6 +23,8 @@ In `/etc/faktory/conf.d/statsd.toml`, add the following section to enable statsd
   # The default value of 15 tries to avoid UDP packet sizes larger than 1500 bytes.
   # If your network supports jumbo UDP packets, you can increase this to ~50.
   #bufferSize = 15
+  
+  queueLatency = ["default"]
 ```
 
 ## Metrics
@@ -48,6 +50,16 @@ Faktory sends global metrics, similar to those seen in the Web UI, and per-job m
 | enqueued.{name} | Gauge | Size of {name} queue |
 
 Global metrics are tagged only with the set of tags configured in TOML above.  Note that queues hold jobs that are ready to execute **now**.  Scheduled, Retries, and Dead jobs are not enqueued.
+
+### Latency
+
+Queue latency is a more expensive operation: Faktory Pro has to peek at the first job, parse the JSON and check the `enqueued_at` element. Because of this additional expense, Faktory Pro will only gather queue latency for queues that you opt-into:
+
+```toml
+# statsd.toml
+[statsd]
+  queueLatency = ["default", "bulk"]
+```
 
 ### Job Metrics
 
