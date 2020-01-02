@@ -121,7 +121,6 @@ RUN echo "debconf debconf/frontend select Noninteractive" | debconf-set-selectio
  && echo "machine dl.contribsys.com login ${FAKTORY_USERNAME} password ${FAKTORY_PASSWORD}" > /etc/apt/auth.conf \
  && APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=DontWarn apt-key adv --fetch-keys https://dl.contribsys.com/public.gpg \
  && apt-get update \
- && apt-get install -y faktory-ent=${FAKTORY_VERSION:-*} \
  && apt download faktory-ent \
  && ar -x faktory-ent*.deb \
  && gunzip data.tar.gz \
@@ -151,7 +150,6 @@ docker build \
   --build-arg FAKTORY_PASSWORD=password_provided_by_contribsys \
   --build-arg FAKTORY_LICENSE=license_provided_by_contribsys \
   --build-arg=FAKTORY_VERSION=1.2.0 \
-  --build-arg=FAKTORY_PRO_VERSION=1.2.0-1 \
   --build-arg=DEBIAN_VERSION=sid-20191014-slim \
   .
 ```
