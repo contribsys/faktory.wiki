@@ -28,7 +28,6 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 * [[Pro Redis Gateway]] - expose Faktory Pro's Redis instance to the network
 * [[Pro Expiring Jobs]] - expire jobs after a time period
 * [[Pro Unique Jobs]] - ensure jobs aren't duplicated for a time
-* [[Pro Licensing]] - learn how Faktory Pro's licensing works
 
 ### Faktory Enterprise
 
@@ -36,3 +35,7 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 * [[Ent Installation]] - how to install Faktory Enterprise
 * [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
 * [[Ent Batches]] - create complex asynchronous job workflows
+
+## Commercial Info
+
+* [[Licensing]] - learn how Faktory Pro and Enterprise licensing works
