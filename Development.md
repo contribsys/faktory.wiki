@@ -3,7 +3,7 @@ Faktory's main target is 64-bit Linux.  If you have a Go development environment
 # Linux
 
 1. Clone this repo locally: `git clone https://github.com/contribsys/faktory`
-1. Install Go 1.10.3 and Redis 3.0 or greater.  Redis must be in your PATH.
+1. Install Go 1.10.3 and Redis 4.0 or greater.  Redis must be in your PATH.
 1. Run `make prepare` to download other Go dependencies
 1. Run `make test` to execute the test suite to verify compilation.
 1. Run `make build` to compile a binary.
