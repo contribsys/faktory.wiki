@@ -14,7 +14,7 @@ cp ./faktory /usr/local/bin
 
 ### Linux
 
-Faktory Enterprise is distributed as a Debian package, appropriate for use in any modern Debian flavor, with Ubuntu 16.04 and 18.04 officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Enterprise download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
+Faktory Enterprise is distributed as a Debian package, appropriate for use in any modern Debian flavor, with current Ubuntu LTS releases officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Enterprise download server.  Since the server uses TLS, you will need to ensure your Linux machines can download packages via https:
 
 ```shell
 sudo apt-get install -y apt-transport-https
