@@ -32,6 +32,7 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 
 ### Faktory Enterprise
 
-* Purchase Faktory Enterprise - coming soon!
+* [Purchase Faktory Enterprise](https://billing.contribsys.com/fent/new.cgi)
+* [[Ent Installation]] - how to install Faktory Enterprise
 * [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
 * [[Ent Batches]] - create complex asynchronous job workflows
