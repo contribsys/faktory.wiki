@@ -24,11 +24,11 @@ To build a local Faktory binary on OSX, these are the basic steps:
 
 (this is documented so @mperham follows the exact release process everytime)
 
-* Ensure versions (Makefiles and client/faktory.go) and changelogs {Pro-,}Changes.md are up-to-date.
+* Ensure versions (Makefiles and client/faktory.go) and changelogs {Ent-,Pro-,}Changes.md are up-to-date.
 * Ensure test suites pass.
 * Ensure OSS and commercial repos are committed and pushed.
-* within comm: `make prerel`
-* within comm: `make ossrel`
-* within comm: `make release`
-* within homebrew-faktory, `make VER=$VERSION`, e.g. VER=1.0.1-1 and commit
+* within ent: `make prerel`
+* within ent: `make ossrel`
+* within ent: `make release`
+* within homebrew-faktory, `make VER=$VERSION`, e.g. VER=1.2.0-1 and commit
 * bump versions, commit
