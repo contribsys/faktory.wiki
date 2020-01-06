@@ -38,7 +38,7 @@ $ echo "0bf64d9491ca65b48f9fe07636680b1d" | docker secret create faktory_passwor
 and then mount it into your Faktory container:
 
 ```
-$ docker service create --name faktory --secret faktory_password contribsys/faktory:latest
+$ docker service create --name faktory --secret faktory_password --env FAKTORY_PASSWORD=/run/secrets/faktory_password contribsys/faktory:latest
 ```
 
 ### Web UI
