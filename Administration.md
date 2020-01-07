@@ -53,3 +53,20 @@ Faktory talks to Redis over a local Unix socket at `/var/lib/faktory/db/redis.so
 $ redis-cli -s /var/lib/faktory/db/redis.sock
 > info
 ```
+
+## Running behind a reverse proxy
+
+You can put a reverse proxy like nginx in front of Faktory's Web UI.  
+If you're using a path instead of a dedicated domain, make sure to set the `X-Script-Name` header:
+
+```nginx
+location /faktory {
+   proxy_set_header X-Script-Name /faktory;
+
+   proxy_pass   http://127.0.0.1:7420;
+   proxy_set_header Host $host;
+   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   proxy_set_header X-Scheme $scheme;
+   proxy_set_header X-Real-IP $remote_addr;
+}
+```
