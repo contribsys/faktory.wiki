@@ -70,3 +70,10 @@ location /faktory {
    proxy_set_header X-Real-IP $remote_addr;
 }
 ```
+
+```apache
+<Location /faktory/>
+   ProxyPass http://127.0.0.1:7420/
+   RequestHeader set "X-Script-Name" "/faktory"
+</Location>
+```
