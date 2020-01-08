@@ -12,9 +12,28 @@ cp ./faktory /usr/local/bin
 /usr/local/bin/faktory --help
 ```
 
+### Docker
+
+Login to the commercial Docker repository with your credentials:
+
+```
+$ docker login docker.contribsys.com
+Username: <your username>
+Password: <your password>
+
+$ docker pull docker.contribsys.com/contribsys/faktory-pro:1.2.0
+1.2.0: Pulling from contribsys/faktory-pro
+Digest: sha256:8edd1cf6f1d6cae7848133bad3cf92b8be61a4fcf29c94a266125585bc9f3a96
+Status: Image is up to date for docker.contribsys.com/contribsys/faktory-pro:1.2.0
+docker.contribsys.com/contribsys/faktory-pro:1.2.0
+```
+
+Now run that image just like you run the OSS Docker image.  You will need to mount the license
+file like `-v /path/to/mylicense:/etc/faktory/license` or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the `conf.d` subdirectory.
+
 ### Linux
 
-Faktory Pro is distributed as a Debian package, appropriate for use in any modern Debian flavor, with Ubuntu 16.04 and 18.04 officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
+Faktory Pro provides a Debian package, appropriate for use in any modern Debian flavor, with Ubuntu 16.04 and 18.04 officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Pro download site.  Since the site uses TLS, you will need to ensure your Linux machines can download packages via https:
 
 ```shell
 sudo apt-get install -y apt-transport-https
@@ -48,7 +67,9 @@ Don't forget to put your license on the filesystem or in faktory's environment s
 echo "[your license data]" > /etc/faktory/license
 ```
 
-## Docker
+## Building your own Docker image
+
+**(This is obsolete with the new commercial Docker repo noted above)**
 
 Faktory provides an OSS Docker image for all to use.  Faktory Pro is an enhanced Faktory binary so you can build your own Faktory Pro Docker image by replacing the binary:
 
