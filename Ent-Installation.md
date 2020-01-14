@@ -2,6 +2,24 @@
 
 Please note that Faktory Enterprise is still very young.  If you have any problems, please [open an issue](https://github.com/contribsys/faktory/issues/new) so I can help and improve things!
 
+## Docker
+
+Login to the commercial Docker repository with your credentials:
+
+```
+$ docker login docker.contribsys.com
+Username: <your username>
+Password: <your password>
+
+$ docker pull docker.contribsys.com/contribsys/faktory-pro:1.2.0
+1.2.0: Pulling from contribsys/faktory-pro
+Digest: sha256:8edd1cf6f1d6cae7848133bad3cf92b8be61a4fcf29c94a266125585bc9f3a96
+Status: Image is up to date for docker.contribsys.com/contribsys/faktory-pro:1.2.0
+docker.contribsys.com/contribsys/faktory-pro:1.2.0
+```
+
+Now run that image just like you run the OSS Docker image. You will need to mount the license file like `-v /path/to/mylicense:/etc/faktory/license` or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
+
 ### OSX
 
 Each [Faktory release](https://github.com/contribsys/faktory/releases) has a corresponding Faktory Enterprise OSX binary available.  You can replace the Homebrew OSS `faktory` binary with Faktory Enterprise's `faktory` in order to test drive the commercial functionality.  Note that the production environment (`-e production`) requires a valid license so you can only use it in development mode.
@@ -49,6 +67,8 @@ echo "[your license data]" > /etc/faktory/license
 ```
 
 ## Docker
+
+**(this is obsolete with the new Docker repository above)**
 
 Faktory provides an OSS Docker image for all to use.  Faktory Enterprise is an enhanced Faktory binary so you can build your own Faktory Enterprise Docker image by replacing the binary:
 
