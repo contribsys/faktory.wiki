@@ -82,8 +82,6 @@ spec:
       - name: faktory-server-storage-volume
         persistentVolumeClaim:
           claimName: faktory-server-storage-pv-claim
-      imagePullSecrets:
-      - name: docker-registry-key
 ```
 
 # configmap.yml
