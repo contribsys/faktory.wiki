@@ -1,5 +1,7 @@
 Here is an example of how to deploy the Faktory Server to Kubernetes.
 
+There is also a Helm repo [available](https://hub.helm.sh/charts/adwerx/faktory).
+
 # deployment.yml
 
 Here we tell Kubernetes to deploy a single replica of the Faktory Server. A few things to note:
