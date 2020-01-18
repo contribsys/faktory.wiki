@@ -6,7 +6,7 @@ Here we tell Kubernetes to deploy a single replica of the Faktory Server. A few 
 
 - We mount a volume to store faktory data so it will persist across restarts
 - We mount the configmap as a volume
-- There is a sidecar that watches that configmap, and if it changes, sends a SIGHUB to the main Faktory process
+- There is a sidecar that watches that configmap, and if it changes, sends a SIGHUB to the main Faktory process (thanks @jbielick)
 - The deployment strategy is Recreate so we only ever have one instance of Faktory
 
 ```
