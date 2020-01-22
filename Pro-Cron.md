@@ -38,4 +38,10 @@ ExecReload=/bin/kill -HUP $MAINPID
 
 The Cron feature adds a tab to the Web UI so you can view the current Cron configuration.
 
-![cronui](https://raw.githubusercontent.com/contribsys/faktory/master/example/cronui.png)
+### Periodic Jobs Listing
+
+![cronui](https://raw.githubusercontent.com/contribsys/faktory/master/example/cron.png)
+
+### Periodic Job Details and History
+
+![cronui](https://raw.githubusercontent.com/contribsys/faktory/master/example/cronloop.png)
