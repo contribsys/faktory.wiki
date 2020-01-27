@@ -76,5 +76,5 @@ There are several reasons why a job's state might be unknown:
 ## Notes
 
 * Job status expires 30 minutes after job reservation expiration so clients can still poll for values even after job success/failure.
-* Valid job states are "unknown", "enqueued", "working", "success", "failedPendingRetry", and "dead".
+* Valid job states are "unknown", "enqueued", "working", "success", "failed", and "dead".
 * If a job is enqueued but does not start working within 30 minutes, it's possible for the status to expire and further status polls to return `unknown`.
