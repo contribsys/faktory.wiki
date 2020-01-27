@@ -65,14 +65,16 @@ Once the job is finished, callers can still request status for 30 minutes.  Note
 }
 ```
 
-## Unknown Job Status
+## The Dreaded "unknown" Job State
 
-There are several reasons why a job's status might be unknown:
+There are several reasons why a job's state might be unknown:
 
 * The JID is invalid or was never actually enqueued.
 * The job was not tagged with the `track` variable in the job's `custom` attributes: `custom:{"track":1}`.
+* The job's status structure has expired in Redis. It lives for 30 minutes and a bad queue backlog can lead to expiration.
 
 ## Notes
 
 * Job status expires 30 minutes after job reservation expiration so clients can still poll for values even after job success/failure.
-* Valid job states are "enqueued", "working", "success", "failedPendingRetry", and "dead".
+* Valid job states are "unknown", "enqueued", "working", "success", "failedPendingRetry", and "dead".
+* If a job is enqueued but does not start working within 30 minutes, it's possible for the status to expire and further status polls to return `unknown`.
