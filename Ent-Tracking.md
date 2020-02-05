@@ -8,7 +8,7 @@ Tracked jobs must have a `custom` attribute of `"track":1`. By default, jobs are
 
 ## Setting Status
 
-The `SETSTATUS` command takes a JSON hash which contains a set of optional attributes for a JID while it is working:
+The `SETTRACK` command takes a JSON hash which contains a set of optional attributes for a JID while it is working:
 
 ```
 {
@@ -24,12 +24,12 @@ The `SETSTATUS` command takes a JSON hash which contains a set of optional attri
 * `desc` allows the job to report its latest checkpoint in a readable form, i.e. a description
 * `reserve_until` allows the job to extend its current reservation until the given RFC3339 timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
 
-## Getting Status
+## Tracking a Job
 
-The `GETSTATUS` command takes a JID and returns a JSON hash of the attributes above. 
+The `GETTRACK` command takes a JID and returns a JSON hash of the attributes above. 
 
 ```
-> GETSTATUS 1234567abcdef
+> GETTRACK 1234567abcdef
 {
   "jid":        "1234567abcdef",
   "state":      "enqueued",
@@ -37,10 +37,10 @@ The `GETSTATUS` command takes a JID and returns a JSON hash of the attributes ab
 }
 ```
 
-Once a job starts working, the worker can call SETSTATUS to give status updates as job execution proceeds.
+Once a job starts working, the worker can call SETTRACK to give tracking updates as job execution proceeds.
 
 ```
-> GETSTATUS 1234567abcdef
+> GETTRACK 1234567abcdef
 {
   "jid":        "1234567abcdef",
   "percent":    12,
@@ -50,10 +50,10 @@ Once a job starts working, the worker can call SETSTATUS to give status updates 
 }
 ```
 
-Once the job is finished, callers can still request status for 30 minutes.  Note `desc` and `percent` will retain the last value from SETSTATUS, Faktory does not touch them.
+Once the job is finished, callers can still request status for 30 minutes.  Note `desc` and `percent` will retain the last value from SETTRACK, Faktory does not touch them.
 
 ```
-> GETSTATUS 1234567abcdef
+> GETTRACK 1234567abcdef
 {
   "jid": "1234567abcdef",
   "percent": 98,
