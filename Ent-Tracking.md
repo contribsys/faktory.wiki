@@ -6,7 +6,7 @@ The job tracking subsystem allows you to track and query the current state of a 
 
 Tracked jobs must have a `custom` attribute of `"track":1`. By default, jobs are not tracked.
 
-## Setting Status
+## Setup
 
 The `SETTRACK` command takes a JSON hash which contains a set of optional attributes for a JID while it is working:
 
@@ -24,7 +24,7 @@ The `SETTRACK` command takes a JSON hash which contains a set of optional attrib
 * `desc` allows the job to report its latest checkpoint in a readable form, i.e. a description
 * `reserve_until` allows the job to extend its current reservation until the given RFC3339 timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
 
-## Tracking a Job
+## Following a Job
 
 The `GETTRACK` command takes a JID and returns a JSON hash of the attributes above. 
 
