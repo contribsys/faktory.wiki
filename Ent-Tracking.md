@@ -12,19 +12,17 @@ The `SETSTATUS` command takes a JSON hash which contains a set of optional attri
 
 ```
 {
-  "jid":         "1234567abcdef",    // required
-  "percent":     12,                 // optional
-  "desc":        "Calculating...",   // optional
-  "reserve_for": 300,                // optional
+  "jid":           "1234567abcdef",         // required
+  "percent":       12,                      // optional
+  "desc":          "Calculating...",        // optional
+  "reserve_until": "2020-08-01T11:43:20Z",  // optional
 }
 ```
 
-* Since job status is specific to each job, `jid` is required
+* `jid` is required since job status is specific to each job
 * `percent` allows the job to provide a "percentage complete" value
 * `desc` allows the job to report its latest checkpoint in a readable form, i.e. a description
-* `reserve_for` allows the job to extend its current reservation by that number of seconds.
-
-Note: setting `reserve_for` requires a heavyweight operation in Redis. It's recommended you minimize your usage of this attribute if possible; if the job typically executes very quickly, don't update reserve_for.
+* `reserve_until` allows the job to extend its current reservation until the given timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
 
 ## Getting Status
 
