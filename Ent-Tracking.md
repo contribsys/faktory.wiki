@@ -22,7 +22,7 @@ The `SETSTATUS` command takes a JSON hash which contains a set of optional attri
 * `jid` is required since job status is specific to each job
 * `percent` allows the job to provide a "percentage complete" value
 * `desc` allows the job to report its latest checkpoint in a readable form, i.e. a description
-* `reserve_until` allows the job to extend its current reservation until the given timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
+* `reserve_until` allows the job to extend its current reservation until the given RFC3339 timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
 
 ## Getting Status
 
