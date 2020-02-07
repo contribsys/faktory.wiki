@@ -11,11 +11,11 @@ $ docker login docker.contribsys.com
 Username: <your username>
 Password: <your password>
 
-$ docker pull docker.contribsys.com/contribsys/faktory-pro:1.2.0
-1.2.0: Pulling from contribsys/faktory-pro
+$ docker pull docker.contribsys.com/contribsys/faktory-ent:1.2.0
+1.2.0: Pulling from contribsys/faktory-ent
 Digest: sha256:8edd1cf6f1d6cae7848133bad3cf92b8be61a4fcf29c94a266125585bc9f3a96
-Status: Image is up to date for docker.contribsys.com/contribsys/faktory-pro:1.2.0
-docker.contribsys.com/contribsys/faktory-pro:1.2.0
+Status: Image is up to date for docker.contribsys.com/contribsys/faktory-ent:1.2.0
+docker.contribsys.com/contribsys/faktory-ent:1.2.0
 ```
 
 Now run that image just like you run the OSS Docker image. You will need to mount the license file like `-v /path/to/mylicense:/etc/faktory/license` or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
