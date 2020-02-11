@@ -28,6 +28,11 @@ In `/etc/faktory/conf.d/statsd.toml`, add the following section to enable statsd
   queueLatency = ["critical", "default"]
 ```
 
+Tags must conform to [DataDog's specifications](https://docs.datadoghq.com/tagging/):
+
+* tag must match "\\A[a-zA-Z][\\w\\-\\:\\.\\/]*\\z"
+* `host`, `device`, `source`, and `service` are reserved words
+
 ## Metrics
 
 ### Global
