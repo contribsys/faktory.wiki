@@ -10,6 +10,10 @@ Faktory expects configuration files in `/etc/faktory/conf.d`.  Mount your config
 
 Faktory uses Redis under the covers and looks for its data in `/var/lib/faktory/db`. Mount a **persistent** volume here so that your data does not disappear if the container restarts: `-v /redis/data/path:/var/lib/faktory/db`.
 
+### Installation
+
+Installation is very easy with the public Docker images. See the [Installation wiki page](https://github.com/contribsys/faktory/wiki/Installation#docker) for full details.
+
 ## Commercial
 
 If you are using Faktory Pro or Enterprise, these tips will help.
