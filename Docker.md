@@ -4,11 +4,11 @@ This page collects tips and tricks for deploying and using Faktory within Docker
 
 ### Read-only Configuration
 
-Faktory expects configuration files in /etc/faktory/conf.d.  Mount your config directory into the container at this location.
+Faktory expects configuration files in `/etc/faktory/conf.d`.  Mount your config directory into the container at this location using `-v /my/local/config/path:/etc/faktory/conf.d`.
 
 ### Mutable Storage
 
-Faktory uses Redis under the covers and looks for its data in `/var/lib/faktory/db`. Mount a **persistent** volume here so that your data does not disappear if the container restarts!
+Faktory uses Redis under the covers and looks for its data in `/var/lib/faktory/db`. Mount a **persistent** volume here so that your data does not disappear if the container restarts: `-v /redis/data/path:/var/lib/faktory/db`.
 
 ## Commercial
 
@@ -20,7 +20,7 @@ Remember that each [release](/contribsys/faktory/releases) contains a macOS bina
 
 ### License
 
-Use [Docker Secrets](https://www.docker.com/blog/docker-secrets-management/) and mount the license at /etc/faktory/license or a FAKTORY_LICENSE environment variable.
+Use [Docker Secrets](https://www.docker.com/blog/docker-secrets-management/) and mount the license at `/etc/faktory/license` or a `FAKTORY_LICENSE` environment variable.
 
 ### Repository
 
