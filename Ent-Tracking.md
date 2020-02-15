@@ -69,10 +69,10 @@ There are several reasons why a job's state might be unknown:
 
 * The JID is invalid or was never actually enqueued.
 * The job was not tagged with the `track` variable in the job's `custom` attributes: `custom:{"track":1}`.
-* The job's tracking structure has expired in Redis. It lives for 30 minutes and a bad queue backlog can lead to expiration.
+* The job's tracking structure has expired in Redis. It lives for 30 minutes and a big queue backlog can lead to expiration.
 
 ## Notes
 
 * Job tracks expires 30 minutes after job reservation expiration so clients can still poll for values even after job success/failure.
 * Valid job states are "unknown", "enqueued", "working", "success", "failed", and "dead".
-* If a job is enqueued but does not start working within 30 minutes, it's possible for the track to expire and further polls to return `unknown`.
+* If a job is enqueued but does not start working within 30 minutes, it's possible for the track to expire and further requests to return `unknown`.
