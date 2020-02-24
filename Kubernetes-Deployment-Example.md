@@ -1,14 +1,12 @@
-Here is an example of how to deploy the Faktory Server to Kubernetes.
-
-There is also a Helm repo [available](https://hub.helm.sh/charts/adwerx/faktory).
+You can run Faktory in your Kubernetes cluster quite easily. [A Helm chart is the easiest way to get up and running](https://hub.helm.sh/charts/adwerx/faktory). However, if you'd like to write Kubernetes definitions yourself, here are some tips and samples.
 
 # deployment.yml
 
 Here we tell Kubernetes to deploy a single replica of the Faktory Server. A few things to note:
 
-- We mount a volume to store faktory data so it will persist across restarts
-- We mount the configmap as a volume
-- There is a sidecar that watches that configmap, and if it changes, sends a SIGHUB to the main Faktory process (thanks @jbielick)
+- A volume is mounted to store Faktory's Redis data so it will persist across restarts
+- A ConfigMap is used to store Faktory's configuration files. That ConfigMap is mounted as a volume inside Faktory's container.
+- There is a sidecar container that watches the configuration files, and if they change, sends a `SIGHUP` to the Faktory server process to hot-reload configuration (thanks @jbielick)
 - The deployment strategy is Recreate so we only ever have one instance of Faktory
 
 ```
@@ -58,7 +56,7 @@ spec:
         volumeMounts:
         - name: faktory-server-configs-volume
           mountPath: "/conf"
-      - image: docker.contribsys.com/contribsys/faktory-ent:1.2.0
+      - image: docker.contribsys.com/contribsys/faktory:1.2.0
         name: faktory-server
         command:
         - "/faktory"
