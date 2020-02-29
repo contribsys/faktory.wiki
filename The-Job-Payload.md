@@ -8,7 +8,9 @@ A Faktory job is a JSON hash with a few mandatory elements.  The bare minimum:
 }
 ```
 
-The worker uses `jobtype` to determine how to execute this job. The `args` is an array of parameters necessary for the job to execute, it may be empty.  `jid` is a unique Job ID for each job.
+The worker uses `jobtype` to determine how to execute this job. The `args` is an array of JSON-native parameters necessary for the job to execute, it may be empty. `jid` is a unique Job ID for each job.
+
+Arguments must be **native JSON** datatypes: String, Number, Boolean, Map, Array and null. You cannot pass complex objects/structures or other types, even if they are native to your specific language.
 
 You can think of a job as a function invocation.  `jobtype` is the name of the function, `args` is the parameters.
 
