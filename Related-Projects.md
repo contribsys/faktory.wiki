@@ -15,6 +15,8 @@ These language-specific bindings typically provide a Client API to push jobs to 
 * [faktory_worker_haskell](https://github.com/freckle/faktory_worker_haskell) - Haskell
 * [faktory_worker_jvm](https://github.com/duduribeiro/faktory_worker_jvm) - Java, JVM
 
+Some worker packages don't yet have support for the more advanced Faktory Pro or Enterprise features. If you wish to add support for your worker package, you can use the free Faktory Pro/Ent macOS binaries available on the Releases tab.
+
 ## Discontinued / Unsupported
 
 * [Razensoft.Faktory](https://github.com/Razenpok/Razensoft.Faktory) - .NET
