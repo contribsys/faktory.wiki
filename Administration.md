@@ -6,6 +6,13 @@ Faktory stores its data in `/var/lib/faktory/db/faktory.rdb`.
 
 Faktory starts a local copy of Redis for storage, it must be installed and in the PATH prior to starting Faktory. The Faktory Docker image ships with its own Redis binary.
 
+## In Staging
+
+Faktory 1.4+ supports a `staging` environment which is identical to production **except**:
+
+* commercial functionality will run 24/7, as in production
+* commercial versions are limited to 100 connections
+
 ## In Development
 
 Faktory stores its data in `~/.faktory/db/faktory.rdb`.  On macOS, `brew install faktory` will also install Redis.
