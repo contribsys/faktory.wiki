@@ -4,11 +4,11 @@ The job tracking subsystem allows you to track and query the current state of a 
 
 ## Configure Tracking
 
-Tracked jobs must have a `custom` attribute of `"track":1`. By default, jobs are not tracked.
+**Tracked jobs must have a `custom` attribute of `"track":1`**. By default, jobs are not tracked.
 
 ## Setup
 
-The `SETTRACK` command takes a JSON hash which contains a set of optional attributes for a JID while it is working:
+The `TRACK SET` command takes a JSON hash which contains a set of optional attributes for a JID while it is working:
 
 ```
 {
@@ -26,7 +26,7 @@ The `SETTRACK` command takes a JSON hash which contains a set of optional attrib
 
 ## Following a Job
 
-The `GETTRACK` command takes a JID and returns a JSON hash of the attributes above. 
+The `TRACK GET` command takes a JID and returns a JSON hash of the attributes above. 
 
 ```
 > GETTRACK 1234567abcdef
@@ -37,10 +37,10 @@ The `GETTRACK` command takes a JID and returns a JSON hash of the attributes abo
 }
 ```
 
-Once a job starts working, the worker can call SETTRACK to give tracking updates as job execution proceeds.
+Once a job starts working, the worker can call `TRACK SET` to give tracking updates as job execution proceeds.
 
 ```
-> GETTRACK 1234567abcdef
+> TRACK GET 1234567abcdef
 {
   "jid":        "1234567abcdef",
   "percent":    12,
@@ -50,10 +50,10 @@ Once a job starts working, the worker can call SETTRACK to give tracking updates
 }
 ```
 
-Once the job is finished, callers can still request the job track for 30 minutes.  Note `desc` and `percent` will retain the last value from SETTRACK, Faktory does not touch them.
+Once the job is finished, callers can still request the job track for 30 minutes.  Note `desc` and `percent` will retain the last value from `TRACK SET`, Faktory does not touch them.
 
 ```
-> GETTRACK 1234567abcdef
+> TRACK GET 1234567abcdef
 {
   "jid": "1234567abcdef",
   "percent": 98,
