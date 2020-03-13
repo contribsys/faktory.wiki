@@ -12,6 +12,7 @@ Faktory 1.4+ supports a `staging` environment which is identical to production *
 
 * commercial functionality will run 24/7, as in production
 * commercial versions are limited to 100 connections
+* does not count against your license
 
 ## In Development
 
