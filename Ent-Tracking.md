@@ -29,7 +29,7 @@ The `TRACK SET` command takes a JSON hash which contains a set of optional attri
 The `TRACK GET` command takes a JID and returns a JSON hash of the attributes above. 
 
 ```
-> GETTRACK 1234567abcdef
+> TRACK GET 1234567abcdef
 {
   "jid":        "1234567abcdef",
   "state":      "enqueued",
