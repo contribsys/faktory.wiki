@@ -3,6 +3,7 @@
 These language-specific bindings typically provide a Client API to push jobs to Faktory and a Worker API to fetch and execute the jobs from Faktory. Some projects may be more mature than others, caveat runner! If you have a project, add it to the list here:
 
 * [faktory_worker_node](https://github.com/jbielick/faktory_worker_node) - Node/JS ([blog post](https://www.mikeperham.com/2019/01/16/using-faktory-with-javascript/))
+* [faktory_worker_deno](https://github.com/jcs224/faktory_worker_deno) - Deno/JS
 * [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby) - Ruby
 * [faktory_worker_go](https://github.com/contribsys/faktory_worker_go) - Go
 * [faktory_worker_python](https://github.com/cdrx/faktory_worker_python) - Python ([blog post](https://www.mikeperham.com/2019/01/08/using-faktory-with-python/))
