@@ -26,7 +26,7 @@ Some worker packages don't yet have support for the more advanced Faktory Pro or
 
 These companies provide Faktory-as-a-service to anyone who does not want to operate Faktory themselves.
 
-* [Konglomerate](http://konglomerate.io/)
+* None yet, anyone want to create a business?
 
 ## Others?
 
