@@ -32,6 +32,8 @@ The Faktory commercial products have a private repository with Pro/Ent images.  
 
 ## Kubernetes
 
+Lots of detail in [Issue 19](https://github.com/contribsys/faktory/issues/19).
+
 ### Probes
 
 Probes allow Kubernetes to monitor the health of a container. Faktory has two ports: Command on 7419 and Web UI on 7420.
