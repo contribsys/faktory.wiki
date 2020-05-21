@@ -32,7 +32,7 @@ The Faktory commercial products have a private repository with Pro/Ent images.  
 
 ## Kubernetes
 
-Lots of detail in [Issue 19](https://github.com/contribsys/faktory/issues/19).
+Lots of detail in [Issue 19](https://github.com/contribsys/faktory/issues/19) and [[Kubernetes Deployment Example]].
 
 ### Probes
 
