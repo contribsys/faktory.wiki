@@ -29,3 +29,15 @@ Use [Docker Secrets](https://www.docker.com/blog/docker-secrets-management/) and
 ### Repository
 
 The Faktory commercial products have a private repository with Pro/Ent images.  See the [[Pro-Installation]] and [[Ent-Installation]] wiki pages for how to use them.
+
+## Kubernetes
+
+### Probes
+
+Probes allow Kubernetes to monitor the health of a container. Faktory has two ports: Command on 7419 and Web UI on 7420.
+
+For the Web UI, you can probe `http://localhost:7420/stats` to fetch the current Faktory stats in JSON form.  This is the lightest weight Web UI endpoint. In production you will need to configure HTTP Basic Auth via the `httpHeaders` option ([example](https://stackoverflow.com/a/43948832/1494519)).
+
+For the Command Port, you can use a TCP probe to port 7419.
+
+See [Configuring Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) for more detail.
