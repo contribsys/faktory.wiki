@@ -16,6 +16,7 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Related Projects]] - worker libraries and other Faktory-related projects
 * [[Development]] - it's open source, interested in working on the Faktory codebase itself?
 * [[Worker Lifecycle]] - how to implement a worker package
+* [[Debugging]] - having problems with Faktory itself?
 
 ### Faktory Pro
 
