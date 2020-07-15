@@ -13,3 +13,10 @@ Faktory has several advantages:
 ## How do I test my project with Faktory?
 
 [faktory_worker_ruby](https://github.com/contribsys/faktory_worker_ruby/blob/master/.travis.yml) and [faktory_worker_go](https://github.com/contribsys/faktory_worker_go/blob/master/.travis.yml) both have Travis-CI set ups for running your test suite against a real Faktory.  They do this by running the official contribsys/faktory Docker image.
+
+## What does Faktory when a worker does not send the heartbeat?
+ 
+1. If a worker process FETCHes a job, it has 30 minutes by default to ACK that job.
+2. If the process dies, Faktory doesn't know that. All Faktory knows within one minute is that the process has not sent a heartbeat. It might be alive (network dropped) or it might be dead (process crashed).
+3. Since the process might still be alive, Faktory sticks with (1) and does not immediately clear the Busy tab. The network can come back up, the worker process ACK the job and all will be well.
+4. After 30 minutes, Faktory will reclaim the job and put it into the Retry set so the job can be retried in the future. This "reservation reaper" runs every 15 seconds.
