@@ -25,7 +25,7 @@ To build a local Faktory binary on OSX, these are the basic steps:
 (this is documented so @mperham follows the exact release process everytime)
 
 * Ensure versions (Makefiles and client/faktory.go) and changelogs {Ent-,Pro-,}Changes.md are up-to-date.
-* Ensure test suites pass.
+* Ensure `make lint test` passes. Start Docker.
 * Ensure OSS and commercial repos are committed and pushed.
 * within ent: `make prerel`
 * within ent: `make ossrel`
