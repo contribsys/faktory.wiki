@@ -29,6 +29,7 @@ To build a local Faktory binary on OSX, these are the basic steps:
 * Ensure OSS and commercial repos are committed and pushed.
 * within ent: `make prerel`
 * within ent: `make ossrel`
+* within ent: verify Docker image runs `make drun`
 * within ent: `make release`
 * within homebrew-faktory, `make VER=$VERSION`, e.g. VER=1.2.0-1 and commit
 * bump versions, commit
