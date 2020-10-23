@@ -12,7 +12,7 @@ We need to create a task which configures all of the resources necessary for the
 
 1. Go to the AWS Console > ECS > Task definitions and select "Create a new Task Definition".
 2. I'd recommend the Fargate task type so AWS will auto-select a proper EC2 instance type as your need grows.
-3. Give it a name like `$APP-faktory-production`.
+3. Give it a name like `$APP-faktory-task`.
 4. All pending job data must fit in RAM so tune the RAM based on expected scale carefully. This will depend on how many jobs you expect to be enqueued at once, the number of jobs scheduled to run in the future, failed jobs awaiting retry, etc. A small app might need 0.5GB/0.5vCPU, a large busy app might need 8GB/4vCPU.
 5. Add a container:
   * To run Faktory OSS, you can use the image name `contribsys/faktory:latest`. For commercial users, you'll use `docker.contribsys.com/contribsys/faktory-{pro,ent}:latest`. Replace `latest` with a specific version if you want precise control. Commercial users: you can use the [private repository authentication](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html) feature with your credentials.
@@ -25,11 +25,23 @@ We need to create a task which configures all of the resources necessary for the
 
 Much of this setup overlaps heavily with the advice on the [Docker](Docker#setup) wiki page.
 
-# Step 2 - Create Faktory server
+# Step 2 - Create Faktory Cluster
 
-TBD
+Create a Cluster based on the task created above.
 
-# Step 3 - Create your Faktory worker cluster
+1. Go to ECS > Clusters > Create cluster.
+2. Select `Networking only`.
+3. Give it a name like `$APP-faktory-$ENVIRONMENT-cluster`.
+
+# Step 3 - Run your Faktory task
+
+1. In the cluster you just created, on the Tasks tab, click `Run new Task`.
+2. Select Launch type `FARGATE`.
+3. Select your Faktory task if it isn't already selected.
+5. Number of tasks: **1**.
+7. Configure your VPC/network as necessary.
+8. On the next page, ensure you **do not** autoscale.
+9. Create!
 
 TBD
 
