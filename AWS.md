@@ -25,6 +25,14 @@ We need to create a task which configures all of the resources necessary for the
 
 Much of this setup overlaps heavily with the advice on the [Docker](Docker#setup) wiki page.
 
+# Step 2 - Create Faktory server
+
+TBD
+
+# Step 3 - Create your Faktory worker cluster
+
+TBD
+
 ## Notes
 
 ### Backups
