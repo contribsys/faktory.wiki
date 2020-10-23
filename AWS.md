@@ -39,8 +39,17 @@ Create a Cluster based on the task created above.
 2. Select Launch type `FARGATE`.
 3. Select your Faktory task if it isn't already selected.
 4. Number of tasks: **1**.
-5. Configure your VPC/network as necessary.
+5. Configure your VPC/network as necessary. **Make sure your selected Security Group allows traffic to ports 7419 and 7420.**
 6. Run that task!
+
+# Step 4 - Verify
+
+As an exercise to the reader:
+
+0. Create a dynamic DNS entry for your task.
+1. Open the CloudWatch logs to the task. Verify you see no errors and "Listening" log messages.
+2. Open up Web UI, port 7420, in your browser. You might need to do some byzantine AWS network gymnastics to get access to the service.
+3. Determine the private URL to your Faktory task. Connect a Faktory client, push a job and verify it appears in the Web UI.
 
 ## Notes
 
