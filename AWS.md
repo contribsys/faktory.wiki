@@ -38,12 +38,9 @@ Create a Cluster based on the task created above.
 1. In the cluster you just created, on the Tasks tab, click `Run new Task`.
 2. Select Launch type `FARGATE`.
 3. Select your Faktory task if it isn't already selected.
-5. Number of tasks: **1**.
-7. Configure your VPC/network as necessary.
-8. On the next page, ensure you **do not** autoscale.
-9. Create!
-
-TBD
+4. Number of tasks: **1**.
+5. Configure your VPC/network as necessary.
+6. Run that task!
 
 ## Notes
 
