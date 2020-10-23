@@ -46,10 +46,11 @@ Create a Cluster based on the task created above.
 
 As an exercise to the reader:
 
-0. Create a dynamic DNS entry for your task.
 1. Open the CloudWatch logs to the task. Verify you see no errors and "Listening" log messages.
-2. Open up Web UI, port 7420, in your browser. You might need to do some byzantine AWS network gymnastics to get access to the service.
-3. Determine the private URL to your Faktory task. Connect a Faktory client, push a job and verify it appears in the Web UI.
+1. Open up the Web UI, port 7420, in your browser. If it times out, you've likely got VPC/security group/network issues.
+1. Create a dynamic DNS entry for your Faktory server.
+1. Connect a Faktory client, push a job and verify it appears in the Web UI.
+1. Configure `-e production` and `$FAKTORY_PASSWORD`.
 
 ## Notes
 
