@@ -19,7 +19,10 @@ We need to create a task which configures all of the resources necessary for the
   * Add soft and hard memory limits based on your memory config above.
   * Map TCP ports 7419 and 7420.
   * Set container start/stop timeouts to 60 seconds.
-  * Commercial users: configure your FAKTORY_LICENSE value using the container's environment variables.
+  * Environment variables
+    - Set FAKTORY_ENV to `production` or `staging` depending on your environment.
+    - Set FAKTORY_PASSWORD to a value that your clients know.
+    - Commercial users: set FAKTORY_LICENSE to the value in your access email.
 * Mount a **persistent, read/write** filesystem to `/var/lib/faktory` so that Faktory's datafile is saved across reboots. A reboot can occur for good (e.g. an upgrade) or for bad (hardware error, bug, etc).
 * Mount a read-only filesystem to `/etc/faktory` for Faktory's runtime configuration.
 
@@ -50,11 +53,10 @@ As an exercise to the reader:
 1. Open up the Web UI, port 7420, in your browser. If it times out, you've likely got VPC/security group/network issues.
 1. Create a dynamic DNS entry for your Faktory server.
 1. Connect a Faktory client, push a job and verify it appears in the Web UI.
-1. Configure `-e production` and `$FAKTORY_PASSWORD`.
 
 ## Notes
 
 ### Backups
 
-If you want to make regular backups of your datafile, you can mount the read/write filesystem above and `cp` the `data/redis.db` file in a cron job to an S3 bucket or some other storage. Keep in mind that Faktory's datafile is typically quite small because queues are meant to be empty most of the time. Only if you schedule a lot of jobs or have a lot of failed jobs will you see larger file sizes.
+If you want to make regular backups of your datafile, you can mount the read/write filesystem above and `cp` the `data/redis.db` file in a cron job to an S3 bucket or some other storage. Keep in mind that Faktory's datafile is typically quite small because queues are meant to be empty most of the time. Only if you schedule a lot of jobs or have a lot of failed jobs should you see larger file sizes.
 
