@@ -1,6 +1,4 @@
-## Installation
-
-Please note that Faktory Enterprise is still very young.  If you have any problems, please [open an issue](https://github.com/contribsys/faktory/issues/new) so I can help and improve things!
+# Installation
 
 ## Docker
 
@@ -20,7 +18,7 @@ docker.contribsys.com/contribsys/faktory-ent:1.2.0
 
 Now run that image just like you run the OSS Docker image. You will need to mount the license file like `-v /path/to/mylicense:/etc/faktory/license` or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
 
-### OSX
+## OSX
 
 Each [Faktory release](https://github.com/contribsys/faktory/releases) has a corresponding Faktory Enterprise OSX binary available.  You can replace the Homebrew OSS `faktory` binary with Faktory Enterprise's `faktory` in order to test drive the commercial functionality.  Note that the production environment (`-e production`) requires a valid license so you can only use it in development mode.
 
@@ -30,7 +28,7 @@ cp ./faktory /usr/local/bin
 /usr/local/bin/faktory --help
 ```
 
-### Linux
+## Linux
 
 Faktory Enterprise is distributed as a Debian package, appropriate for use in any modern Debian flavor, with current Ubuntu LTS releases officially supported.  Upon purchase, you will be emailed a username/password combination.  You will use this to access the Faktory Enterprise download server.  Since the server uses TLS, you will need to ensure your Linux machines can download packages via https:
 
