@@ -1,4 +1,4 @@
-AWS can be a big, scary place. This page tries to demystify the process of creating and running your own Faktory service within AWS.
+AWS can be a big, scary place. This page tries to demystify the process of creating and running your own Faktory service within AWS's Elastic Container Service.
 
 ## Background
 
