@@ -1,5 +1,13 @@
 If you want to install binaries, see below.  If you want to check out the source and build it yourself, please see the [[Development]] wiki page.
 
+# AWS
+
+See the [[AWS ECS]] page for how to create a running Faktory service useable by any app deployed to AWS.
+
+# Render.com
+
+If you are deploying your app to Render.com, you can quickly create a private Faktory service using [this repository](/contribsys/faktory-render).
+
 # Linux
 
 Faktory RPM/DEB binary packages are available at [the releases page](https://github.com/contribsys/faktory/releases).  They work with any 64-bit Linux using systemd.  Install them like so:
