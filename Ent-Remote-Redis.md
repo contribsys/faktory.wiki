@@ -2,13 +2,19 @@ Faktory Enterprise can use a remote Redis instance.
 
 ## Configuration
 
-To use a remote instance, pass in a REDIS_URL environment variable to Faktory.
+To use a remote instance, pass in a `REDIS_URL` environment variable to Faktory.
 
 ```
 REDIS_URL=redis://redis.example.com /usr/bin/faktory
 ```
 
-That's it. The /debug page will show the REDIS_URL value being used and report the RTT to the Redis instance for performance monitoring and tuning purposes.
+Alternatively if your Redis SaaS exposes `FOO_REDIS_URL` to your app, you can set `REDIS_PROVIDER`:
+
+```
+REDIS_PROVIDER=FOO_REDIS_URL /usr/bin/faktory
+```
+
+That's it. The /debug page will show the Redis location being used and report the RTT to the Redis instance for performance monitoring and tuning purposes.
 
 ## Notes
 
