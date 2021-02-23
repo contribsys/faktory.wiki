@@ -18,6 +18,7 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Development]] - it's open source, interested in working on the Faktory codebase itself?
 * [[Worker Lifecycle]] - how to implement a worker package
 * [[Debugging]] - having problems with Faktory itself?
+* [[Storage]] - learn about Redis storage
 
 ### Faktory Pro
 
@@ -38,6 +39,7 @@ Upgrade to Faktory Pro or Enterprise for more features and official support.
 * [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
 * [[Ent Batches]] - create complex asynchronous job workflows
 * [[Ent Tracking]] - track job execution progress
+* [[Ent Remote Redis]] - use a remote Redis instance with Faktory
 
 ## Commercial Info
 
