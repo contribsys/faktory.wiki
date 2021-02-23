@@ -2,7 +2,7 @@ Faktory uses Redis for its persistent storage.
 
 ## OSS
 
-By default, Faktory will start and manage Redis as a child process. When you stop Faktory, it will stop Redis for you. Making a regular backup of your queue data is as simple as `cp /var/log/faktory/db/redis.rdb backup.rdb`.
+By default, Faktory will start and manage Redis as a child process. When you stop Faktory, it will stop Redis for you. Making a regular backup of your queue data is as simple as `cp /var/lib/faktory/db/redis.rdb backup.rdb`.
 
 ## Faktory Pro
 
