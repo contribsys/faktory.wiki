@@ -70,11 +70,13 @@ Hostname and PID are informational, for debugging use in the Web UI, but not use
 
 ## Heartbeat
 
-Workers must send a BEAT every N seconds, as proof of liveness.  After 60 seconds without a beat, Faktory will remove them from the Busy page.
+Workers must send a BEAT every N seconds, as proof of liveness. I recommend every 10 or 15 seconds.  After 60 seconds without a beat, Faktory will remove them from the Busy page.
 
 ```
-BEAT {"wid":"4qpc2443vpvai"}
+BEAT {"wid":"4qpc2443vpvai","rss_kb":1234567}
 ```
+
+`rss_kb` is the worker's process memory size in KB and allows Faktory to show per-process memory usage on the Busy page. It is optional.
 
 The response can be `OK` or a JSON hash with further data for the worker:
 
