@@ -14,6 +14,10 @@ In development, I envision a team of developers, all starting a Faktory server o
 * Cron stops after ~60 minutes.
 * Queue Throttling stops after ~60 minutes.
 
+## Staging
+
+With `-e staging` or `FAKTORY_ENV=staging`, Faktory will run 24/7 but is limited to 100 connections. If you want to load test with your maximum licensed connections, you must use production.
+
 ## Production
 
 With a production server, you start Faktory Pro/Ent with `FAKTORY_ENV=production`.
