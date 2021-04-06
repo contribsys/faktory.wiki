@@ -5,7 +5,6 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Getting Started Ruby]] - processing Faktory jobs using Ruby
 * [Getting Started Golang](https://github.com/contribsys/faktory_worker_go#usage) - using Go workers with Faktory
 * [Getting Started Python](https://www.mikeperham.com/2019/01/08/using-faktory-with-python/) - using Python with Faktory
-* [Getting Started Java](https://github.com/sikandar/faktory_worker_java) - using Java with Faktory
 * Want to use Python, JavaScript, PHP, Elixir, etc? [Go here](https://github.com/contribsys/faktory/wiki/Related-Projects#workers)
 
 ### Documentation
