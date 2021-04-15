@@ -48,3 +48,7 @@ If you really want to push a job and bypass the uniqueness check, don't pass a `
 # ruby
 MyJob.set(custom: { unique_for: nil }).perform_async(1,2,3)
 ```
+
+## ActiveJob
+
+The job uniqueness feature does not work with ActiveJob. You need to use native `Faktory::Job` instances.
