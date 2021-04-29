@@ -23,8 +23,6 @@ Faktory is a language-agnostic, persistent background job system.
 
 Upgrade to Faktory Enterprise for more features and official support.
 
-### Faktory Enterprise
-
 * [Purchase Faktory Enterprise](https://billing.contribsys.com/fent/new.cgi)
 * [[Pro Cron]] - enqueue jobs periodically
 * [[Pro Metrics]] - send real-time usage metrics to Statsd for monitoring
