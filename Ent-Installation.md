@@ -16,7 +16,13 @@ Status: Image is up to date for docker.contribsys.com/contribsys/faktory-ent:1.2
 docker.contribsys.com/contribsys/faktory-ent:1.2.0
 ```
 
-Now run that image just like you run the OSS Docker image. You will need to mount the license file like `-v /path/to/mylicense:/etc/faktory/license` or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
+You can use a specific version number, like `1.2.0`, or use `latest` to pull the latest version.
+
+Now run that image just like you run the OSS Docker image.
+
+For the license, you can mount the license file specifically, like `-v /path/to/mylicense:/etc/faktory/license`, or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
+
+You can also set the FAKTORY_LICENSE environment variable to your license bytes.
 
 ## OSX
 
