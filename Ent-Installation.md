@@ -22,7 +22,7 @@ Now run that image just like you run the OSS Docker image.
 
 For the license, you can mount the license file specifically, like `-v /path/to/mylicense:/etc/faktory/license`, or you can mount the entire Faktory configuration like `-v /path/to/faktory/config:/etc/faktory` where the directory contains your license file and all the config TOML in the conf.d subdirectory.
 
-You can also set the FAKTORY_LICENSE environment variable to your license bytes.
+You can also set the FAKTORY_LICENSE environment variable to your license bytes and avoid the filesystem completely.
 
 ## OSX
 
