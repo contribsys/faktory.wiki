@@ -54,7 +54,15 @@ The initial batch creation must include a success and/or a complete job callback
 {"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical"}
 ```
 
-Batch jobs can succeed any time after the batch is created and they are pushed but callbacks are guaranteed not to fire until the batch has been committed.
+Batch jobs can run any time after the batch is created and the jobs block is finished but callbacks are guaranteed not to fire until the batch has been committed.
+
+Here's an example where the callback gets the BID so it can perform some batch-specific logic:
+
+```ruby
+b = Faktory::Batch.new
+b.success = {"jobtype":"MySuccessCallback","args":[b.bid],"queue":"critical"}
+...
+```
 
 ## Status
 
