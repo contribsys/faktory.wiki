@@ -61,10 +61,16 @@ The initial batch creation must include a success and/or a complete job callback
 
 Batch jobs can run any time after the batch is created and the jobs block is finished but callbacks are guaranteed not to fire until the batch has been committed.
 
-Callback jobs automatically have a custom `_bid` attribute set with their associated Batch ID.
+Batch jobs automatically have a custom `bid` attribute set with their associated Batch ID.
 
 ```json
-{"jobtype":"MySuccessCallback","args":[user_id],"queue":"critical","custom":{"_bid":"abc123"}}
+{"jobtype":"BatchJob","args":[123],"custom":{"bid":"abc123"}}
+```
+
+Callback jobs automatically have custom `_bid` and `_cb` attributes set with their associated Batch ID and callback type.
+
+```json
+{"jobtype":"MySuccessCallback","args":[123],"custom":{"_bid":"abc123","_cb":"success"}}
 ```
 
 ## Status
