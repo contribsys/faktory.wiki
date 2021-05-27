@@ -4,6 +4,11 @@ Faktory Enterprise allows the developer to declare a set of jobs to perform as a
 
 Faktory jobs execute concurrently, without any ordering guarantees or coordination. If you have a complex workflow to automate, Batches make it possible to enforce ordering. Consider a workflow with steps A -> B -> C. Each serial step in your workflow is a Batch of jobs. Once all the jobs in Batch A execute, a callback fires. The callback for Batch A will create Batch B and its jobs. All the jobs within a Batch run concurrently but Faktory guarantees that your callback will only run **after** all jobs are complete or successful.
 
+## Definitions
+
+* **complete** means that all jobs in the batch have executed once, no matter if they were ACK'd or FAIL'd.
+* **success** means that all jobs executed and were ACK'd, i.e. no failures. If jobs repeatedly fail and don't retry or die, it's possible success will never fire.
+
 ## Batch Commands
 
 All batch commands have the form `BATCH [subcommand]`.
