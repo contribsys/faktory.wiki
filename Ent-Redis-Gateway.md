@@ -1,4 +1,4 @@
-Faktory uses a local copy of Redis to maintain and persist job data but does not expose it via TCP for security and support reasons.  Faktory Pro can configure Redis to listen on a port, allowing replicas, remote access and other operational activities.
+Faktory uses a local copy of Redis to maintain and persist job data but does not expose it via TCP for security and support reasons.  Faktory Enterprise can configure Redis to listen on a port, allowing replicas, remote access and other operational activities.
 
 ## Usage
 
