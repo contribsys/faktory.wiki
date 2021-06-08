@@ -20,6 +20,7 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Storage]] - learn about Redis storage
 * [Kubernetes](Kubernetes-Deployment-Example) - how to run Faktory with Kubernetes
 * [[AWS ECS]] - how to run Faktory in AWS ECS
+* [[Docker]] - how to run Faktory via Docker
 
 ### Faktory Enterprise
 
