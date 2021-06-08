@@ -1,4 +1,4 @@
-Faktory Pro can emit real-time metrics to Statsd for monitoring and alerting.
+Faktory Enterprise can emit real-time metrics to Statsd for monitoring and alerting.
 
 ## Statsd
 
@@ -59,7 +59,7 @@ Global metrics are tagged only with the set of tags configured in TOML above.  N
 
 ### Latency
 
-Queue latency is a more expensive operation: Faktory Pro has to peek at the first job, parse the JSON and check the `enqueued_at` element. Because of this additional expense, Faktory Pro will only gather queue latency for queues that you opt-into:
+Queue latency is a more expensive operation: Faktory has to peek at the first job, parse the JSON and check the `enqueued_at` element. Because of this additional expense, Faktory will only gather queue latency for queues that you opt-into:
 
 ```toml
 # statsd.toml
