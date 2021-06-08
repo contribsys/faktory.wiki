@@ -18,7 +18,7 @@ Faktory is a language-agnostic, persistent background job system.
 * [[Worker Lifecycle]] - how to implement a worker package
 * [[Debugging]] - having problems with Faktory itself?
 * [[Storage]] - learn about Redis storage
-* [Kubernetes](contribsys/faktory/wiki/Kubernetes-Deployment-Example) - how to run Faktory with Kubernetes
+* [Kubernetes](Kubernetes-Deployment-Example) - how to run Faktory with Kubernetes
 
 ### Faktory Enterprise
 
