@@ -1,4 +1,4 @@
-Faktory Pro can automatically expire jobs which have passed a preset time.  Expiring jobs are very useful for actions which aren't useful after some time: things like cache invalidation, creating time-sensitive reports, etc.
+Faktory Enterprise can automatically expire jobs which have passed a preset time.  Expiring jobs are very useful for actions which aren't useful after some time: things like cache invalidation, creating time-sensitive reports, etc.
 
 You provide an expiration time in the job's custom data:
 
