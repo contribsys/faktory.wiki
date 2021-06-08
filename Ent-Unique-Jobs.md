@@ -1,4 +1,4 @@
-If your application code creates duplicate jobs, the unique jobs feature in Faktory Pro makes it easy to ensure only a single copy of a job enqueued.  For instance, perhaps you create a job to sync an address change with a 3rd party system every time a form is submitted.  If the form is submitted twice, you don't need to create the second job if the first job is still pending.
+If your application code creates duplicate jobs, the unique jobs feature in Faktory Enterprise makes it easy to ensure only a single copy of a job enqueued.  For instance, perhaps you create a job to sync an address change with a 3rd party system every time a form is submitted.  If the form is submitted twice, you don't need to create the second job if the first job is still pending.
 
 ## Use
 
