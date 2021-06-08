@@ -24,11 +24,11 @@ Faktory is a language-agnostic, persistent background job system.
 Upgrade to Faktory Enterprise for more features and official support.
 
 * [Purchase Faktory Enterprise](https://billing.contribsys.com/fent/new.cgi)
-* [[Pro Cron]] - enqueue jobs periodically
-* [[Pro Metrics]] - send real-time usage metrics to Statsd for monitoring
-* [[Pro Redis Gateway]] - expose Faktory's Redis instance to the network
-* [[Pro Expiring Jobs]] - expire jobs after a time period
-* [[Pro Unique Jobs]] - ensure jobs aren't duplicated for a time
+* [[Ent Cron]] - enqueue jobs periodically
+* [[Ent Metrics]] - send real-time usage metrics to Statsd for monitoring
+* [[Ent Redis Gateway]] - expose Faktory's Redis instance to the network
+* [[Ent Expiring Jobs]] - expire jobs after a time period
+* [[Ent Unique Jobs]] - ensure jobs aren't duplicated for a time
 * [[Ent Installation]] - how to install Faktory Enterprise
 * [[Ent Throttling]] - throttle queues to prevent worker overload or SLA violations
 * [[Ent Batches]] - create complex asynchronous job workflows
