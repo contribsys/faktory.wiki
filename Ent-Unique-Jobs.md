@@ -16,6 +16,18 @@ A time limit is mandatory so that unique locks won't last forever.
 
 Jobs are considered unique based on `(class, args, queue)`, meaning a job with the same args can be pushed to different queues.
 
+```ruby
+# ruby
+class MyJob
+  include Faktory::Job
+  faktory_options custom: { unique_for: 10.minutes.to_i }
+  def perform(...)
+  end
+end
+```
+
+The `to_i` is necessary as `ActiveSupport::Duration` in Rails serializes to JSON as a String `"600"` instead of a number so we need to manually convert it.
+
 ## Scheduled Jobs
 
 The uniqueness period for a scheduled job includes the delay time.  If you use `MyJob.perform_in(1.hour, ...)`, the uniqueness for this job will last 70 minutes (1 hour + the 10 minute unique_for TTL).  You won't be able to push the same job until it runs successfully or 70 minutes have passed.
