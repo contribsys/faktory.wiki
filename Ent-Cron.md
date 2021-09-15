@@ -1,4 +1,4 @@
-Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/faktory/conf.d` with your set of cron jobs:
+Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/faktory/conf.d` in production, or `~/.faktory/conf.d` in development, with your set of cron jobs:
 
 ```toml
 [[cron]]
