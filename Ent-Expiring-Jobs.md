@@ -30,3 +30,5 @@ You can also provide a relative time in seconds using `expires_in`. Assume you w
 Faktory will log a message when it expires a job; this is so jobs don't just "disappear" and there is a record of their expiration.
 
 > D 2018-10-08T21:24:05.846Z JID 3374020d83e39c34: Halt: job expired
+
+Jobs are expired when a worker fetches a job from the queue; they will accumulate in queue if no workers are fetching jobs from that queue.
