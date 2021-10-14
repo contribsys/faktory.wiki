@@ -15,6 +15,18 @@ client = Faktory::Client.new
 client.push(job)
 ```
 
+You can also provide a relative time in seconds using `expires_in`. Assume you want to issue a cron job every minute BUT you don't want duplicates. Just configure it to expire in 60 seconds:
+
+```toml
+[[cron]]
+  schedule = "* * * * *"
+  [cron.job]
+    type = "MinutelyJob"
+    queue = "critical"
+    [cron.job.custom]
+      expires_in = 60
+```
+
 Faktory will log a message when it expires a job; this is so jobs don't just "disappear" and there is a record of their expiration.
 
 > D 2018-10-08T21:24:05.846Z JID 3374020d83e39c34: Halt: job expired
