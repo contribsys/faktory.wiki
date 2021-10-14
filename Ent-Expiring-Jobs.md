@@ -15,7 +15,7 @@ client = Faktory::Client.new
 client.push(job)
 ```
 
-You can also provide a relative time in seconds using `expires_in`. Assume you want to issue a cron job every minute BUT you don't want duplicates. Just configure it to expire in 60 seconds:
+In v1.5.5+, you can also provide a relative time in seconds using `expires_in`. Assume you want to issue a cron job every minute BUT you don't want duplicates. Just configure it to expire in 60 seconds:
 
 ```toml
 [[cron]]
