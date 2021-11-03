@@ -4,6 +4,8 @@ Faktory Enterprise is commercial software -- you purchase it to get extra featur
 
 Faktory Enterprise is priced according to total concurrent worker connections with the base price allowing 100 connections, typically enough to perform millions of jobs per day. The number of current worker connections is reported at the bottom of the Web UI home page in the "Connections" box. I don't recommend more than 1000 connections per server.
 
+If you want to run dozens of Faktory servers or wish to use it in a high security environment, see below for an unlimited license option which does not phone home.
+
 ## Development
 
 In development, I envision a team of developers, all starting a Faktory server on their own machines to develop their applications.  In development mode, Faktory Enterprise does not require any license key so you don't need to worry about distributing private keys/licenses/credentials to your engineering team.  However development mode comes with notable restrictions to prevent people from abusing this trust.  When Faktory Enterprise is started in development (the default):
