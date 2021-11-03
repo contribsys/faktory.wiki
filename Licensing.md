@@ -1,14 +1,12 @@
-Faktory Pro and Enterprise are commercial -- you purchase them to get extra features and that money ensures Faktory remains supported for the foreseeable future. Faktory has the notion of environment -- you start Faktory in development or production and only pay for production servers.  The default environment is development, you must enable production.
+Faktory Enterprise is commercial software -- you purchase it to get extra features and that money ensures Faktory remains supported for the foreseeable future. Faktory has the notion of environment -- you start Faktory in development, staging or production and only pay for production servers.  The default environment is development, you must enable staging or production via `FAKTORY_ENV=[staging|production]` or `-e [staging|production]`.
 
 ## Pricing
-
-Faktory Pro is priced per production server.  If you have 4 teams, each with their own app and Faktory server, you need to purchase a license for 4 servers.
 
 Faktory Enterprise is priced according to total concurrent worker connections with the base price allowing 100 connections, typically enough to perform millions of jobs per day. The number of current worker connections is reported at the bottom of the Web UI home page in the "Connections" box. I don't recommend more than 1000 connections per server.
 
 ## Development
 
-In development, I envision a team of developers, all starting a Faktory server on their own laptops to develop their applications.  In development mode, Faktory Pro/Ent does not require any license key so you don't need to worry about distributing private keys/licenses/credentials to your engineering team.  However development mode comes with notable restrictions to prevent people from abusing this trust.  When Faktory Pro/Ent is started with `FAKTORY_ENV=development` (the default):
+In development, I envision a team of developers, all starting a Faktory server on their own machines to develop their applications.  In development mode, Faktory Enterprise does not require any license key so you don't need to worry about distributing private keys/licenses/credentials to your engineering team.  However development mode comes with notable restrictions to prevent people from abusing this trust.  When Faktory Pro/Ent is started with `FAKTORY_ENV=development` (the default):
 
 * The Redis Gateway feature is disabled -- it doesn't make sense to enable real-time replication for a local development server
 * Cron stops after ~60 minutes.
@@ -16,14 +14,19 @@ In development, I envision a team of developers, all starting a Faktory server o
 
 ## Staging
 
-With `-e staging` or `FAKTORY_ENV=staging`, Faktory will run 24/7 but is limited to 100 connections. If you want to load test with your maximum licensed connections, you must use production.
+In staging, Faktory Enterprise will run 24/7 but is limited to 100 connections. If you want to load test with your maximum licensed connections, you must use production.
 
 ## Production
 
-With a production server, you start Faktory Pro/Ent with `FAKTORY_ENV=production`.
+In production:
 
-* The server will exit unless FAKTORY_LICENSE is set or /etc/faktory/license is valid.
-* If the server cannot contact the license server after one hour or the license is expired, the commercial features may stop working. **Please whitelist https traffic to \*.contribsys.com if you have a draconian firewall.**
+* The server will not boot unless a valid license is found in FAKTORY_LICENSE or /etc/faktory/license.
+* The connection count is limited to the amount purchased.
+* The server phones home daily to verify subscription status. If the server cannot contact the license server after one hour or the license is expired, the commercial features may stop working. **Please whitelist https traffic to \*.contribsys.com if you have a draconian firewall.**
 
-All of these points are logged on startup.  Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
+## Unlimited License
+
+The unlimited license option allows your organization to run as many Faktory Enterprise servers as you wish. Each server is limited to 2000 connections (as this is the recommended maximum). The server does not require network access to the license server but the license expires after one year. The server will log warnings daily, starting one month before expiration. It will display a warning banner in the Web UI after expiration. If still running one month after expiration, the server will disable some commercial features. Contact support@contribsys.com to purchase.
+
+Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
 
