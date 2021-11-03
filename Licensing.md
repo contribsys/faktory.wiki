@@ -26,7 +26,7 @@ In production:
 
 ## Unlimited License
 
-The unlimited license option allows your organization to run as many Faktory Enterprise servers as you wish. Each server is limited to 2000 connections (as this is the recommended maximum). The server does not require network access to the license server but the license expires after one year. The server will log warnings daily, starting one month before expiration. It will display a warning banner in the Web UI after expiration. If still running one month after expiration, the server will disable some commercial features. Contact support@contribsys.com to purchase.
+The unlimited license option allows your organization to run as many Faktory Enterprise servers as you wish. The server does not require network access to the license server but the license expires after one year. The server will log warnings daily, starting one month before expiration. It will display a warning banner in the Web UI after expiration. If still running one month after expiration, the server will disable some commercial features. Contact support@contribsys.com to purchase.
 
 Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
 
