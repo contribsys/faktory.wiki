@@ -6,7 +6,7 @@ Faktory Enterprise is priced according to total concurrent worker connections wi
 
 ## Development
 
-In development, I envision a team of developers, all starting a Faktory server on their own machines to develop their applications.  In development mode, Faktory Enterprise does not require any license key so you don't need to worry about distributing private keys/licenses/credentials to your engineering team.  However development mode comes with notable restrictions to prevent people from abusing this trust.  When Faktory Pro/Ent is started with `FAKTORY_ENV=development` (the default):
+In development, I envision a team of developers, all starting a Faktory server on their own machines to develop their applications.  In development mode, Faktory Enterprise does not require any license key so you don't need to worry about distributing private keys/licenses/credentials to your engineering team.  However development mode comes with notable restrictions to prevent people from abusing this trust.  When Faktory Enterprise is started in development (the default):
 
 * The Redis Gateway feature is disabled -- it doesn't make sense to enable real-time replication for a local development server
 * Cron stops after ~60 minutes.
