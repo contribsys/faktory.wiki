@@ -32,6 +32,11 @@ Faktory provides a few, possibly useful pieces of job metadata in the payload:
 * `"enqueued_at": "2017-12-20T15:30:17.111222333Z"` - Faktory will set this when it enqueues a job.
 * `"failure": { ...data... }` - a hash with data about this job's most recent failure
 
+## Failure
+
+If your job fails, Faktory will store a failure hash inside the job payload with elements which might be useful for debugging. These
+elements, including error message and backtrace, are displayed in the Web UI when looking at job details, i.e. go to the Retries tab and click any job in the list. 
+
 ## Custom Data
 
 Faktory workers can have plugins and middleware which need to store additional context with the job payload. 
