@@ -56,3 +56,5 @@ Faktory supports a `custom` hash to store arbitrary key/values in the JSON.  Thi
 ```
 
 Note that Faktory **will discard** any custom data elements outside of the `custom` hash.
+
+To learn more, check out the source code in [`client/job.go`](https://github.com/contribsys/faktory/blob/master/client/job.go).
