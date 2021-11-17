@@ -1,5 +1,7 @@
 Faktory Enterprise is commercial software -- you purchase it to get extra features and that money ensures Faktory remains supported for the foreseeable future. Faktory has the notion of environment -- you start Faktory in development, staging or production and only pay for production servers.  The default environment is development, you must enable staging or production via `FAKTORY_ENV=[staging|production]` or `-e [staging|production]`.
 
+Note that you can test drive Faktory Enterprise by using the macOS binaries available with each [release](https://github.com/contribsys/faktory/releases). You must purchase to access Linux binaries.
+
 ## Pricing
 
 Faktory Enterprise is priced according to total concurrent worker connections with the base price allowing 100 connections, typically enough to perform millions of jobs per day. The number of current worker connections is reported at the bottom of the Web UI home page in the "Connections" box. I don't recommend more than 1000 connections per server.
