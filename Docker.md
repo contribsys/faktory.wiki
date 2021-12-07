@@ -28,7 +28,7 @@ Use [Docker Secrets](https://www.docker.com/blog/docker-secrets-management/) and
 
 ### Repository
 
-The Faktory commercial products have a private repository with Pro/Ent images.  See the [[Pro-Installation]] and [[Ent-Installation]] wiki pages for how to use them.
+Faktory Enterprise has a private repository with Docker images.  See [[Ent-Installation]] wiki pages for how to use them.
 
 ## Kubernetes
 
