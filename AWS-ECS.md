@@ -4,7 +4,7 @@ AWS can be a big, scary place. This page tries to demystify the process of creat
 
 Faktory is a stateful database process (i.e. it contains your persistent job data) so your application will have **one** Faktory server instance combined with **many** Faktory worker instances. The worker instances are the language-specific processes which fetch and execute jobs from the Faktory server.
 
-Faktory {OSS,Pro,Ent} all publish Docker images for each release. We're going to run the stock Docker image within ECS.
+Faktory {OSS,Ent} both publish Docker images for each release. We're going to run the stock Docker image within ECS.
 
 # Step 1 - Create a Faktory Server task
 
@@ -15,7 +15,7 @@ We need to create a task which configures all of the resources necessary for the
 3. Give it a name like `$APP-faktory-task`.
 4. All pending job data must fit in RAM so tune the RAM based on expected scale carefully. This will depend on how many jobs you expect to be enqueued at once, the number of jobs scheduled to run in the future, failed jobs awaiting retry, etc. A small app might need 0.5GB/0.5vCPU, a large busy app might need 8GB/4vCPU.
 5. Add a container:
-  * To run Faktory OSS, you can use the image name `contribsys/faktory:latest`. For commercial users, you'll use `docker.contribsys.com/contribsys/faktory-{pro,ent}:latest`. Replace `latest` with a specific version if you want precise control. Commercial users: you can use the [private repository authentication](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html) feature with your credentials.
+  * To run Faktory OSS, you can use the image name `contribsys/faktory:latest`. For commercial users, you'll use `docker.contribsys.com/contribsys/faktory-ent:latest`. Replace `latest` with a specific version if you want precise control. Commercial users: you can use the [private repository authentication](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html) feature with your credentials.
   * Add soft and hard memory limits based on your memory config above.
   * Map TCP ports 7419 and 7420.
   * Set container start/stop timeouts to 60 seconds.
