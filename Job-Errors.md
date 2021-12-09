@@ -1,4 +1,4 @@
-Jobs are software will fail for many reasons: bugs, network issues, etc.  Faktory recognizes this and provides automatic error handling for all jobs by default.
+Jobs are software and will fail for many reasons: bugs, network issues, etc.  Faktory recognizes this and provides automatic error handling for all jobs by default.
 
 The Faktory worker process fetches a job and executes it.
 
