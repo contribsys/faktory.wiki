@@ -16,6 +16,10 @@ REDIS_PROVIDER=FOO_REDIS_URL /usr/bin/faktory
 
 That's it. The /debug page will show the Redis location being used and report the RTT to the Redis instance for performance monitoring and tuning purposes.
 
+## Elasticache
+
+You can use Faktory Enterprise with an Elasticache Redis instance, just make sure that cluster mode is disabled. Faktory does not support cluster mode; Redis Clustering is designed for caching workloads, not transactional workloads like Faktory.
+
 ## Notes
 
 * RTT is very important and should be kept below 1000 µs for good performance.
