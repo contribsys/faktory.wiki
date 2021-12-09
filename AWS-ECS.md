@@ -59,4 +59,3 @@ As an exercise to the reader:
 ### Backups
 
 If you want to make regular backups of your datafile, you can mount the read/write filesystem above and `cp` the `data/redis.db` file in a cron job to an S3 bucket or some other storage. Keep in mind that Faktory's datafile is typically quite small because queues are meant to be empty most of the time. Only if you schedule a lot of jobs or have a lot of failed jobs should you see larger file sizes.
-
