@@ -50,7 +50,7 @@ Each metric is tagged with the associated queue name.
 
 The Faktory Web UI contains a Throttles tab which shows each currently declared throttle and associated runtime usage metrics.
 
-![throttling UI](https://github.com/contribsys/faktory/blob/master/example/webui-throttle.png?raw=true)
+![throttling UI](https://github.com/contribsys/faktory/blob/main/example/webui-throttle.png?raw=true)
 
 The table shows basic usage metrics for each throttle.
 
