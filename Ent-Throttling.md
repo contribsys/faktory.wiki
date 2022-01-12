@@ -39,7 +39,7 @@ Throttles require locks to be taken during FETCH and released upon ACK or FAIL. 
 
 ## Metrics
 
-Throttles will send real-time metrics to [[Pro-Metrics]] for you to monitor:
+Throttles will send real-time metrics to [[Ent-Metrics]] for you to monitor:
 
 * `throttle.lock` is a counter, incremented for each successful queue lock.
 * `throttle.unlock` is a timer, incremented for each unlock, with the time held.
