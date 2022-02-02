@@ -7,7 +7,7 @@ It's inevitable: you will have cases where you enqueue bad data or have jobs whi
 The MUTATE command takes a single JSON hash with three parts:
 
 1. A target structure, legal values are "retries", "scheduled", "dead"
-2. An command to perform on matching jobs: "kill", "discard" or "requeue"
+2. A command to perform on matching jobs: "kill", "discard" or "requeue"
 3. A filter to match jobs within that structure by JIDs, regexp or exact jobtype
 
 ### Structures
