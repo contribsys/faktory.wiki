@@ -12,4 +12,4 @@ cssInclude = "https://www.mikeperham.com/css/theme.css"
 
 The result:
 
-![whitelabel](/contribsys/faktory/blob/master/example/whitelabel.png)
+![whitelabel](https://raw.githubusercontent.com/contribsys/faktory/main/example/whitelabel.png)
