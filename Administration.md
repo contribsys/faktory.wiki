@@ -51,7 +51,7 @@ Need to restore?
 
 ## Replication
 
-If you want real-time replication rather than minutely backups, you can use Faktory Enterprise’s [Redis Gateway](https://github.com/contribsys/faktory/wiki/Pro-Redis-Gateway).
+If you want real-time replication rather than minutely backups, you can use Faktory Enterprise’s [Redis Gateway](https://github.com/contribsys/faktory/wiki/Ent-Redis-Gateway).
 
 ## CLI access
 
