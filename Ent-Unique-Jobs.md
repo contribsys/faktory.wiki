@@ -2,12 +2,12 @@ If your application code creates duplicate jobs, the unique jobs feature in Fakt
 
 ## Use
 
-Include a Float of seconds in your job's custom attributes during which your job should be considered unique:
+Every unique job must have a `unique_for` custom (Float|Integer) value which is the number of seconds your job should be considered unique:
 
 ```go
 // golang
 job := faktory.NewJob("sometype", 1, 2)
-job.SetCustom("unique_for", 600.0) # seconds
+job.SetCustom("unique_for", 600) # seconds
 jid, err := faktory.Push(job)
 ```
 
