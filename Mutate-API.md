@@ -65,7 +65,30 @@ Note the regexp filter scans the entire job payload and can be tricky to get rig
 
 Please see Faktory's [Go client package](https://github.com/contribsys/faktory/blob/master/client/mutate.go) for one example of how worker libraries can implement MUTATE.
 
+# Queues
+
+Faktory queues are different from sorted sets and so have a different set of operations which you can perform:
+
+## Pausing
+
+Queues may be paused (no job can be fetched from them while paused) or unpaused (resume fetching...). `*` means all queues but does not act as a wildcard.
+
+```
+queue pause bulk another_queue
+queue pause *
+queue unpause *
+queue unpause bulk
+```
+
+## Remove
+
+Queues can be removed which deletes all jobs within them. It does not stop currently executing jobs from those queues.
+```
+queue remove bulk
+queue remove *
+```
+
+
 ## Notes
 
 * MUTATE is best effort; it makes no attempt to lock or make its actions atomic. Since job data is constantly changing, race conditions will be possible and even common.
-* Queues cannot be mutated, only persistent Sets like Scheduled, Retries, and Dead.
