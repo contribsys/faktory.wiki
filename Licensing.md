@@ -28,9 +28,13 @@ In production:
 * The connection count is limited to the amount purchased.
 * The server phones home daily to verify subscription status. If the server cannot contact the license server after one hour or the license is expired, the commercial features may stop working. **Please whitelist https traffic to \*.contribsys.com if you have a draconian firewall.**
 
+## Sharing
+
+You are welcome to share a single license between multiple Faktory Enterprise instances. You can set FAKTORY_CONN_MAX=N and the instance will limit itself to N connections. By setting FAKTORY_CONN_MAX=50, 2 servers can safely share a 100 connection license.
+
 ## Unlimited License
 
-The unlimited license option allows your organization to run as many Faktory Enterprise servers as you wish. The server does not require network access to the license server but the license expires after one year. The server will log warnings daily, starting one month before expiration. It will display a warning banner in the Web UI after expiration. If still running one month after expiration, the server will disable some commercial features. Contact support@contribsys.com to purchase.
+The unlimited license option allows your organization to run as many Faktory Enterprise servers with as many connections as you wish. The server does not require network access to the license server but the license expires after one year. The server will log warnings daily, starting one month before expiration. It will display a warning banner in the Web UI after expiration. If still running one month after expiration, the server will disable some commercial features. Contact support@contribsys.com to purchase.
 
 Suggestions to improve these policies are always welcome; I want to achieve a fair balance between ease of use and ensuring active users continue their subscriptions.
 
