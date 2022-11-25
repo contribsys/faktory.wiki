@@ -24,6 +24,16 @@ You can customize Faktory's behavior by setting additional elements in the JSON 
 * `"retry": 3` - set the number of retries to perform if this job fails.  Default is 25 (which, with exponential backoff, means Faktory will retry the job over a 21 day period).  A value of 0 means the job will not be retried and will be discarded if it fails.  A value of -1 means don't retry but move the job immediately to the Dead set if it fails.
 * `"backtrace": 10` - retain up to N lines of backtrace given to the FAIL command.  Default is 0.  Faktory is not designed to be a full-blown error service, best practice is to integrate your workers with an existing error service, but you can enable this to get a better view of why a job is retrying in the Web UI.
 
+```json
+{
+  "jid": "123861239abnadsa",
+  "jobtype": "SomeName",
+  "args": [1, 2, "hello"],
+  "reserve_for": 300,
+  "retry": 4
+}
+```
+
 ## Metadata
 
 Faktory provides a few, possibly useful pieces of job metadata in the payload:
