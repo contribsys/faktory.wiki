@@ -50,7 +50,9 @@ docker run --rm -it
   /faktory -b :7419 -w :7420 -e production
 ```
 
-You can choose not to use a persistent volume in development so your job database will start fresh on every reboot:
+Faktory will create ./data/faktory.rdb with your persistent job data. You may wish to make regular backups of that file.
+
+You can choose not to use a persistent volume so your job database will start empty on every Faktory restart, useful in development:
 
 ```
 docker run --rm -it
