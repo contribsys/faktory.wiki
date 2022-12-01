@@ -35,17 +35,28 @@ A Docker image is available here: [[https://hub.docker.com/r/contribsys/faktory/
 docker pull contribsys/faktory
 ```
 
-In production, you'll want to use a persistent volume so Docker doesn't clear your data when restarting the container:
+In production, you'll want to use a persistent volume so Docker doesn't clear your data when restarting the container.
+Decide where you want your Faktory database stored and map that into the Docker image when running the container.
+Here we create a `./data` directory and then start Faktory.
 
 ```
-docker run --rm -it -v faktory-data:/var/lib/faktory -e "FAKTORY_PASSWORD=some_password" -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/faktory:latest /faktory -b :7419 -w :7420 -e production
+mkdir data
+docker run --rm -it 
+  -v ./data:/var/lib/faktory/db 
+  -e "FAKTORY_PASSWORD=some_password"
+  -p 127.0.0.1:7419:7419 
+  -p 127.0.0.1:7420:7420
+  contribsys/faktory:latest 
+  /faktory -b :7419 -w :7420 -e production
 ```
 
 You can choose not to use a persistent volume in development so your job database will start fresh on every reboot:
 
 ```
-docker run --rm -it -p 127.0.0.1:7419:7419 -p 127.0.0.1:7420:7420 contribsys/faktory:latest
+docker run --rm -it
+  -p 127.0.0.1:7419:7419 
+  -p 127.0.0.1:7420:7420 
+  contribsys/faktory:latest
 ```
 
 Now visit [[http://localhost:7420/]] in your browser to view the web dashboard. Note that Docker for Mac has a 2-3x performance penalty over running Faktory directly but it'll still handle 1000+ jobs/sec. Linux performance should be normal.
-
