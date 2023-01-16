@@ -24,6 +24,12 @@ The `TRACK SET` command takes a JSON hash which contains a set of optional attri
 * `desc` allows the job to report its latest checkpoint in a readable form, i.e. a description
 * `reserve_until` allows the job to extend its current reservation until the given RFC3339 timestamp. You cannot make it sooner than the initial reservation so there's no point in setting this unless you know the job is long-running and needs more time.
 
+## APIs
+
+* Go: https://github.com/contribsys/faktory/blob/main/client/tracking.go
+* Ruby: [Faktory::Trackable](https://github.com/contribsys/faktory_worker_ruby/blob/main/lib/faktory/tracking.rb) and
+[Client APIs](https://github.com/contribsys/faktory_worker_ruby/blob/1618990a70c8cf4997dc1d281cc9f2927e154143/lib/faktory/client.rb#L130-L144)
+
 ## Following a Job
 
 The `TRACK GET` command takes a JID and returns a JSON hash of the attributes above. 
