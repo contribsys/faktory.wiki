@@ -65,7 +65,7 @@ spec:
         - "-w"
         - ":7420"
         - "-e"
-        - production
+        - "production"
         imagePullPolicy: Always
         envFrom:
         - configMapRef:
@@ -74,7 +74,7 @@ spec:
         - name: faktory-server-configs-volume
           mountPath: "/etc/faktory/conf.d"
         - name: faktory-server-storage-volume
-          mountPath: "/var/lib/faktory"
+          mountPath: "/var/lib/faktory/db"
       volumes:
       - name: faktory-server-configs-volume
         configMap:
