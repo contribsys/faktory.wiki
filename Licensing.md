@@ -4,7 +4,7 @@ Note that you can test drive Faktory Enterprise by using the macOS binaries avai
 
 ## Pricing
 
-Faktory Enterprise is priced according to total concurrent worker connections with the base price allowing 100 connections, typically enough to perform millions of jobs per day. The number of current worker connections is reported at the bottom of the Web UI home page in the "Connections" box. I don't recommend more than 1000 connections per server.
+Faktory Enterprise is priced according to total concurrent connections with the base price allowing 100 connections, typically enough to perform millions of jobs per day. The number of current connections is reported at the bottom of the Web UI home page in the "Connections" box. I don't recommend more than 1000 connections per server.
 
 If you want to run dozens of Faktory servers or wish to use it in a high security environment, see below for an unlimited license option which does not phone home.
 
