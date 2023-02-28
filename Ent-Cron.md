@@ -23,7 +23,7 @@ Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/
 
 Note the ability to configure the queue, retries and custom job elements.  You may have as many TOML files in /etc/faktory/conf.d as you wish, all `[[cron]]` elements will be merged together.
 
-Faktory Pro will reload cron jobs (really all configuration) without shutting down if you send the HUP signal:
+Faktory Enterprise will reload cron jobs (really all configuration) without shutting down if you send the HUP signal:
 
 ```
 # systemd service
