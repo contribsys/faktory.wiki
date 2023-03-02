@@ -101,6 +101,11 @@ b.jobs do |parent|
 end
 ```
 
+### More Resources
+
+* faktory_worker_ruby: [batch_test.rb](https://github.com/contribsys/faktory_worker_ruby/blob/main/test/batch_test.rb)
+* faktory_worker_go: [test/main.go](https://github.com/contribsys/faktory_worker_go/blob/main/test/main.go)
+
 ## Web UI
 
 The Faktory Enterprise Web UI includes a Batches tab where you can get a list of currently defined batches and their status.
