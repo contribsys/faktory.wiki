@@ -103,7 +103,7 @@ end
 
 ### More Resources
 
-* faktory_worker_ruby: [complex_workflow.rb](https://github.com/contribsys/faktory_worker_ruby/blob/main/examples/complex_workflow.rb), [batch_test.rb](https://github.com/contribsys/faktory_worker_ruby/blob/main/test/batch_test.rb)
+* faktory_worker_ruby: [complex_batch.rb](https://github.com/contribsys/faktory_worker_ruby/blob/main/examples/complex_batch.rb), [batch_test.rb](https://github.com/contribsys/faktory_worker_ruby/blob/main/test/batch_test.rb)
 * faktory_worker_go: [test/main.go](https://github.com/contribsys/faktory_worker_go/blob/main/test/main.go)
 
 ## Web UI
