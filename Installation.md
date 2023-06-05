@@ -55,9 +55,9 @@ Faktory will create ./data/faktory.rdb with your persistent job data. You may wi
 You can choose not to use a persistent volume so your job database will start empty on every Faktory restart, useful in development:
 
 ```
-docker run --rm -it
-  -p 127.0.0.1:7419:7419 
-  -p 127.0.0.1:7420:7420 
+docker run --rm -it \
+  -p 127.0.0.1:7419:7419 \
+  -p 127.0.0.1:7420:7420 \
   contribsys/faktory:latest
 ```
 
