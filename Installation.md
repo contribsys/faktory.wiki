@@ -41,12 +41,12 @@ Here we create a `./data` directory and then start Faktory.
 
 ```
 mkdir data
-docker run --rm -it 
-  -v ./data:/var/lib/faktory/db 
-  -e "FAKTORY_PASSWORD=some_password"
-  -p 127.0.0.1:7419:7419 
-  -p 127.0.0.1:7420:7420
-  contribsys/faktory:latest 
+docker run --rm -it \
+  -v ./data:/var/lib/faktory/db \
+  -e "FAKTORY_PASSWORD=some_password" \
+  -p 127.0.0.1:7419:7419 \
+  -p 127.0.0.1:7420:7420 \
+  contribsys/faktory:latest \
   /faktory -b :7419 -w :7420 -e production
 ```
 
