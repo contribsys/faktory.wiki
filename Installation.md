@@ -19,7 +19,7 @@ dpkg -i <filename.deb>
 yum install <filename.rpm>
 ```
 
-# OSX
+# macOS
 
 ```
 > brew install contribsys/faktory/faktory
