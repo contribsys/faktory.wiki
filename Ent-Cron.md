@@ -1,4 +1,4 @@
-Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/faktory/conf.d` in production, or `~/.faktory/conf.d` in development, with your set of cron jobs:
+Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/faktory/conf.d/cron.toml` in production, or `~/.faktory/conf.d/cron.toml` in development, with your set of cron jobs:
 
 ```toml
 [[cron]]
@@ -21,7 +21,7 @@ Faktory Enterprise can enqueue jobs periodically by adding a TOML file to `/etc/
     type = "EveryMinute"
 ```
 
-Note the ability to configure the queue, retries and custom job elements.  You may have as many TOML files in /etc/faktory/conf.d as you wish, all `[[cron]]` elements will be merged together.
+Note the ability to configure the queue, retries and custom job elements.  `cron.toml` is just a convention; you may have as many TOML files in `/etc/faktory/conf.d` as you wish, all `[[cron]]` elements will be merged together.
 
 Faktory Enterprise will reload cron jobs (really all configuration) without shutting down if you send the HUP signal:
 
