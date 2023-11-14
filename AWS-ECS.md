@@ -62,7 +62,7 @@ If you want to make regular backups of your datafile, you can mount the read/wri
 
 ## Setup using CDK (in golang)
 
-```
+```go
         // Create the cluster
 	faktoryCluster := ecs.NewCluster(as.Stack, jsii.String("FaktoryCluster"), &ecs.ClusterProps{
 		Vpc:               as.vpc,
