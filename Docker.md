@@ -8,7 +8,7 @@ Faktory expects configuration files in `/etc/faktory/conf.d`.  Mount your config
 
 ### Mutable Storage
 
-Faktory uses Redis under the covers and looks for its data in `/var/lib/faktory/db`. Mount a **persistent** volume here so that your data does not disappear if the container restarts: `-v /redis/data/path:/var/lib/faktory/db`.
+Faktory uses Redis under the hood and looks for its data in `/var/lib/faktory/db`. Mount a **persistent** volume here so that your data does not disappear if the container restarts: `-v /redis/data/path:/var/lib/faktory/db`.
 
 ### Installation
 
