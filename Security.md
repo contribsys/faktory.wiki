@@ -28,6 +28,8 @@ You can configure the Go and Ruby clients to use TLS by including `tls` in the U
 FAKTORY_URL=tcp+tls://myhost.example.com:7419
 ```
 
+The Golang and Ruby clients both respect OpenSSL's `SSL_CERT_DIR` and `SSL_CERT_FILE` ENV variables if you want to use a self-signed cert or provide your own internal CA certs.
+
 ## Authentication
 
 Faktory uses a global password to verify client connections.  When connecting, the server immediately sends a HI challenge with a nonce.  All clients must send a HELLO command to Faktory with a `pwdhash` attribute based on that nonce.
