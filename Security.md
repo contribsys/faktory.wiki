@@ -1,13 +1,31 @@
 There are two aspects of security to consider.
 
-## Encryption via TLS
+## Network Encryption with TLS 
 
-If your use case requires TLS, we recommend putting stunnel or spiped "in front of" Faktory.  For instance, here's how to build a Docker container with a stunnel frontend: <https://dzone.com/articles/using-honcho-to-create-a-multi-process-docker-cont>.
+### Native TLS
+
+As of v1.9.0, Faktory can terminate TLS. To do this you must place `private.key.pem` and `public.cert.pem` in Faktory's config directory (these can be soft links to your actual certificate store on disk). If found and all goes well, you'll see TLS in the logs:
+
+```
+I 2024-02-20T16:37:40.066Z **TLS activated with /Users/mperham/.faktory/public.cert.pem**
+I 2024-02-20T16:37:40.069Z PID 59451 listening at localhost:7419, press Ctrl-C to stop
+I 2024-02-20T16:37:40.069Z Web server now listening **via TLS** at localhost:7420
+```
+
+Both port 7419 and 7420 will now require TLS; plaintext clients trying to connect will get an `ECONNRESET` error.
+
+### Proxy TLS
+
+As another option you can put haproxy, stunnel or spiped "in front of" Faktory to terminate TLS, even inside the same Docker container.
+(If anyone has a sample configuration to do this, please open an issue so we can add it to the wiki here)
+
+
+### Client Configuration
 
 You can configure the Go and Ruby clients to use TLS by including `tls` in the URL scheme:
 
 ```
-tcp+tls://myhost.example.com:7419
+FAKTORY_URL=tcp+tls://myhost.example.com:7419
 ```
 
 ## Authentication
@@ -40,6 +58,8 @@ and then mount it into your Faktory container:
 ```
 $ docker service create --name faktory --secret faktory_password --env FAKTORY_PASSWORD=/run/secrets/faktory_password contribsys/faktory:latest
 ```
+
+Notice if FAKTORY_PASSWORD starts with a /, Faktory will treat it as a file with the password in it.
 
 ### Web UI
 
