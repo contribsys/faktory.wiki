@@ -16,11 +16,11 @@ Installation is very easy with the public Docker images. See the [Installation w
 
 ## Commercial
 
-If you are using Faktory Pro or Enterprise, these tips will help.
+If you are using Faktory Enterprise, these tips will help.
 
 ### Development
 
-Remember that each [release](/contribsys/faktory/releases) contains a macOS binary for Pro/Ent which can be used without a license to trial functionality and develop your application.
+Remember that each [release](/contribsys/faktory/releases) contains a macOS binary for Faktory Enterprise which can be used without a license to trial functionality and develop your application.
 
 ### License
 
