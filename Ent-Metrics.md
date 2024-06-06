@@ -69,7 +69,7 @@ Queue latency is a more expensive operation: Faktory has to peek at the first jo
 
 |Name | Type | Description | Tags |
 | - | - | - | - |
-| latency.{queue} | Gauge | The time between now and when the first job in queue was enqueued | n/a |
+| latency.{queue} | Gauge | The time in seconds between now and when the first job in queue was enqueued | n/a |
 
 ### Job Execution
 
