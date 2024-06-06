@@ -79,4 +79,4 @@ Basic job execution metrics are sent in real-time as jobs are processed.
 | - | - | - | - |
 | jobs.count | Counter | Total job execution count, increments upon ACK/FAIL | "queue:{queue}", "jobtype:{type}" |
 | jobs.failed | Counter | Total job failure count, increments upon FAIL | "queue:{queue}", "jobtype:{type}" |
-| jobs.perform | Gauge (time) | Time between FETCH and ACK | "queue:{queue}", "jobtype:{type}" |
+| jobs.perform | Gauge (time) | Time between FETCH and ACK in milliseconds | "queue:{queue}", "jobtype:{type}" |
