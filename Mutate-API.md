@@ -69,15 +69,15 @@ Please see Faktory's [Go client package](https://github.com/contribsys/faktory/b
 
 Faktory queues are different from mutable sets and so have a different set of operations which you can perform.
 
-## Pausing
+## Pausing & Resuming
 
 Queues may be paused (no job can be fetched from them while paused) or unpaused (resume fetching). `*` means all queues but does not act as a wildcard, "foo*" will not match "foobar".
 
 ```
 queue pause bulk another_queue
 queue pause *
-queue unpause *
-queue unpause bulk
+queue resume bulk
+queue resume *
 ```
 
 See [https://github.com/contribsys/faktory/blob/62ec7321e34a6bd75a1c8c5742ee1dbaab0e9fba/client/client.go#L395](https://github.com/contribsys/faktory/blob/62ec7321e34a6bd75a1c8c5742ee1dbaab0e9fba/client/client.go#L395).
