@@ -6,7 +6,7 @@ By default, Faktory will start and manage Redis as a child process. When you sto
 
 ## Faktory Pro
 
-Faktory Pro adds the [Redis Gateway](Pro-Redis-Gateway) feature which allows you to expose Faktory's Redis instance to the network so you can enable real-time replication.
+Faktory Pro adds the [Redis Gateway](Ent-Redis-Gateway) feature which allows you to expose Faktory's Redis instance to the network so you can enable real-time replication.
 
 ## Faktory Enterprise
 
