@@ -30,7 +30,7 @@ In production:
 
 ## Sharing
 
-You are welcome to share a single license between multiple Faktory Enterprise instances. You can set FAKTORY_CONN_MAX=N and the instance will limit itself to N connections. By setting FAKTORY_CONN_MAX=50, 2 servers can safely share a 100 connection license.
+You are welcome to share a single license between multiple Faktory Enterprise instances. You can set FAKTORY_CONN_MAX=N and the instance will limit itself to N connections. By setting FAKTORY_CONN_MAX=50, 2 servers can safely share a 100 connection license. Note that setting FAKTORY_CONN_MAX=0 will prevent any clients from connecting to the Faktory server, but the Web UI will still function.
 
 ## Unlimited License
 
