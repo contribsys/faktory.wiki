@@ -24,4 +24,4 @@ You can use Faktory Enterprise with an Elasticache Redis instance, just make sur
 
 * RTT is very important and should be kept below 1000 µs for good performance.
 * Redis should be configured with the `noeviction` maxmemory-policy or else it can throw away random Faktory data when overloaded, which will cause mysterious errors.
-* Faktory cannot share a Redis database with other instances of Faktory, Sidekiq or any other app.
+* Faktory cannot share a Redis database with other instances of Faktory, Sidekiq or any other app. Faktory instances can share the same Redis instance as long as they use different Redis databases on the instance; i.e. `redis://hostname:6379/0` and `redis://hostname:6379/1`
