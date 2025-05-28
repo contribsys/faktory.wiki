@@ -65,7 +65,9 @@ Notice if FAKTORY_PASSWORD starts with a /, Faktory will treat it as a file with
 
 ### Web UI
 
-If Faktory is configured to use a password, the Web UI also enables HTTP Basic Auth with that same password.  The username can be any value. If you wish to put the Faktory UI behind a reverse proxy (like nginx), you'll do something like this:
+If Faktory is configured to use a password, the Web UI also enables HTTP Basic Auth with that same password.  The username can be any value.
+
+If you wish to put the Faktory UI behind a reverse proxy (like nginx), you'll do something like this:
 
 ```
 location /faktory {
