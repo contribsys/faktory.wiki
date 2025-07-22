@@ -27,10 +27,10 @@ To build a local Faktory binary on OSX, these are the basic steps:
 * Ensure versions (Makefiles and client/faktory.go) and changelogs {Ent-,Pro-,}Changes.md are up-to-date.
 * Update OSS link in Enterprise with `go get -u github.com/contribsys/faktory@<latestSHA>`. Test.
 * Ensure `make lint test` passes. Start Docker.
+* Update OSS link in Enterprise with `go get -u github.com/contribsys/faktory@<version>`.
 * Ensure OSS and commercial repos are committed and pushed.
 * within ent: `make prerel`
 * within ent: `make ossrel`
-* Update OSS link in Enterprise with `go get -u github.com/contribsys/faktory@<version>`.
 * within ent: `make release`
 * within homebrew-faktory, `make VER=$VERSION`, e.g. VER=1.5.4 and commit
 * bump versions, commit
