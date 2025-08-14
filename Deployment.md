@@ -2,7 +2,7 @@ Faktory is designed to run as a single, widely available service on your network
 
 ## Standalone
 
-By default, Faktory will run as a single process on a machine. When Faktory boots up, it executes Redis as a child process and uses Redis for its local data storage. This child Redis is not available on the network for security reasons. Redis will persist all data to the `-d` directory, which defaults to `/var/lib/faktory/db` when running in production mode (`-e production`).
+Faktory runs as a single process on a machine, exposing port 7419 (workers) and port 7420 (HTTP). When Faktory boots up, it starts Redis as a child process and uses Redis for local data storage. This child Redis is not available on the network for security reasons. Redis will persist all data to the `-d` directory, which defaults to `/var/lib/faktory/db` when running in production mode (`-e production`).
 
 ```
 |- faktory (port 7419, 7420)
@@ -16,7 +16,7 @@ In my experience this design is really reliable, especially if the app is also r
 
 ## Remote
 
-Faktory Enterprise can use a [remote Redis](https://github.com/contribsys/faktory/wiki/Ent-Remote-Redis) if you wish to use a SaaS like Elasticache for ease of administration. Two instances of Faktory cannot share the same Redis database and Redis Cluster is not supported. If you need to fail over to a replica, you restart Faktory with the updated REDIS_URL.
+If you don't wish to manage Redis at all and want something that will provide replication out of the box, Faktory Enterprise can use the [remote Redis](https://github.com/contribsys/faktory/wiki/Ent-Remote-Redis) feature in order to use a SaaS like Elasticache. Two instances of Faktory cannot share the same Redis database and Redis Cluster is not supported. If you need to fail over to a replica, you restart Faktory with the updated REDIS_URL.
 
 ## High Availability
 
