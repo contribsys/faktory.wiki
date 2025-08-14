@@ -2,15 +2,13 @@ Faktory uses Redis for its persistent storage.
 
 ## OSS
 
-By default, Faktory will start and manage Redis as a child process. When you stop Faktory, it will stop Redis for you. Making a regular backup of your queue data is as simple as `cp /var/lib/faktory/db/redis.rdb backup.rdb`.
-
-## Faktory Pro
-
-Faktory Pro adds the [Redis Gateway](Ent-Redis-Gateway) feature which allows you to expose Faktory's Redis instance to the network so you can enable real-time replication.
+By default, Faktory will start and manage Redis as a child process. When you stop Faktory, it will stop Redis for you. Making a regular backup of your queue data is as simple as `cp /var/lib/faktory/db/faktory.rdb backup.rdb`.
 
 ## Faktory Enterprise
 
 Faktory Enterprise adds the ability to use a [remote Redis](Ent-Remote-Redis) for storage, so you can use a Redis SaaS which provides replication and high-availability. The performance of a remote Redis can greatly affect your Faktory experience, read on...
+
+The [Redis Gateway](Ent-Redis-Gateway) feature allows you to expose Faktory's Redis instance to the network so you can enable real-time replication.
 
 ## RTT
 
