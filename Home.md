@@ -11,6 +11,7 @@ Faktory is a language-agnostic, persistent background job system.
 ### Documentation
 
 * [[Installation]] - how to install Faktory
+* [[Deployment]] - how Faktory works on your network
 * [[The Job Payload]] - the job payload is the core data structure for Faktory
 * [[Job Errors]] - how Faktory helps you handle job errors 
 * [[Security]] - how to secure Faktory
