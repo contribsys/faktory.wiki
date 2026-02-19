@@ -50,9 +50,10 @@ Faktory sends global metrics, similar to those seen in the Web UI, every 30 seco
 | ops.redis.connections | Gauge | Redis network connections |
 | ops.redis.memory | Gauge | Redis RAM usage, in bytes |
 | enqueued | Gauge | Total count of all jobs within queues |
-| enqueued.{name} | Gauge | Size of {name} queue |
+| enqueued.{name} | Gauge | Size of {name} queue, **DEPRECATED** use `queue.size` |
+| queue.size | Gauge | Size of queue, tagged with `queue:<name>` |
 
-Global metrics are tagged only with the set of tags configured in TOML above.  Note that queues hold jobs that are ready to execute **now**.  Scheduled, Retries, and Dead jobs are not enqueued.
+Global metrics are tagged only with the set of tags configured in TOML above.  Note that queues hold jobs that are ready to execute **now**. Scheduled, Retries, and Dead jobs are not enqueued.
 
 ### Latency
 
@@ -66,7 +67,8 @@ Queue latency is a more expensive operation: Faktory has to peek at the first jo
 
 |Name | Type | Description | Tags |
 | - | - | - | - |
-| latency.{queue} | Gauge | The time in seconds between now and when the first job in queue was enqueued | n/a |
+| latency.{queue} | Gauge | The time in seconds between now and when the first job in queue was enqueued **DEPRECATED** | n/a |
+| queue.latency | Gauge | The time in seconds between now and when the first job in queue was enqueued | `queue:<name>` |
 
 ### Job Execution
 
